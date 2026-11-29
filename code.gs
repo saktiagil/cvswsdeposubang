@@ -3353,39 +3353,3 @@ function getSalesActivityLog(limit, visitorMode) {
     return { success: false, message: 'Gagal memuat Log Aktivitas: ' + error.message };
   }
 }
-
-
-/** Bridge endpoint: requests must arrive through the Firebase Functions proxy. */
-function doPost(e) {
-  try {
-    var payload = JSON.parse(e && e.postData && e.postData.contents || '{}');
-    var expected = PropertiesService.getScriptProperties().getProperty('FIREBASE_BRIDGE_SECRET');
-    if (!expected || !payload.bridgeSecret || payload.bridgeSecret !== expected) {
-      return jsonBridgeResponse_({ success: false, message: 'Unauthorized' });
-    }
-    var allowed = {
-      getSheetData: getSheetData,
-      getTableSummary: getTableSummary,
-      getShipmentStockReconciliation: getShipmentStockReconciliation,
-      getClrFeedingOperationalReport: getClrFeedingOperationalReport,
-      getClrFeedingHistory: getClrFeedingHistory,
-      getClrSackFeedingShipments: getClrFeedingShipments,
-      getClrPenMovementHistory: getClrPenMovementHistory,
-      findMasterEartag: findMasterEartag,
-      getSalesActivityLog: getSalesActivityLog
-    };
-    if (!Object.prototype.hasOwnProperty.call(allowed, payload.action)) {
-      return jsonBridgeResponse_({ success: false, message: 'Unsupported operation' });
-    }
-    var args = Array.isArray(payload.args) ? payload.args.slice(0, 5) : [];
-    // The server sets actor context only for audit-capable existing methods; it never trusts client identity.
-    return jsonBridgeResponse_(allowed[payload.action].apply(null, args));
-  } catch (error) {
-    return jsonBridgeResponse_({ success: false, message: 'Bridge error: ' + error.message });
-  }
-}
-
-function jsonBridgeResponse_(value) {
-  return ContentService.createTextOutput(JSON.stringify(value))
-    .setMimeType(ContentService.MimeType.JSON);
-}

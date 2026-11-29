@@ -16,3 +16,7 @@ This installable launcher opens the existing Google Apps Script dashboard in a s
 - iPhone: open the Hosting URL in Safari, tap **Share**, then **Add to Home Screen**.
 
 The installed launcher needs an internet connection to open the dashboard.
+
+## Dashboard access and privacy
+
+The dashboard Apps Script web app runs as its deploying owner and is configured for anonymous access. Anyone with the dashboard URL can view its data; the Firebase Hosting launcher does not add authentication or restrict access. Do not publish sensitive or confidential data through this configuration.
