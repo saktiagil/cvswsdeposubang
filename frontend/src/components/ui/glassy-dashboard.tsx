@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  Activity, ArrowRight, Beef, Boxes, ChartNoAxesCombined,
+  Activity, ArrowRight, Beef, Boxes, ChartNoAxesCombined, ClipboardList,
   ChevronLeft, ChevronRight, CircleAlert, Clock3, Filter, LayoutDashboard,
   RefreshCw, Search, ShoppingCart, Wheat,
 } from 'lucide-react'
@@ -11,11 +11,12 @@ import {
   formatNumber, loadSheet, numberValue, valueFor, type SheetTable, type TabKey,
 } from '../../lib/sheets'
 
-type ViewKey = 'overview' | TabKey
+type ViewKey = 'overview' | 'operasional' | TabKey
 type LoadState = 'loading' | 'ready' | 'error'
 
 const tabs: { id: ViewKey; label: string; short: string; icon: typeof Beef }[] = [
   { id: 'overview', label: 'Ikhtisar', short: 'Ikhtisar', icon: LayoutDashboard },
+  { id: 'operasional', label: 'Operasional', short: 'Operasi', icon: ClipboardList },
   { id: 'master', label: 'Master Data', short: 'Master', icon: Beef },
   { id: 'penjualan', label: 'Penjualan', short: 'Jual', icon: ShoppingCart },
   { id: 'clr', label: 'CLR', short: 'CLR', icon: Wheat },
@@ -150,19 +151,30 @@ export default function GlassyDashboard() {
     penjualan: summaryFor('penjualan', data.penjualan),
     clr: summaryFor('clr', data.clr),
   }
-  const currentTab = active === 'overview' ? undefined : active
+  const currentTab = active === 'master' || active === 'penjualan' || active === 'clr' ? active : undefined
   const currentTable = currentTab ? data[currentTab] : undefined
   const currentState = currentTab ? states[currentTab] : 'ready'
-  const legacyUrl = useMemo(() => {
-    const appUrl = document.querySelector<HTMLMetaElement>('meta[name="apps-script-url"]')?.content
-    const url = new URL(appUrl || window.location.href)
-    url.search = ''
-    url.hash = ''
-    url.searchParams.set('legacy', '1')
-    return url.toString()
+  const operationalHtml = useMemo(() => {
+    const encoded = document.getElementById('operational-html')?.textContent
+    if (!encoded) return ''
+    const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0))
+    return new TextDecoder('utf-8').decode(bytes)
   }, [])
-
-  const legacyLink = <a className="legacy-link" href={legacyUrl}>Buka semua fitur operasional <ArrowRight size={15} /></a>
+  const operationalView = () => <Card className="operations-card">
+    <div className="operations-heading">
+      <div>
+        <span className="section-kicker">FITUR LENGKAP</span>
+        <h2>Operasional peternakan</h2>
+        <p>Input penjualan, pencatatan pakan, mutasi PEN, laporan, dan fitur lainnya.</p>
+      </div>
+      <a className="legacy-link" href={`${document.querySelector<HTMLMetaElement>('meta[name="apps-script-url"]')?.content || ''}?legacy=1`} target="_blank" rel="noreferrer">
+        Buka di tab baru <ArrowRight size={15} />
+      </a>
+    </div>
+    {operationalHtml
+      ? <iframe className="operations-frame" title="Fitur operasional peternakan" srcDoc={operationalHtml} />
+      : <div className="error-state"><CircleAlert size={18} /><div><strong>Fitur operasional belum tersedia</strong><p>Build ulang dashboard Apps Script agar halaman operasional dapat dimuat.</p></div></div>}
+  </Card>
 
   return <div className="gd-app">
     <div className="gd-backdrop" aria-hidden="true" />
@@ -175,7 +187,7 @@ export default function GlassyDashboard() {
         <div className="top-status"><span className="status-dot" /> DATA GOOGLE SHEETS</div>
         <div className="top-actions">
           <Button aria-label="Muat ulang data" onClick={() => setRefresh(value => value + 1)}><RefreshCw size={16} /></Button>
-          {legacyLink}
+          <Button onClick={() => { setActive('operasional'); setQuery('') }}><ClipboardList size={15} /> Operasional</Button>
         </div>
       </header>
 
@@ -194,7 +206,7 @@ export default function GlassyDashboard() {
           </nav>
           <div className="sidebar-bottom">
             <div className="farm-badge"><Wheat size={17} /><span><b>Peternakan</b><small>Subang, Jawa Barat</small></span></div>
-            {legacyLink}
+            <span className="operations-note">Seluruh formulir dan laporan tersedia di tab Operasional.</span>
           </div>
         </aside>
 
@@ -214,15 +226,17 @@ export default function GlassyDashboard() {
                   <h1>{active === 'overview' ? 'Kondisi peternakan' : tabs.find(tab => tab.id === active)?.label}</h1>
                   <p className="view-subtitle">{active === 'overview'
                     ? 'Ringkasan terkini dari spreadsheet operasional.'
-                    : `Data aktual dari sheet ${currentTable?.sheetName || currentTab}.`}</p>
+                    : active === 'operasional'
+                      ? 'Akses formulir, pencatatan, dan laporan lengkap.'
+                      : `Data aktual dari sheet ${currentTable?.sheetName || currentTab}.`}</p>
                 </div>
                 <div className="view-tools">
-                  {active !== 'overview' && <label className="search-field"><Search size={16} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Cari data..." aria-label="Cari data" /><Filter size={14} /></label>}
+                  {active !== 'overview' && active !== 'operasional' && <label className="search-field"><Search size={16} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Cari data..." aria-label="Cari data" /><Filter size={14} /></label>}
                   {currentTable && <span className="row-count">{formatNumber(currentTable.rows.length)} baris</span>}
                 </div>
               </div>
 
-              {active === 'overview' ? <>
+              {active === 'operasional' ? operationalView() : active === 'overview' ? <>
                 <div className="hero-panel">
                   <div className="hero-copy"><span>MONITORING HARIAN</span><h2>Merawat data.<br /><em>Menjaga ternak.</em></h2><p>Identitas, penjualan, dan operasional pakan dalam satu ruang kendali.</p></div>
                   <div className="hero-art" aria-hidden="true"><div className="hero-sun" /><div className="hero-hill hill-back" /><div className="hero-hill hill-front" /><Beef size={92} strokeWidth={1.1} /></div>
@@ -253,7 +267,7 @@ export default function GlassyDashboard() {
                     <p className="card-note">Ringkasan memakai data live, bukan angka contoh.</p>
                   </Card>
                 </div>
-                <div className="overview-actions">{legacyLink}<span><CircleAlert size={14} /> Aksi input dan pengelolaan lengkap tersedia pada dashboard operasional.</span></div>
+                <div className="overview-actions"><button type="button" className="legacy-link" onClick={() => setActive('operasional')}>Buka semua fitur operasional <ArrowRight size={15} /></button><span><CircleAlert size={14} /> Formulir, pencatatan, dan laporan kini tersedia di tab Operasional.</span></div>
               </> : currentTab ? <Card className="data-card">
                 <div className="table-title"><div><span className="section-kicker">DATA LIVE</span><h2>{currentTab === 'master' ? 'Daftar ternak' : currentTab === 'penjualan' ? 'Riwayat penjualan' : 'Data CLR'}</h2></div><span className="table-chip">{currentTable ? `${formatNumber(currentTable.rows.length)} catatan` : 'Memuat'}</span></div>
                 {currentState === 'loading' && <div className="loading-state"><motion.span animate={{ rotate: 360 }} transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}><RefreshCw size={18} /></motion.span> Memuat data dari Google Sheets...</div>}
