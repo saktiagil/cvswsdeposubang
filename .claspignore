@@ -1,3 +1,4 @@
 pwa/**
 firebase.json
 .firebase/**
+functions/**
