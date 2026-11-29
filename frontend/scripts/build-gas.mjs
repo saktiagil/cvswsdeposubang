@@ -3,13 +3,8 @@ import { resolve } from 'node:path'
 
 const projectRoot = resolve(import.meta.dirname, '..')
 const workspaceRoot = resolve(projectRoot, '..')
-const bundledJs = await readFile(resolve(projectRoot, 'dist/dashboard.js'), 'utf8')
-const inlineScriptPattern = '`<script><\\/script>`'
-const inlineScriptOccurrences = bundledJs.split(inlineScriptPattern).length - 1
-if (inlineScriptOccurrences !== 2) {
-  throw new Error(`Expected two React inline-script probes; found ${inlineScriptOccurrences}.`)
-}
-const js = bundledJs.replaceAll(inlineScriptPattern, "'<scr'+'ipt></scr'+'ipt>'")
+const js = await readFile(resolve(projectRoot, 'dist/dashboard.js'), 'utf8')
+const jsBase64 = Buffer.from(js, 'utf8').toString('base64')
 const cssFile = (await readdir(resolve(projectRoot, 'dist'))).find(file => file.endsWith('.css'))
 if (!cssFile) throw new Error('Vite did not emit a CSS bundle.')
 const css = await readFile(resolve(projectRoot, 'dist', cssFile), 'utf8')
@@ -26,7 +21,12 @@ const html = `<!doctype html>
 </head>
 <body>
   <div id="root"></div>
-  <script>${js}</script>
+  <script type="text/plain" id="dashboard-bundle">${jsBase64}</script>
+  <script>
+    const app = document.createElement('script')
+    app.textContent = atob(document.getElementById('dashboard-bundle').textContent)
+    document.body.append(app)
+  </script>
 </body>
 </html>`
 
