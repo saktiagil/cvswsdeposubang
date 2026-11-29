@@ -23,8 +23,10 @@ const html = `<!doctype html>
   <div id="root"></div>
   <script type="text/plain" id="dashboard-bundle">${jsBase64}</script>
   <script>
+    const encoded = atob(document.getElementById('dashboard-bundle').textContent)
+    const bytes = Uint8Array.from(encoded, character => character.charCodeAt(0))
     const app = document.createElement('script')
-    app.textContent = atob(document.getElementById('dashboard-bundle').textContent)
+    app.textContent = new TextDecoder('utf-8').decode(bytes)
     document.body.append(app)
   </script>
 </body>
