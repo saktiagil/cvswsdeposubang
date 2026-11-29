@@ -1,10 +1,5 @@
-function doGet(e) {
-  var useLegacyDashboard = e && e.parameter && e.parameter.legacy === '1';
-  var template = HtmlService.createTemplateFromFile(useLegacyDashboard ? 'Index' : 'DashboardReact');
-  if (!useLegacyDashboard) {
-    template.APP_SCRIPT_URL = ScriptApp.getService().getUrl();
-  }
-  return template.evaluate()
+function doGet() {
+  return HtmlService.createTemplateFromFile('Index').evaluate()
     .setTitle('Dashboard Peternakan - Mobile')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
 }

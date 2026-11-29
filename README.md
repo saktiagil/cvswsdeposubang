@@ -1,15 +1,15 @@
 # Monitoring Sapi CV.SWS
 
-The Apps Script web app serves a React dashboard with four views: an overview, Master Data, Penjualan, and CLR. The **Operasional** view embeds the complete existing operational dashboard so its established forms, feeding records, PEN movement, reports, exports, delivery notes, and audit tools remain available in the new app.
+The Apps Script web app serves the complete operational dashboard from [Index.html](./Index.html), with three primary tabs: **Master Data**, **Penjualan**, and **CLR**. The glassy visual theme is applied directly to these tabs, preserving their established forms, feeding records, PEN movement, reports, exports, delivery notes, and audit tools.
 
-- The legacy dashboard is also available directly at the same web-app URL with `?legacy=1`.
+- The existing web-app URL stays the same; it now opens the complete three-tab workspace directly.
 - `pwa/` is the public Firebase Hosting launcher.
 
-## Frontend
+## Optional React prototype
 
-The React/TypeScript source is in `frontend/src`. UI primitives and the glassy dashboard component are under `frontend/src/components/ui`, with the shadcn-compatible configuration in `frontend/components.json`. Styling uses Tailwind CSS and `src/index.css`; tab transitions and row entrances use Framer Motion.
+The React/TypeScript prototype source is in `frontend/src`. UI primitives and the glassy dashboard component are under `frontend/src/components/ui`; styling uses Tailwind CSS and `src/index.css`.
 
-Build the single-file Apps Script HTML bundle:
+Build its standalone prototype bundle:
 
 ```powershell
 cd frontend
@@ -17,7 +17,7 @@ npm install
 npm run build
 ```
 
-The build type-checks and bundles the app and legacy operational page into the root `DashboardReact.html`, inlining JavaScript, CSS, and fonts so the Apps Script HTML service can serve them. Do not edit that generated bundle directly. The dashboard reads live sheets through the existing `google.script.run` APIs; local Vite preview has no Apps Script bridge and therefore cannot load live spreadsheet data.
+The Apps Script dashboard runs directly in its HTML service context and reads live sheets through the existing `google.script.run` APIs. The optional React frontend in `frontend/` can be built and previewed locally; it is not the Apps Script entry point. Local Vite preview has no Apps Script bridge and therefore cannot load live spreadsheet data.
 
 After review, sync and deploy the Apps Script project from the workspace root with `clasp push` and an update to the existing Web App deployment. Changes are not published by `npm run build`.
 

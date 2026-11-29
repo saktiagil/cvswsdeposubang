@@ -5,13 +5,6 @@ const projectRoot = resolve(import.meta.dirname, '..')
 const workspaceRoot = resolve(projectRoot, '..')
 const js = await readFile(resolve(projectRoot, 'dist/dashboard.js'), 'utf8')
 const jsBase64 = Buffer.from(js, 'utf8').toString('base64')
-const legacyHtml = await readFile(resolve(workspaceRoot, 'Index.html'), 'utf8')
-if (!legacyHtml.includes('<head>')) throw new Error('Legacy dashboard is missing its head element.')
-const bridgedLegacyHtml = legacyHtml.replace(
-  '<head>',
-  '<head>\n  <script>window.google = parent.google;</script>',
-)
-const operationalHtmlBase64 = Buffer.from(bridgedLegacyHtml, 'utf8').toString('base64')
 const cssFile = (await readdir(resolve(projectRoot, 'dist'))).find(file => file.endsWith('.css'))
 if (!cssFile) throw new Error('Vite did not emit a CSS bundle.')
 const css = await readFile(resolve(projectRoot, 'dist', cssFile), 'utf8')
@@ -29,7 +22,6 @@ const html = `<!doctype html>
 </head>
 <body>
   <div id="root"></div>
-  <script type="text/plain" id="operational-html">${operationalHtmlBase64}</script>
   <script type="text/plain" id="dashboard-bundle">${jsBase64}</script>
   <script>
     const encoded = atob(document.getElementById('dashboard-bundle').textContent)
