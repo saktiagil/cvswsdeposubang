@@ -196,6 +196,103 @@
       .dashboard-hero h3 { font-size: 27px; }
     }
     @media (max-width: 380px) { .dashboard-hero-mark { display: none; } }
+
+    /* Full dashboard refresh: polished agritech workspace */
+    :root { --ranch-pine: #17392c; --ranch-sage: #6f8968; --ranch-cream: #f3f2ec; --ranch-ink: #26352c; --ranch-line: #e5e6dc; --ranch-copper: #a56845; }
+    body.bg-appleBg { color: var(--ranch-ink) !important; background: radial-gradient(ellipse at 95% 0%, #e8eadc 0, transparent 32rem), var(--ranch-cream) !important; }
+    header.sticky { min-height: 68px; padding-right: clamp(18px, 4vw, 54px) !important; padding-left: clamp(18px, 4vw, 54px) !important; border-color: #e4e5dc !important; background: rgba(250,250,246,.92) !important; box-shadow: 0 4px 18px rgba(38,53,44,.035); }
+    header.sticky > div:first-child svg { color: #477354 !important; }
+    header.sticky > div:first-child span > span:first-child { color: var(--ranch-pine) !important; letter-spacing: .04em; }
+    header.sticky > div:first-child span > span:last-child { color: #828a7c !important; }
+    #displayModeButton { min-height: 36px; padding: 0 14px !important; border-color: #dfe4d8 !important; color: #4b614e !important; background: #fff !important; transition: background .18s ease, transform .18s ease; }
+    #displayModeButton:hover { background: #eff3e9 !important; transform: translateY(-1px); }
+    #refreshButton { width: 38px !important; height: 38px !important; border-color: #dfe4d8 !important; color: var(--ranch-pine) !important; background: #fff !important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] { max-width: 430px !important; border-color: #e1e4da !important; border-radius: 18px !important; padding: 5px !important; background: rgba(255,255,255,.82) !important; box-shadow: 0 8px 24px rgba(38,53,44,.055) !important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item { min-height: 42px; border-radius: 13px !important; font-size: 12px !important; font-weight: 700 !important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item.bg-appleBlue { color: #fff !important; background: var(--ranch-pine) !important; box-shadow: 0 5px 12px rgba(23,57,44,.2) !important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item:not(.bg-appleBlue) { color: #7a8379 !important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item:not(.bg-appleBlue):hover { background: #f0f2eb !important; color: var(--ranch-pine) !important; }
+    body > section.mx-auto.max-w-7xl { padding-top: 30px !important; padding-bottom: 22px !important; }
+    #pageTitle { color: var(--ranch-pine) !important; font-family: Georgia, "Times New Roman", serif; font-size: clamp(31px, 4vw, 43px) !important; font-weight: 500 !important; letter-spacing: -.045em !important; }
+    #pageSubtitle { margin-top: 5px; color: #778176 !important; font-size: 13px !important; }
+    #statusInfo { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 6px 10px; border: 1px solid #dce7d8; border-radius: 999px; color: #4e7654 !important; background: #edf4e9; font-size: 10px !important; font-weight: 750; letter-spacing: .04em; }
+    #statusInfo::before { width: 7px; height: 7px; border-radius: 50%; background: #6ca16b; box-shadow: 0 0 0 3px rgba(108,161,107,.13); content: ""; }
+    main.mx-auto { max-width: 1600px; padding-bottom: 48px !important; }
+    .dashboard-hero { min-height: 170px; padding: clamp(25px, 4vw, 39px) clamp(24px, 4vw, 46px); border-radius: 28px; box-shadow: 0 18px 38px rgba(23,57,44,.17); }
+    .dashboard-hero h3 { font-size: clamp(31px, 4vw, 44px); }
+    .dashboard-hero p { max-width: 620px; font-size: 13px; }
+    #tab-master aside > section, #tab-master > section > section, #tab-penjualan aside > section,
+    #clrOperationsPanel section, #clrShipmentChartPanel section, #clrFeedingReportPanel section {
+      border-color: var(--ranch-line) !important;
+      border-radius: 23px !important;
+      background-color: #fffefa;
+      box-shadow: 0 7px 22px rgba(38,53,44,.045) !important;
+    }
+    #tab-master > aside > section:first-child > div { min-height: 96px; padding: 18px !important; border-radius: 21px !important; }
+    #tab-master > aside > section:first-child > div p:first-child { font-size: 10px !important; font-weight: 750; letter-spacing: .16em !important; }
+    #tab-master > aside > section:first-child > div p:last-child { font-family: Georgia, "Times New Roman", serif; font-size: 34px !important; line-height: 1; }
+    #tab-master aside > section:not(:first-child), #tab-penjualan aside > section, #clrOperationsPanel section,
+    #clrShipmentChartPanel section, #clrFeedingReportPanel section { padding: clamp(16px, 2vw, 22px) !important; }
+    #tab-master h3, #tab-penjualan h3, #tab-clr h3, #tab-clr h4 { color: #263b30; }
+    #tab-master #masterMetricSummary > *, #tab-master #masterShipmentSummary > *,
+    #tab-master #dataQualitySummary > *, #tab-master #shipmentReconciliationList > * { border-radius: 15px !important; }
+    #tab-master > section > section[aria-labelledby="dataQualityTitle"] { border-color: #e8d9b7 !important; background: linear-gradient(145deg,#fffefa,#fffaf0) !important; }
+    #tab-master > section > section[aria-labelledby="shipmentReconciliationTitle"] { border-color: #d6e4d9 !important; background: linear-gradient(145deg,#fffefa,#f6f8f1) !important; }
+    #tab-master > section > section:first-of-type { background: #fffefa !important; }
+    #tab-master section, #tab-penjualan section, #tab-clr section { scroll-margin-top: 90px; }
+    #container-master > div, #container-penjualan .sales-date-group { border-color: #e2e5da !important; border-radius: 22px !important; box-shadow: 0 8px 24px rgba(38,53,44,.06) !important; }
+    #container-master table, #container-penjualan table { color: #36463a; }
+    #container-master table thead, #container-penjualan table thead { color: #596c5c !important; background: #eff2e9 !important; }
+    #container-master table th, #container-penjualan table th { border-color: #e3e7dc !important; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+    #container-master table td, #container-penjualan table td { border-color: #eef0e9 !important; }
+    #container-master table tbody tr:hover, #container-penjualan table tbody tr:hover { background: #f1f5ed !important; }
+    #container-master table tbody tr, #container-penjualan table tbody tr { transition: background .15s ease; }
+    #tab-master input, #tab-master select, #tab-penjualan input, #tab-penjualan select,
+    #tab-clr input:not([type="checkbox"]), #tab-clr select, #tab-clr textarea {
+      min-height: 42px;
+      border-color: #e0e4d9 !important;
+      border-radius: 13px !important;
+      color: #34443a;
+      background-color: #fbfcf8;
+      font-size: 12px;
+    }
+    #tab-master input:focus, #tab-master select:focus, #tab-penjualan input:focus, #tab-penjualan select:focus,
+    #tab-clr input:focus, #tab-clr select:focus, #tab-clr textarea:focus { border-color: #78946f !important; box-shadow: 0 0 0 3px rgba(120,148,111,.14) !important; }
+    #tab-master button, #tab-penjualan button, #tab-clr button { transition: filter .16s ease, transform .16s ease, box-shadow .16s ease; }
+    #tab-master button:hover, #tab-penjualan button:hover:not(:disabled), #tab-clr button:hover:not(:disabled) { filter: brightness(1.035); }
+    #tab-master button[onclick="exportCurrentTabCsv()"], #tab-penjualan button[onclick="exportCurrentTabCsv()"], #tab-clr button[onclick="exportCurrentTabCsv()"] { border-radius: 13px !important; background: var(--ranch-pine) !important; box-shadow: 0 6px 14px rgba(23,57,44,.16); }
+    #tab-penjualan aside > section:first-child { border-top: 3px solid #b27752 !important; }
+    #tab-penjualan aside > section:first-child > div p:first-child { color: #a56845 !important; }
+    #tab-penjualan #salesEntrySubmit { min-height: 46px; border-radius: 14px !important; background: #8c5538 !important; box-shadow: 0 8px 18px rgba(140,85,56,.18); }
+    #tab-penjualan aside > section:nth-child(2) { background: linear-gradient(145deg,#f2f4ec,#eaf0e5) !important; }
+    #tab-penjualan aside > section:nth-child(2) p, #tab-penjualan aside > section:nth-child(2) label { color: #526751 !important; }
+    #tab-penjualan .sales-date-group > summary { padding: 16px 18px; color: #35493b; background: #f2f4ed; font-weight: 700; }
+    #tab-penjualan .sales-date-group[open] > summary { border-bottom: 1px solid #e5e8df; }
+    #tab-penjualan #salesDailyReport > *, #tab-penjualan #salesActivityLog > li { border-radius: 13px; }
+    #tab-clr nav[aria-label="Tab CLR"] { padding: 5px !important; border-color: #e0e5d9 !important; border-radius: 17px !important; background: #f7f8f3 !important; box-shadow: 0 4px 14px rgba(38,53,44,.035) !important; }
+    #tab-clr nav[aria-label="Tab CLR"] button { min-height: 44px; border-radius: 12px !important; font-size: 11px !important; font-weight: 750 !important; }
+    #tab-clr nav[aria-label="Tab CLR"] button.bg-slate-900 { background: var(--ranch-pine) !important; box-shadow: 0 5px 12px rgba(23,57,44,.16) !important; }
+    #clrOperationsPanel > section:first-child { border: 0 !important; background: radial-gradient(ellipse at 85% 12%,rgba(183,142,79,.2),transparent 34%),linear-gradient(135deg,#18382c,#284b39 65%,#526b48) !important; box-shadow: 0 16px 34px rgba(23,57,44,.18) !important; }
+    #clrOperationsPanel > section:first-child h3, #clrOperationsPanel > section:first-child p { color: #f8f4e9 !important; }
+    #clrOperationsPanel > aside > section:first-child button { min-height: 120px; border-radius: 20px !important; box-shadow: 0 6px 16px rgba(38,53,44,.05); }
+    #clrOperationsPanel > aside > section:first-child button:hover { transform: translateY(-2px); }
+    #tab-clr #container-clr .clr-pen-card { border-color: #e2e7dd !important; border-radius: 21px !important; background: #fffefa !important; box-shadow: 0 7px 21px rgba(38,53,44,.055) !important; }
+    #tab-clr #container-clr .clr-pen-card > div:first-child > div:last-child { border-radius: 14px !important; background: var(--ranch-pine) !important; }
+    #tab-clr #clrPenMovementSubmit { background: #315c48 !important; }
+    #tab-clr #clrSackFeedingSubmit { background: #477a50 !important; }
+    #tab-clr #clrPenHistoryPanel, #tab-clr #clrDetailToolbar { border-color: #dfe6d9 !important; border-radius: 21px !important; background: #fffefa !important; }
+    #tab-clr #clrShipmentFeedingStatus, #tab-clr #clrFeedingReportStatus { border-radius: 12px; }
+    #detailModal > div, #salesDeliveryModal > div { border-color: #e5e6dc !important; border-radius: 26px !important; box-shadow: 0 26px 80px rgba(20,35,27,.25) !important; }
+    #detailModal h3, #salesDeliveryModal h3 { color: var(--ranch-pine) !important; font-family: Georgia, "Times New Roman", serif; font-size: 21px; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid rgba(165,104,69,.42); outline-offset: 3px; }
+    @media (max-width: 640px) {
+      body > section.mx-auto.max-w-7xl { padding-top: 22px !important; padding-bottom: 16px !important; }
+      .dashboard-hero { min-height: 150px; padding: 23px 21px; border-radius: 23px; }
+      .dashboard-hero h3 { font-size: 30px; }
+      main.mx-auto { padding-right: 14px !important; padding-left: 14px !important; }
+      #container-master > div, #container-penjualan .sales-date-group { border-radius: 17px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { #tab-master *, #tab-penjualan *, #tab-clr * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
 </head>
 <body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
