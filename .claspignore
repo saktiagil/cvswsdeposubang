@@ -2,3 +2,5 @@ pwa/**
 firebase.json
 .firebase/**
 functions/**
+frontend/**
+node_modules/**

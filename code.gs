@@ -1,5 +1,6 @@
-function doGet() {
-  return HtmlService.createTemplateFromFile('Index')
+function doGet(e) {
+  var useLegacyDashboard = e && e.parameter && e.parameter.legacy === '1';
+  return HtmlService.createTemplateFromFile(useLegacyDashboard ? 'Index' : 'DashboardReact')
     .evaluate()
     .setTitle('Dashboard Peternakan - Mobile')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
