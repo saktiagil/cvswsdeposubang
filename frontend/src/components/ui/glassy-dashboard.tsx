@@ -154,7 +154,10 @@ export default function GlassyDashboard() {
   const currentTable = currentTab ? data[currentTab] : undefined
   const currentState = currentTab ? states[currentTab] : 'ready'
   const legacyUrl = useMemo(() => {
-    const url = new URL(window.location.href)
+    const appUrl = document.querySelector<HTMLMetaElement>('meta[name="apps-script-url"]')?.content
+    const url = new URL(appUrl || window.location.href)
+    url.search = ''
+    url.hash = ''
     url.searchParams.set('legacy', '1')
     return url.toString()
   }, [])

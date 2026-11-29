@@ -16,6 +16,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17392c">
   <meta name="description" content="Dashboard monitoring ternak CV.SWS Depo Subang.">
+  <meta name="apps-script-url" content="<?= APP_SCRIPT_URL ?>">
   <title>Dashboard Peternakan - CV.SWS</title>
   <style>${css}</style>
 </head>
