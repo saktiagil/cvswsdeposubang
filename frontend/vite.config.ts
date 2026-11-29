@@ -8,6 +8,9 @@ export default defineConfig({
     alias: { '@': resolve(fileURLToPath(new URL('.', import.meta.url)), 'src') },
   },
   plugins: [react()],
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/main.tsx', import.meta.url)),
