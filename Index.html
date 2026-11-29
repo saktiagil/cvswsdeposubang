@@ -293,6 +293,39 @@
       #container-master > div, #container-penjualan .sales-date-group { border-radius: 17px !important; }
     }
     @media (prefers-reduced-motion: reduce) { #tab-master *, #tab-penjualan *, #tab-clr * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    /* New identity: midnight operations console; behavior hooks and DOM IDs remain unchanged. */
+    :root { --ops-bg:#101820; --ops-panel:#17232d; --ops-text:#e8eef1; --ops-muted:#91a1aa; --ops-line:#34444e; --ops-lime:#c6ef62; }
+    body.bg-appleBg { color:var(--ops-text)!important; background:linear-gradient(150deg,#101820,#182630 58%,#202b2a)!important; }
+    header.sticky { color:var(--ops-text)!important; border-color:var(--ops-line)!important; background:rgba(16,24,32,.96)!important; box-shadow:0 8px 30px #0005!important; }
+    header.sticky > div:first-child span > span:first-child,#pageTitle { color:var(--ops-lime)!important; font-family:ui-sans-serif,system-ui,sans-serif!important; font-weight:850!important; letter-spacing:-.04em!important; }
+    header.sticky > div:first-child span > span:last-child,#pageSubtitle { color:var(--ops-muted)!important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] { background:#17232d!important; border-color:var(--ops-line)!important; box-shadow:0 14px 32px #0003!important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item { border-radius:11px!important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item.bg-appleBlue { color:#101820!important; background:var(--ops-lime)!important; box-shadow:none!important; }
+    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item:not(.bg-appleBlue) { color:#a9b7bd!important; }
+    .dashboard-hero,.dashboard-hero-master,.dashboard-hero-sales,.dashboard-hero-clr { border:1px solid #56656c!important; border-radius:9px!important; background:linear-gradient(110deg,#273943,#18242d 65%,#34443b)!important; box-shadow:0 18px 42px #0004!important; }
+    .dashboard-hero h3 { color:#f4f6ed!important; font-family:ui-sans-serif,system-ui,sans-serif!important; font-weight:850!important; letter-spacing:-.05em!important; }
+    .dashboard-hero-kicker { color:var(--ops-lime)!important; }
+    #tab-master aside>section,#tab-master>section>section,#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section,#container-master>div,#container-penjualan .sales-date-group,#clrDetailToolbar,#clrPenHistoryPanel { color:var(--ops-text)!important; border-color:var(--ops-line)!important; border-radius:9px!important; background:#17232d!important; box-shadow:0 12px 28px #0003!important; }
+    #tab-master h3,#tab-penjualan h3,#tab-clr h3,#tab-clr h4 { color:#eef2eb!important; }
+    #container-master table,#container-penjualan table { color:#d7e0e3!important; }
+    #container-master table thead,#container-penjualan table thead,#tab-penjualan .sales-date-group>summary { color:#c9d4d7!important; background:#263641!important; }
+    #container-master table th,#container-penjualan table th,#container-master table td,#container-penjualan table td { border-color:#34444e!important; }
+    #container-master table tbody tr:hover,#container-penjualan table tbody tr:hover { background:#283a43!important; }
+    #tab-master input,#tab-master select,#tab-penjualan input,#tab-penjualan select,#tab-clr input:not([type="checkbox"]),#tab-clr select,#tab-clr textarea { color:#eef2eb!important; border-color:#3a4b54!important; background:#111b23!important; }
+    #statusInfo { color:var(--ops-lime)!important; border-color:#415344!important; background:#27362e!important; }
+    #tab-penjualan #salesEntrySubmit,#tab-clr #clrPenMovementSubmit,#tab-clr #clrSackFeedingSubmit { color:#111b20!important; background:var(--ops-lime)!important; }
+    #tab-clr nav[aria-label="Tab CLR"] { border-color:var(--ops-line)!important; background:#101a22!important; }
+    #tab-clr nav[aria-label="Tab CLR"] button.bg-slate-900 { color:#111b20!important; background:var(--ops-lime)!important; }
+    .dashboard-pager { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:12px 0; padding:10px 14px; color:#adbbc0; border:1px solid var(--ops-line); border-radius:9px; background:var(--ops-panel); font-size:11px; }
+    .dashboard-pager>div { display:flex; align-items:center; gap:10px; }
+    .dashboard-pager button { width:32px; height:30px; color:#111b20; border:0; border-radius:7px; background:var(--ops-lime); font-size:19px; }
+    .dashboard-pager button:disabled { color:#718087; background:#26343c; cursor:not-allowed; }
+    .dashboard-pager strong { color:#e8eef1; font-size:10px; }
+    #detailModal>div,#salesDeliveryModal>div { color:#e8eef1!important; border-color:var(--ops-line)!important; background:#17232d!important; }
+    #detailModal h3,#salesDeliveryModal h3 { color:var(--ops-lime)!important; font-family:ui-sans-serif,system-ui,sans-serif!important; }
+    @media(max-width:640px){.dashboard-pager{align-items:flex-start;flex-direction:column}.dashboard-pager>div{width:100%;justify-content:space-between}}
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline-color:#c6ef62!important; }
   </style>
 </head>
 <body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
@@ -4912,7 +4945,10 @@
         return;
       }
 
-      results.innerHTML = filteredRows.map(row => {
+      const pageCount = Math.max(1, Math.ceil(filteredRows.length / dashboardPageSize));
+      dashboardPageState.salesFilter = Math.min(dashboardPageState.salesFilter, pageCount - 1);
+      const pageRows = filteredRows.slice(dashboardPageState.salesFilter * dashboardPageSize, (dashboardPageState.salesFilter + 1) * dashboardPageSize);
+      results.innerHTML = pageRows.map(row => {
         const eartag = normalizeCategoryValue(lookupByHeader(headers, row, 'eartag'));
         const date = normalizeCategoryValue(lookupByHeader(headers, row, 'tanggal panen'));
         const destination = normalizeCategoryValue(lookupByHeader(headers, row, 'tujuan'));
@@ -4944,6 +4980,28 @@
           </article>
         `;
       }).join('');
+      renderPager(results, 'salesFilter', filteredRows.length);
+    }
+
+    const dashboardPageSize = 100;
+    const dashboardPageState = { master: 0, salesFilter: 0 };
+    function renderPager(container, key, total) {
+      const pageCount = Math.max(1, Math.ceil(total / dashboardPageSize));
+      dashboardPageState[key] = Math.min(dashboardPageState[key] || 0, pageCount - 1);
+      let pager = container.querySelector(`[data-dashboard-pager="${key}"]`);
+      if (!pager) {
+        pager = document.createElement('div');
+        pager.dataset.dashboardPager = key;
+        pager.className = 'dashboard-pager';
+        container.appendChild(pager);
+      }
+      const page = dashboardPageState[key];
+      const first = total ? page * dashboardPageSize + 1 : 0;
+      const last = Math.min(total, (page + 1) * dashboardPageSize);
+      pager.innerHTML = `<span>${first.toLocaleString('id-ID')}–${last.toLocaleString('id-ID')} dari ${total.toLocaleString('id-ID')}</span><div><button type="button" ${page === 0 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹</button><strong>Halaman ${page + 1} / ${pageCount}</strong><button type="button" ${page >= pageCount - 1 ? 'disabled' : ''} aria-label="Halaman berikutnya">›</button></div>`;
+      const buttons = pager.querySelectorAll('button');
+      buttons[0].onclick = () => { dashboardPageState[key] = Math.max(0, page - 1); applyFilters(); };
+      buttons[1].onclick = () => { dashboardPageState[key] = Math.min(pageCount - 1, page + 1); applyFilters(); };
     }
 
     function applyFilters() {
@@ -4956,6 +5014,12 @@
       const dateVal = controls.date ? controls.date.value : 'ALL';
       const dateFrom = controls.dateFrom ? controls.dateFrom.value : '';
       const dateTo = controls.dateTo ? controls.dateTo.value : '';
+      const filterSignature = [currentTab, searchVal, catVal, penVal, shipmentVal, dateVal, dateFrom, dateTo].join('|');
+      if (window.__dashboardFilterSignature !== filterSignature) {
+        dashboardPageState.master = 0;
+        dashboardPageState.salesFilter = 0;
+        window.__dashboardFilterSignature = filterSignature;
+      }
       const container = document.getElementById(`container-${currentTab}`);
       if (currentTab === 'penjualan') {
         const filteredSales = getFilteredSalesRows(
@@ -5000,6 +5064,15 @@
         const visibleCards = [...group.querySelectorAll('.data-card')].filter(card => card.style.display !== 'none');
         group.style.display = visibleCards.length ? '' : 'none';
       });
+      if (currentTab === 'master') {
+        const rows = [...container.querySelectorAll('tbody tr.data-card')];
+        const visibleRows = rows.filter(row => row.style.display !== 'none');
+        const pageCount = Math.max(1, Math.ceil(visibleRows.length / dashboardPageSize));
+        dashboardPageState.master = Math.min(dashboardPageState.master, pageCount - 1);
+        const start = dashboardPageState.master * dashboardPageSize;
+        visibleRows.forEach((row, index) => { if (index < start || index >= start + dashboardPageSize) row.style.display = 'none'; });
+        renderPager(container, 'master', visibleRows.length);
+      }
     }
 
     document.addEventListener('DOMContentLoaded', function() {
