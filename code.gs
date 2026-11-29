@@ -1,7 +1,11 @@
 function doGet() {
   return HtmlService.createTemplateFromFile('Index').evaluate()
     .setTitle('Dashboard Peternakan - Mobile')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+}
+
+function include(filename) {
+  return HtmlService.createHtmlOutputFromFile(filename).getContent();
 }
 
 // Konfigurasi ID File Spreadsheet Resmi

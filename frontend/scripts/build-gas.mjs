@@ -5,6 +5,19 @@ const projectRoot = resolve(import.meta.dirname, '..')
 const workspaceRoot = resolve(projectRoot, '..')
 const js = await readFile(resolve(projectRoot, 'dist/dashboard.js'), 'utf8')
 const jsBase64 = Buffer.from(js, 'utf8').toString('base64')
+const motionJs = await readFile(resolve(projectRoot, 'dist/dashboard-motion.js'), 'utf8')
+const motionBase64 = Buffer.from(motionJs, 'utf8').toString('base64')
+const motionHtml = `<script type="text/plain" id="dashboard-motion-bundle">${motionBase64}</script>
+<script>
+  (function() {
+    const encoded = atob(document.getElementById('dashboard-motion-bundle').textContent)
+    const bytes = Uint8Array.from(encoded, character => character.charCodeAt(0))
+    const motion = document.createElement('script')
+    motion.textContent = new TextDecoder('utf-8').decode(bytes)
+    document.body.append(motion)
+  })()
+</script>`
+await writeFile(resolve(workspaceRoot, 'LegacyMotion.html'), motionHtml, 'utf8')
 const cssFile = (await readdir(resolve(projectRoot, 'dist'))).find(file => file.endsWith('.css'))
 if (!cssFile) throw new Error('Vite did not emit a CSS bundle.')
 const css = await readFile(resolve(projectRoot, 'dist', cssFile), 'utf8')

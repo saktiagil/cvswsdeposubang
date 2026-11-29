@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/build-gas.mjs",
+    "build": "tsc -b && vite build && vite build --config vite.motion.config.ts && node scripts/build-gas.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

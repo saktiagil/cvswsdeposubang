@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CV.SWS Depo Subang - Monitoring Sapi</title>
   
   <!-- Tailwind CSS CDN -->
@@ -293,36 +293,67 @@
       #container-master > div, #container-penjualan .sales-date-group { border-radius: 17px !important; }
     }
     @media (prefers-reduced-motion: reduce) { #tab-master *, #tab-penjualan *, #tab-clr * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
-    /* New identity: midnight operations console; behavior hooks and DOM IDs remain unchanged. */
-    :root { --ranch-glass-line:rgba(255,255,255,.72); --ranch-glass-shadow:0 14px 38px rgba(38,53,44,.09); }
-    body.bg-appleBg { background:radial-gradient(ellipse at 95% 0%,#e8eadc 0,transparent 32rem),#f3f2ec!important; }
-    header.sticky { width:min(calc(100% - 32px),1530px); min-height:68px; margin:14px auto 0; padding-right:clamp(18px,4vw,36px)!important; padding-left:clamp(18px,4vw,36px)!important; border:1px solid var(--ranch-glass-line)!important; border-radius:22px; background:rgba(255,255,255,.72)!important; box-shadow:var(--ranch-glass-shadow)!important; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
-    header.sticky > div:first-child svg { color:#477354!important; }
-    header.sticky > div:first-child span > span:first-child { color:#17392c!important; letter-spacing:.04em; }
-    header.sticky > div:first-child span > span:last-child { color:#828a7c!important; }
-    #displayModeButton,#refreshButton { border-color:#dfe4d8!important; color:#4b614e!important; background:rgba(255,255,255,.84)!important; }
-    #displayModeButton { min-height:36px; padding:0 14px!important; border-radius:12px; }
-    #refreshButton { width:38px!important; height:38px!important; border-radius:13px; }
-    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] { max-width:460px!important; margin-top:14px; padding:5px!important; border:1px solid var(--ranch-glass-line)!important; border-radius:18px!important; background:rgba(255,255,255,.72)!important; box-shadow:0 8px 24px rgba(38,53,44,.055)!important; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
-    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item { min-height:42px; border-radius:13px!important; font-size:12px!important; font-weight:700!important; }
-    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item.bg-appleBlue { color:#fff!important; background:#193b2e!important; box-shadow:0 5px 12px rgba(23,57,44,.2)!important; }
-    body > div.mx-auto nav[aria-label="Navigasi tab dashboard"] .nav-item:not(.bg-appleBlue) { color:#7a8379!important; }
-    body > section.mx-auto.max-w-7xl { padding-top:30px!important; padding-bottom:22px!important; }
-    #pageTitle { color:#17392c!important; }
-    #statusInfo { border-color:#dce7d8!important; color:#4e7654!important; background:#edf4e9!important; }
-    main.mx-auto { max-width:1600px; padding-bottom:48px!important; }
-    .dashboard-hero { border:1px solid rgba(255,255,255,.25)!important; border-radius:26px!important; box-shadow:0 18px 38px rgba(23,57,44,.15)!important; backdrop-filter:blur(12px); }
-    #tab-master aside>section,#tab-master>section>section,#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section,#clrDetailToolbar,#clrPenHistoryPanel { border-color:#e5e6dc!important; border-radius:22px!important; box-shadow:0 8px 24px rgba(26,43,33,.055)!important; }
-    #container-master>div,#container-penjualan .sales-date-group { border-color:#e2e5da!important; border-radius:20px!important; box-shadow:0 8px 24px rgba(38,53,44,.06)!important; }
-    #container-master table thead,#container-penjualan table thead { background:#eff2e9!important; }
-    #container-master table tbody tr:hover,#container-penjualan table tbody tr:hover { background:#f1f5ed!important; }
-    #tab-master input,#tab-master select,#tab-penjualan input,#tab-penjualan select,#tab-clr input:not([type="checkbox"]),#tab-clr select,#tab-clr textarea { border-color:#e0e4d9!important; border-radius:13px!important; }
-    #tab-master input:focus,#tab-master select:focus,#tab-penjualan input:focus,#tab-penjualan select:focus,#tab-clr input:focus,#tab-clr select:focus,#tab-clr textarea:focus { border-color:#78946f!important; box-shadow:0 0 0 3px rgba(120,148,111,.14)!important; }
-    #tab-penjualan #salesEntrySubmit,#tab-clr #clrPenMovementSubmit,#tab-clr #clrSackFeedingSubmit { border-radius:14px!important; box-shadow:0 7px 16px rgba(24,59,46,.13)!important; }
-    #tab-clr nav[aria-label="Tab CLR"] { border-color:#e4e7dc!important; border-radius:18px!important; background:rgba(255,255,255,.78)!important; }
-    #tab-clr nav[aria-label="Tab CLR"] button { min-height:42px; border-radius:13px; }
-    #detailModal>div,#salesDeliveryModal>div { border-radius:22px!important; box-shadow:0 20px 60px rgba(28,43,33,.22); }
-    button:focus-visible,a:focus-visible,summary:focus-visible { outline-color:#c6ef62!important; }
+    :root { --dashboard-bg:#f5f6f7; --dashboard-surface:#fff; --dashboard-ink:#17191c; --dashboard-muted:#737982; --dashboard-line:#e7e9ed; --dashboard-accent:#315b45; --dashboard-radius:16px; }
+    html { scroll-behavior:smooth; }
+    body.bg-appleBg { color:var(--dashboard-ink)!important; background:radial-gradient(ellipse at 88% 0%,#e9eee9 0,transparent 34rem),var(--dashboard-bg)!important; font-family:Inter,Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important; }
+    header.sticky { width:min(calc(100% - 290px),1280px); min-height:68px; margin:14px max(calc((100% - 1530px)/2),16px) 0 auto; padding:9px 22px!important; border:1px solid rgba(255,255,255,.9)!important; border-radius:var(--dashboard-radius); background:rgba(255,255,255,.84)!important; box-shadow:0 4px 16px rgba(18,24,32,.045)!important; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    header.sticky > div:first-child svg { color:var(--dashboard-accent)!important; }
+    header.sticky > div:first-child span > span:first-child { color:var(--dashboard-ink)!important; letter-spacing:-.02em; }
+    header.sticky > div:first-child span > span:last-child { color:var(--dashboard-muted)!important; }
+    #displayModeButton,#refreshButton { min-height:40px!important; border:1px solid var(--dashboard-line)!important; border-radius:11px!important; color:#41464d!important; background:#fff!important; }
+    #displayModeButton { padding:0 13px!important; font-size:11px!important; }
+    #refreshButton { width:40px!important; height:40px!important; }
+    #workspaceSidebar { position:fixed; z-index:55; top:96px; bottom:18px; left:max(calc((100% - 1530px)/2),16px); display:flex; width:224px; flex-direction:column; gap:14px; padding:18px 12px 12px; border:1px solid rgba(255,255,255,.9); border-radius:20px; background:rgba(255,255,255,.86); box-shadow:0 8px 28px rgba(18,24,32,.055); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .workspace-sidebar-label { margin:2px 10px 0; color:#9297a0; font-size:10px; font-weight:750; letter-spacing:.14em; }
+    #workspaceSidebar nav { display:grid; gap:5px; width:100%; max-width:none; margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
+    #workspaceSidebar .nav-item { display:flex; min-height:46px; align-items:center; justify-content:flex-start; gap:12px; padding:0 12px; border-radius:11px!important; color:#656b75!important; text-align:left; font-size:12px!important; font-weight:650!important; }
+    #workspaceSidebar .nav-item svg { width:18px; height:18px; flex:none; }
+    #workspaceSidebar .nav-item.bg-appleBlue { color:#fff!important; background:#1e2429!important; box-shadow:0 4px 10px rgba(24,31,37,.13)!important; }
+    #workspaceSidebar .nav-item:not(.bg-appleBlue):hover { color:#20252a!important; background:#f1f3f5!important; }
+    .workspace-sidebar-footer { display:grid; gap:4px; margin-top:auto; padding:13px 10px 7px; border-top:1px solid var(--dashboard-line); color:var(--dashboard-muted); font-size:10px; }
+    .workspace-sidebar-footer strong { color:#333941; font-size:11px; }
+    body > section.mx-auto.max-w-7xl,main.mx-auto { width:min(calc(100% - 290px),1280px); margin-right:max(calc((100% - 1530px)/2),16px)!important; margin-left:max(calc((100% - 1530px)/2 + 250px),266px)!important; }
+    body > section.mx-auto.max-w-7xl { padding:28px 4px 19px!important; }
+    #pageTitle { color:var(--dashboard-ink)!important; font-family:inherit!important; font-size:clamp(28px,3vw,36px)!important; font-weight:720!important; letter-spacing:-.045em!important; }
+    #pageSubtitle { margin-top:6px; color:var(--dashboard-muted)!important; font-size:13px!important; }
+    #statusInfo { display:inline-flex; min-height:28px; align-items:center; gap:8px; margin-top:10px; padding:5px 10px; border:1px solid #dfe9e1; border-radius:999px; color:#356149!important; background:#eef5ef; font-size:10px!important; font-weight:700; }
+    #statusInfo::before { width:7px; height:7px; border-radius:50%; background:#4d9b68; box-shadow:0 0 0 3px rgba(77,155,104,.14); content:""; }
+    main.mx-auto { max-width:1280px; padding:0 0 50px!important; }
+    .dashboard-hero { min-height:164px; padding:clamp(24px,3vw,36px); border:1px solid rgba(255,255,255,.35)!important; border-radius:20px!important; background:linear-gradient(112deg,#253b32,#315544 65%,#667856)!important; box-shadow:0 12px 26px rgba(24,40,31,.1)!important; }
+    .dashboard-hero h3 { font-family:inherit!important; font-size:clamp(28px,3.2vw,38px)!important; font-weight:680!important; letter-spacing:-.045em!important; }
+    .dashboard-hero p { font-size:12px!important; line-height:1.7; }
+    #tab-master aside>section,#tab-master>section>section,#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section,#clrDetailToolbar,#clrPenHistoryPanel { border-color:var(--dashboard-line)!important; border-radius:var(--dashboard-radius)!important; box-shadow:0 2px 8px rgba(18,24,32,.035)!important; }
+    #tab-master aside>section:not(:first-child),#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section { padding:18px!important; }
+    #container-master>div,#container-penjualan .sales-date-group,#container-clr .clr-pen-card { border-color:var(--dashboard-line)!important; border-radius:14px!important; box-shadow:0 2px 8px rgba(18,24,32,.035)!important; }
+    #container-master table thead,#container-penjualan table thead { background:#f6f7f8!important; }
+    #container-master table th,#container-penjualan table th { color:#626974!important; font-weight:700; }
+    #container-master table tbody tr:hover,#container-penjualan table tbody tr:hover { background:#f6f8f6!important; }
+    #tab-master input,#tab-master select,#tab-penjualan input,#tab-penjualan select,#tab-clr input:not([type="checkbox"]),#tab-clr select,#tab-clr textarea { min-height:42px; border-color:#dfe2e6!important; border-radius:10px!important; background-color:#fff; }
+    #tab-master input:focus,#tab-master select:focus,#tab-penjualan input:focus,#tab-penjualan select:focus,#tab-clr input:focus,#tab-clr select:focus,#tab-clr textarea:focus { border-color:#728b79!important; box-shadow:0 0 0 3px rgba(76,120,88,.13)!important; }
+    #tab-penjualan #salesEntrySubmit,#tab-clr #clrPenMovementSubmit,#tab-clr #clrSackFeedingSubmit { min-height:44px; border-radius:11px!important; box-shadow:0 3px 8px rgba(24,40,31,.1)!important; }
+    #tab-clr nav[aria-label="Tab CLR"] { border-color:var(--dashboard-line)!important; border-radius:14px!important; background:#f7f8f9!important; }
+    #tab-clr nav[aria-label="Tab CLR"] button { min-height:42px; border-radius:10px; }
+    #detailModal>div,#salesDeliveryModal>div { border-color:var(--dashboard-line)!important; border-radius:18px!important; box-shadow:0 20px 60px rgba(28,43,33,.2); }
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid rgba(49,91,69,.42)!important; outline-offset:3px; }
+    @media(max-width:900px) and (min-width:701px){#workspaceSidebar{left:10px;width:190px}header.sticky{width:calc(100% - 230px);margin-right:10px}body>section.mx-auto.max-w-7xl,main.mx-auto{width:calc(100% - 230px);margin-right:10px!important;margin-left:220px!important}}
+    @media(max-width:700px){
+      header.sticky{position:sticky!important;top:8px;width:calc(100% - 20px);min-height:62px;margin:8px 10px 0;padding:7px 12px!important;border-radius:15px}
+      #workspaceSidebar{top:auto;right:10px;bottom:max(9px,env(safe-area-inset-bottom));left:10px;width:auto;gap:0;padding:5px;border-radius:16px}
+      .workspace-sidebar-label,.workspace-sidebar-footer{display:none}
+      #workspaceSidebar nav{display:flex;justify-content:space-around;gap:3px}
+      #workspaceSidebar .nav-item{min-height:50px;flex:1;flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;border-radius:11px!important;font-size:10px!important}
+      #workspaceSidebar .nav-item svg{width:18px;height:18px}
+      body>section.mx-auto.max-w-7xl,main.mx-auto{width:calc(100% - 24px);margin-right:12px!important;margin-left:12px!important}
+      body>section.mx-auto.max-w-7xl{padding:22px 2px 14px!important}
+      #pageTitle{font-size:29px!important}
+      #pageSubtitle{font-size:12px!important}
+      main.mx-auto{padding-bottom:105px!important}
+      .dashboard-hero{min-height:142px;padding:22px 19px;border-radius:17px!important}
+      .dashboard-hero h3{font-size:28px!important}
+      .dashboard-hero p{font-size:11px!important}
+      #tab-master aside>section:not(:first-child),#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section{padding:14px!important}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
   </style>
 </head>
 <body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
@@ -389,19 +420,24 @@
     </div>
   </header>
 
-  <div class="mx-auto flex w-full max-w-[1600px] justify-center px-4 pt-3 sm:px-6 xl:px-8">
+  <aside id="workspaceSidebar" aria-label="Navigasi ruang kerja">
+    <p class="workspace-sidebar-label">RUANG KERJA</p>
     <nav class="apple-glass flex w-full max-w-sm items-center space-x-1 rounded-full border border-appleBorder/80 p-1.5 shadow-sm" aria-label="Navigasi tab dashboard">
-      <button onclick="switchTab('master', this)" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
-        Master
+      <button type="button" aria-controls="tab-master" aria-current="page" onclick="switchTab('master', this)" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8 4 5m13 3 3-3M5 11c0-3.3 2.8-6 7-6s7 2.7 7 6v3c0 3-3 5-7 5s-7-2-7-5v-3Z"/><path d="M9 12h.01M15 12h.01M10 15c1.2 1 2.8 1 4 0"/></svg>
+        <span>Master Data</span>
       </button>
-      <button onclick="switchTab('penjualan', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
-        Penjualan
+      <button type="button" aria-controls="tab-penjualan" onclick="switchTab('penjualan', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+        <span>Penjualan</span>
       </button>
-      <button onclick="switchTab('clr', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
-        CLR
+      <button type="button" aria-controls="tab-clr" onclick="switchTab('clr', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m0 6c-3.5 0-5.5-2-5.5-5.5C10 4.5 12 6.5 12 10Zm0 4c3.5 0 5.5-2 5.5-5.5C14 8.5 12 10.5 12 14Z"/></svg>
+        <span>CLR</span>
       </button>
     </nav>
-  </div>
+    <div class="workspace-sidebar-footer"><strong>CV.SWS · Depo Subang</strong><span>Monitoring operasional peternakan</span></div>
+  </aside>
 
   <section class="mx-auto max-w-7xl space-y-1 px-4 pt-6 pb-4 sm:px-6 sm:pt-8">
     <h2 id="pageTitle" class="text-2xl font-bold tracking-tight text-appleText sm:text-3xl">Master Data</h2>
@@ -1046,6 +1082,7 @@
       document.querySelectorAll('.nav-item').forEach(e => {
         e.classList.remove('bg-appleBlue', 'text-white', 'shadow-sm');
         e.classList.add('text-appleSubtext');
+        e.removeAttribute('aria-current');
       });
 
       document.getElementById(`tab-${tabKey}`).classList.remove('hidden');
@@ -1058,6 +1095,7 @@
       document.getElementById('pageSubtitle').textContent = tabCopy[tabKey][1];
       el.classList.remove('text-appleSubtext');
       el.classList.add('bg-appleBlue', 'text-white', 'shadow-sm');
+      el.setAttribute('aria-current', 'page');
       document.getElementById(`search-${tabKey}`).value = '';
       if (tabKey === 'clr') {
         if (activeClrSubtab === 'shipment-chart') {
@@ -1078,6 +1116,7 @@
         applyFilters();
         updateDashboardSummary();
       }
+      if (window.animateDashboardTab) window.animateDashboardTab(tabKey);
     }
 
     function switchClrSubtab(tabKey, button) {
@@ -1663,7 +1702,10 @@
               cacheData[tabKey] = response.data;
               populateDropdownFilter(response.data, tabKey);
               renderCardView(container, response.data, tabKey);
-              if (currentTab === tabKey) applyFilters();
+              if (currentTab === tabKey) {
+                applyFilters();
+                if (window.animateDashboardContent) window.animateDashboardContent(tabKey);
+              }
               if (tabKey === 'clr') loadKandangSummary(response.data);
               if (tabKey === 'master' && cacheData.clr) {
                 renderCardView(document.getElementById('container-clr'), cacheData.clr, 'clr');
@@ -5085,5 +5127,6 @@
       startDashboard();
     }, { once: true });
   </script>
+  <?!= include('LegacyMotion'); ?>
 </body>
 </html>
