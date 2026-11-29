@@ -354,6 +354,58 @@
       #tab-master aside>section:not(:first-child),#tab-penjualan aside>section,#clrOperationsPanel section,#clrShipmentChartPanel section,#clrFeedingReportPanel section{padding:14px!important}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+    #workspaceMenuButton { display:inline-grid; width:40px; height:40px; flex:none; place-items:center; border:1px solid var(--dashboard-line); border-radius:11px; color:#4d5e51; background:#fff; cursor:pointer; transition:background .16s ease,color .16s ease; }
+    #workspaceMenuButton:hover { color:var(--dashboard-accent); background:#f3f6f2; }
+    .workspace-menu-icon { width:19px; height:19px; }
+    .workspace-quick-search { display:flex; width:min(340px,31vw); min-width:220px; min-height:40px; align-items:center; gap:9px; margin-left:auto; padding:0 10px; border:1px solid var(--dashboard-line); border-radius:11px; color:#7a827d; background:#f8f9f8; }
+    .workspace-quick-search > svg { width:16px; height:16px; flex:none; }
+    .workspace-quick-search input { width:100%; min-width:0; border:0; outline:0; color:var(--dashboard-ink); background:transparent; font:inherit; font-size:11px; }
+    .workspace-quick-search input::placeholder { color:#8b9196; }
+    .workspace-quick-search kbd { min-width:20px; padding:2px 5px; border:1px solid #e3e5e8; border-radius:5px; color:#818791; background:#fff; font:inherit; font-size:10px; line-height:1.4; text-align:center; }
+    #workspaceScrim { position:fixed; inset:0; z-index:54; border:0; background:rgba(25,34,29,.34); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); }
+    #workspaceScrim[hidden] { display:none!important; }
+    body.sidebar-collapsed #workspaceSidebar { width:76px; padding-right:9px; padding-left:9px; }
+    body.sidebar-collapsed .workspace-sidebar-label { overflow:hidden; width:100%; margin-right:0; margin-left:0; font-size:0; }
+    body.sidebar-collapsed #workspaceSidebar .nav-item { justify-content:center; gap:0; padding:0; }
+    body.sidebar-collapsed #workspaceSidebar .nav-item span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+    body.sidebar-collapsed .workspace-sidebar-footer { display:none; }
+    body.sidebar-collapsed header.sticky, body.sidebar-collapsed body > section.mx-auto.max-w-7xl, body.sidebar-collapsed main.mx-auto { width:min(calc(100% - 142px),1428px); }
+    body.sidebar-collapsed header.sticky { margin-right:max(calc((100% - 1530px)/2),16px); }
+    body.sidebar-collapsed > section.mx-auto.max-w-7xl, body.sidebar-collapsed main.mx-auto { margin-right:max(calc((100% - 1530px)/2),16px)!important; margin-left:max(calc((100% - 1530px)/2 + 98px),114px)!important; }
+    @media(max-width:900px) and (min-width:701px) {
+      header.sticky { flex-wrap:wrap; }
+      .workspace-quick-search { order:4; width:100%; max-width:none; flex:1 0 100%; margin-left:0; }
+      body.sidebar-collapsed #workspaceSidebar { left:10px; width:70px; }
+      body.sidebar-collapsed header.sticky { width:calc(100% - 112px); margin-right:10px; }
+      body.sidebar-collapsed > section.mx-auto.max-w-7xl, body.sidebar-collapsed main.mx-auto { width:calc(100% - 112px); margin-right:10px!important; margin-left:102px!important; }
+    }
+    @media(max-width:700px) {
+      header.sticky { display:flex; flex-wrap:wrap; gap:8px; }
+      header.sticky > div:first-child { order:1; margin-right:auto; }
+      #workspaceMenuButton { order:0; }
+      header.sticky > div:last-child { order:2; margin-left:0; }
+      .workspace-quick-search { order:3; width:100%; min-width:0; max-width:none; flex:1 0 100%; margin:0; }
+      .workspace-quick-search kbd { display:none; }
+      #workspaceSidebar { top:78px; right:auto; bottom:max(12px,env(safe-area-inset-bottom)); left:10px; width:min(280px,calc(100vw - 42px)); max-height:calc(100dvh - 94px); gap:14px; padding:16px 12px 12px; border-radius:20px; transform:translateX(calc(-100% - 20px)); transition:transform .22s ease; }
+      body.workspace-sidebar-open #workspaceSidebar { transform:translateX(0); }
+      .workspace-sidebar-label { display:block; }
+      .workspace-sidebar-footer { display:grid; }
+      #workspaceSidebar nav { display:grid; justify-content:stretch; gap:5px; }
+      #workspaceSidebar .nav-item { min-height:46px; flex-direction:row; justify-content:flex-start; gap:12px; padding:0 12px; border-radius:11px!important; font-size:12px!important; }
+      #workspaceSidebar .nav-item span { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
+      #workspaceSidebar .nav-item svg { width:18px; height:18px; }
+      body.sidebar-collapsed #workspaceSidebar { width:min(280px,calc(100vw - 42px)); padding:16px 12px 12px; }
+      body.sidebar-collapsed .workspace-sidebar-label { width:auto; margin:2px 10px 0; font-size:10px; }
+      body.sidebar-collapsed #workspaceSidebar .nav-item { justify-content:flex-start; gap:12px; padding:0 12px; }
+      body.sidebar-collapsed #workspaceSidebar .nav-item span { position:static; width:auto; height:auto; overflow:visible; clip:auto; white-space:normal; }
+      body.sidebar-collapsed .workspace-sidebar-footer { display:grid; }
+      #workspaceScrim { z-index:54; }
+      body > section.mx-auto.max-w-7xl, main.mx-auto { width:calc(100% - 24px); margin-right:12px!important; margin-left:12px!important; }
+      main.mx-auto { padding-bottom:40px!important; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #workspaceSidebar, #workspaceMenuButton { transition:none!important; }
+    }
   </style>
 </head>
 <body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
@@ -410,6 +462,14 @@
         <span class="block text-[10px] font-medium tracking-[0.12em] text-appleSubtext">DEPO SUBANG</span>
       </span>
     </div>
+    <button id="workspaceMenuButton" type="button" onclick="toggleWorkspaceSidebar()" aria-controls="workspaceSidebar" aria-expanded="true" aria-label="Ciutkan navigasi" title="Ciutkan navigasi">
+      <svg class="workspace-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 6v12"/></svg>
+    </button>
+    <label id="workspaceQuickSearch" class="workspace-quick-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="workspaceSearchInput" type="search" placeholder="Cari di Master Data..." aria-label="Cari pada tab aktif" oninput="syncWorkspaceSearch(this.value)">
+      <kbd>/</kbd>
+    </label>
     <div class="flex items-center gap-2">
       <button id="displayModeButton" type="button" onclick="toggleVisitorMode()" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-slate-600 shadow-sm" aria-pressed="false" title="Beralih ke Mode Pengunjung">Mode Biasa</button>
       <button id="refreshButton" onclick="refreshDashboard()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-appleBorder shadow-sm text-appleText hover:bg-slate-50 transition-all" aria-label="Refresh data">
@@ -438,6 +498,7 @@
     </nav>
     <div class="workspace-sidebar-footer"><strong>CV.SWS · Depo Subang</strong><span>Monitoring operasional peternakan</span></div>
   </aside>
+  <button id="workspaceScrim" class="workspace-scrim" type="button" onclick="closeWorkspaceSidebar()" aria-label="Tutup navigasi" hidden></button>
 
   <section class="mx-auto max-w-7xl space-y-1 px-4 pt-6 pb-4 sm:px-6 sm:pt-8">
     <h2 id="pageTitle" class="text-2xl font-bold tracking-tight text-appleText sm:text-3xl">Master Data</h2>
@@ -1021,6 +1082,82 @@
     let salesMasterLookupCallbacks = [];
     let pendingSalesDelivery = null;
 
+    function toggleWorkspaceSidebar() {
+      const button = document.getElementById('workspaceMenuButton');
+      const scrim = document.getElementById('workspaceScrim');
+      const sidebar = document.getElementById('workspaceSidebar');
+      const isMobile = window.matchMedia('(max-width: 700px)').matches;
+      if (isMobile) {
+        const isOpen = document.body.classList.toggle('workspace-sidebar-open');
+        scrim.hidden = !isOpen;
+        sidebar.setAttribute('aria-hidden', String(!isOpen));
+        sidebar.inert = !isOpen;
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+        button.title = isOpen ? 'Tutup navigasi' : 'Buka navigasi';
+        return;
+      }
+
+      const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
+      button.setAttribute('aria-expanded', String(!isCollapsed));
+      button.setAttribute('aria-label', isCollapsed ? 'Perluas navigasi' : 'Ciutkan navigasi');
+      button.title = isCollapsed ? 'Perluas navigasi' : 'Ciutkan navigasi';
+    }
+
+    function closeWorkspaceSidebar() {
+      const wasOpen = document.body.classList.contains('workspace-sidebar-open');
+      document.body.classList.remove('workspace-sidebar-open');
+      document.getElementById('workspaceScrim').hidden = true;
+      const sidebar = document.getElementById('workspaceSidebar');
+      const button = document.getElementById('workspaceMenuButton');
+      const isMobile = window.matchMedia('(max-width: 700px)').matches;
+      const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+      sidebar.setAttribute('aria-hidden', String(isMobile));
+      sidebar.inert = isMobile;
+      button.setAttribute('aria-expanded', String(isMobile ? false : !isCollapsed));
+      button.setAttribute('aria-label', isMobile ? 'Buka navigasi' : isCollapsed ? 'Perluas navigasi' : 'Ciutkan navigasi');
+      button.title = button.getAttribute('aria-label');
+      if (isMobile && wasOpen) button.focus();
+    }
+
+    function syncWorkspaceSearch(value) {
+      const search = document.getElementById(`search-${currentTab}`);
+      if (!search) return;
+      search.value = value;
+      applyFilters();
+    }
+
+    function initializeWorkspaceShell() {
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        const button = document.getElementById('workspaceMenuButton');
+        const sidebar = document.getElementById('workspaceSidebar');
+        sidebar.setAttribute('aria-hidden', 'true');
+        sidebar.inert = true;
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Buka navigasi');
+        button.title = 'Buka navigasi';
+      } else {
+        const sidebar = document.getElementById('workspaceSidebar');
+        sidebar.setAttribute('aria-hidden', 'false');
+        sidebar.inert = false;
+      }
+      document.addEventListener('keydown', event => {
+        const target = event.target;
+        const isEditing = target instanceof HTMLElement
+          && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+        if (event.key === '/' && !isEditing) {
+          event.preventDefault();
+          document.getElementById('workspaceSearchInput').focus();
+        } else if (event.key === 'Escape') {
+          closeWorkspaceSidebar();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (!window.matchMedia('(max-width: 700px)').matches) closeWorkspaceSidebar();
+      });
+      window.matchMedia('(max-width: 700px)').addEventListener('change', closeWorkspaceSidebar);
+    }
+
     function updateDisplayModeButton() {
       const button = document.getElementById('displayModeButton');
       if (!button) return;
@@ -1093,10 +1230,14 @@
       };
       document.getElementById('pageTitle').textContent = tabCopy[tabKey][0];
       document.getElementById('pageSubtitle').textContent = tabCopy[tabKey][1];
+      const workspaceSearch = document.getElementById('workspaceSearchInput');
+      workspaceSearch.value = '';
+      workspaceSearch.placeholder = `Cari di ${tabCopy[tabKey][0]}...`;
       el.classList.remove('text-appleSubtext');
       el.classList.add('bg-appleBlue', 'text-white', 'shadow-sm');
       el.setAttribute('aria-current', 'page');
       document.getElementById(`search-${tabKey}`).value = '';
+      closeWorkspaceSidebar();
       if (tabKey === 'clr') {
         if (activeClrSubtab === 'shipment-chart') {
           loadClrShipmentFeedingChart();
@@ -5045,6 +5186,10 @@
 
     function applyFilters() {
       const controls = getTabControls(currentTab);
+      const workspaceSearch = document.getElementById('workspaceSearchInput');
+      if (workspaceSearch && workspaceSearch.value !== controls.search.value) {
+        workspaceSearch.value = controls.search.value;
+      }
       if (!cacheData[currentTab]) return;
       const searchVal = controls.search.value.trim().toLowerCase();
       const catVal = controls.category.value.toLowerCase();
@@ -5115,6 +5260,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function() {
+      initializeWorkspaceShell();
       updateDisplayModeButton();
       const modal = document.getElementById('detailModal');
       if (modal) {
