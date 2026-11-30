@@ -387,3 +387,92 @@ if (document.readyState === 'loading') {
 } else {
   boot()
 }
+
+
+
+// --- RANCH PREMIUM ENHANCEMENTS: Grain, Ambient Glow, Card Tilt, Shimmer ---
+function initRanchEnhancements() {
+  if (document.getElementById('ranch-enhancements-style')) return;
+  
+  const style = document.createElement('style');
+  style.id = 'ranch-enhancements-style';
+  style.textContent = `
+    /* Ambient Grain Overlay */
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 99999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Pulsing Glow in background */
+    .ranch-ambient-glow {
+      position: fixed; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,163,89,0.06) 0%, rgba(14,42,32,0) 70%);
+      top: -150px; right: -150px; pointer-events: none; z-index: 0;
+      animation: ambientDrift 16s ease-in-out infinite alternate;
+    }
+    @keyframes ambientDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, 100px) scale(1.15); }
+    }
+
+    /* Card 3D Tilt & Lift on Hover */
+    .ranch-tilt-card {
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s cubic-bezier(.22,1,.36,1), border-color 0.35s ease;
+      will-change: transform;
+    }
+    .ranch-tilt-card:hover {
+      transform: translateY(-4px) scale(1.008);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.45), 0 0 20px rgba(212,163,89,0.12);
+      border-color: rgba(212,163,89,0.35) !important;
+    }
+
+    /* Pulse Live Indicator */
+    .live-dot-ping {
+      position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background-color: #34D399; box-shadow: 0 0 0 rgba(52, 211, 153, 0.4);
+      animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Shimmer animation for table switch */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .ranch-shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Inject ambient glow div
+  const glow = document.createElement('div');
+  glow.className = 'ranch-ambient-glow';
+  document.body.appendChild(glow);
+
+  // Add tilt classes to cards & buttons
+  document.querySelectorAll('#tab-master > aside > section, .dashboard-hero, .workspace-sidebar-card').forEach(el => {
+    el.classList.add('ranch-tilt-card');
+  });
+
+  // Enhance live sync indicator with ping dot
+  const si = document.getElementById('statusInfo');
+  if (si && !si.querySelector('.live-dot-ping')) {
+    si.innerHTML = `<span class="live-dot-ping" style="display:inline-block; margin-right: 8px; vertical-align: middle;"></span>` + si.innerHTML;
+  }
+}
+
+// Run enhancement on load & tab changes
+if (document.readyState === 'complete') {
+  initRanchEnhancements();
+} else {
+  window.addEventListener('load', initRanchEnhancements);
+}
