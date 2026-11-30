@@ -1031,49 +1031,34 @@
       .ranch-walking-cow { left: calc(50% - 58px); animation: none; }
       #rpProgress { display: none; }
     }
+  
+    /* Dark Mode Theme Adjustments */
+    .dark {
+      --rp-pine: #14392B;
+      --rp-bone: #0B1E17;
+      --rp-bone-2: #132A21;
+      --rp-paper: #11261E;
+      --rp-paper-2: #163026;
+      --rp-paper-3: #1B3A2E;
+      --rp-ink: #F1EEE5;
+      --rp-ink-2: #C7D3BB;
+      --rp-muted: #94A3B8;
+      --rp-line: #204537;
+      --rp-line-2: #2A5A48;
+      background-color: var(--rp-bone) !important;
+      color: var(--rp-ink) !important;
+    }
+    .dark body { background-color: var(--rp-bone) !important; color: var(--rp-ink) !important; }
+    .dark .apple-glass { background-color: rgba(17, 38, 30, 0.85) !important; border-color: var(--rp-line) !important; }
+    .dark .bg-white { background-color: var(--rp-paper) !important; color: var(--rp-ink) !important; }
+    .dark .border-slate-200, .dark .border-appleBorder { border-color: var(--rp-line) !important; }
+    .dark .text-appleText { color: var(--rp-ink) !important; }
+    .dark .text-appleSubtext { color: var(--rp-muted) !important; }
+    .dark input, .dark select, .dark textarea { background-color: var(--rp-paper-2) !important; color: var(--rp-ink) !important; border-color: var(--rp-line) !important; }
+
   </style>
 </head>
 <body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
-
-  <div id="ranchLoader" class="ranch-loader fixed inset-0 z-[100] flex items-center justify-center overflow-hidden px-6 text-white" role="status" aria-live="polite">
-    <div class="absolute inset-0 opacity-[0.08]" aria-hidden="true" style="background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:42px 42px"></div>
-    <div class="relative w-full max-w-lg text-center">
-      <div class="ranch-walk-track mx-auto mb-5 max-w-sm" aria-hidden="true">
-        <div class="ranch-ground-glow"></div>
-        <div class="ranch-ground-line"></div>
-        <svg class="ranch-walking-cow drop-shadow-lg" viewBox="0 0 160 112" fill="none">
-          <g class="ranch-cow-body" fill="currentColor">
-            <path d="M22 37c0-13 12-22 29-22h36c15 0 26 7 31 19l17 5c6 2 9 7 9 13v13h-13l-4 9h-11l-2-17H48l-3 17H34l-2-21c-7-3-10-9-10-16Z"/>
-            <path d="m31 24-10-13 18 7m45-3 8-11 5 17"/>
-            <path d="M132 39c13-7 23-2 23 6 0 9-9 12-21 8l-11-7Z"/>
-            <path d="M137 51c4 3 10 3 14 0-1 7-6 10-12 8Z" fill="#c99370"/>
-            <circle cx="142" cy="43" r="1.7" fill="#183029"/>
-            <path d="M53 24c8-5 17-5 24 0-4 7-17 8-24 0Zm38 22c8-5 17-5 24 0-4 7-17 8-24 0Z" fill="#183029" opacity=".8"/>
-          </g>
-          <g stroke="currentColor" stroke-width="9" stroke-linecap="round">
-            <path class="ranch-cow-leg-back-left" d="M54 68v24"/>
-            <path class="ranch-cow-leg-front-right" d="M83 68v24"/>
-            <path class="ranch-cow-leg-back-right" d="M104 68v24"/>
-            <path class="ranch-cow-leg-front-left" d="M124 66v26"/>
-          </g>
-          <path d="M24 39c-9-2-11-10-8-16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <p class="text-[10px] font-semibold uppercase tracking-[0.38em] text-amber-200">Monitoring Peternakan</p>
-      <h1 class="mt-3 text-2xl font-bold tracking-[0.12em] sm:text-3xl">CV.SWS · DEPO SUBANG</h1>
-      <div class="mx-auto mt-6 h-px w-16 bg-amber-200/60"></div>
-      <p class="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-white/75">Sarireja, Kec. Jalancagak,<br class="sm:hidden"> Kabupaten Subang, Jawa Barat 41281</p>
-      <div class="mx-auto mt-9 h-1.5 w-48 overflow-hidden rounded-full bg-white/15">
-        <div class="ranch-loader-bar h-full w-1/3 rounded-full bg-amber-200"></div>
-      </div>
-      <div class="mt-4 flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-white/50">
-        <span>Menyiapkan dashboard</span>
-        <span class="ranch-loader-dot h-1 w-1 rounded-full bg-amber-200"></span>
-        <span class="ranch-loader-dot h-1 w-1 rounded-full bg-amber-200"></span>
-        <span class="ranch-loader-dot h-1 w-1 rounded-full bg-amber-200"></span>
-      </div>
-    </div>
-  </div>
 
   <!-- Apple Minimalist Header Bar -->
   <header class="sticky top-0 z-50 apple-glass border-b border-appleBorder/60 px-4 py-3 sm:px-6 sm:py-3.5 flex justify-between items-center transition-all">
@@ -1096,6 +1081,9 @@
       <kbd>/</kbd>
     </label>
     <div class="flex items-center gap-2">
+      <button id="darkModeToggle" type="button" onclick="toggleDarkMode()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-zinc-800 border border-appleBorder dark:border-zinc-700 shadow-sm text-appleText dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-all" aria-label="Toggle Dark Mode" title="Ganti Tema Gelap/Terang">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
       <button id="displayModeButton" type="button" onclick="toggleVisitorMode()" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-slate-600 shadow-sm" aria-pressed="false" title="Beralih ke Mode Pengunjung">Mode Biasa</button>
       <button id="refreshButton" onclick="refreshDashboard()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-appleBorder shadow-sm text-appleText hover:bg-slate-50 transition-all" aria-label="Refresh data">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1107,10 +1095,14 @@
 
   <aside id="workspaceSidebar" aria-label="Navigasi ruang kerja">
     <p class="workspace-sidebar-label">RUANG KERJA</p>
-    <nav class="apple-glass flex w-full max-w-sm items-center space-x-1 rounded-full border border-appleBorder/80 p-1.5 shadow-sm" aria-label="Navigasi tab dashboard">
-      <button type="button" aria-controls="tab-master" aria-current="page" onclick="switchTab('master', this)" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
+    <nav class="apple-glass flex w-full max-w-md items-center space-x-1 rounded-full border border-appleBorder/80 p-1.5 shadow-sm" aria-label="Navigasi tab dashboard">
+      <button type="button" aria-controls="tab-landing" aria-current="page" onclick="switchTab('landing', this)" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" aria-controls="tab-master" onclick="switchTab('master', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8 4 5m13 3 3-3M5 11c0-3.3 2.8-6 7-6s7 2.7 7 6v3c0 3-3 5-7 5s-7-2-7-5v-3Z"/><path d="M9 12h.01M15 12h.01M10 15c1.2 1 2.8 1 4 0"/></svg>
-        <span>Master Data</span>
+        <span>Master</span>
       </button>
       <button type="button" aria-controls="tab-penjualan" onclick="switchTab('penjualan', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
@@ -1808,7 +1800,7 @@
       salesMasterLookup = { eartag: '', status: 'idle', matches: [], selectedRowNumber: '' };
       salesMasterLookupCallbacks.splice(0).forEach(callback => callback(false));
       selectedClrPen = '';
-      ['master', 'penjualan', 'clr'].forEach(tabKey => {
+      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => {
         const container = document.getElementById(`container-${tabKey}`);
         if (container) container.textContent = 'Memuat data...';
       });
@@ -1833,7 +1825,7 @@
       }
       const salesForm = document.getElementById('salesEntryForm');
       if (salesForm) salesForm.elements.initialWeight.value = '';
-      ['master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
+      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
       loadClrFeedingShipments();
       if (activeClrSubtab === 'feeding-report') loadClrFeedingOperationalReport();
       if (activeClrSubtab === 'shipment-chart') loadClrShipmentFeedingChart();
@@ -1842,6 +1834,8 @@
     function switchTab(tabKey, el) {
       currentTab = tabKey;
       document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
+      const targetTab = document.getElementById(`tab-${tabKey}`);
+      if (targetTab) targetTab.classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(e => {
         e.classList.remove('bg-appleBlue', 'text-white', 'shadow-sm');
         e.classList.add('text-appleSubtext');
@@ -1920,7 +1914,7 @@
     }
 
     function refreshDashboard() {
-      ['master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
+      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
       loadClrFeedingShipments();
     }
 
@@ -2431,7 +2425,7 @@
     }
 
     function startDashboard() {
-      const tabs = ['master', 'penjualan', 'clr'];
+      const tabs = ['landing', 'master', 'penjualan', 'clr'];
       initialLoadPending = new Set(tabs);
       if (initialLoadTimeoutId !== null) clearTimeout(initialLoadTimeoutId);
       initialLoadTimeoutId = setTimeout(() => {
@@ -4283,6 +4277,22 @@
 
     function updateDashboardSummary() {
       renderDataQualityPanel();
+      
+      // Update Landing Page Summary Cards
+      const masterData = cacheData.master;
+      if (masterData && masterData.length) {
+        document.getElementById('landingTotalPopulasi').textContent = masterData.length.toLocaleString('id-ID') + ' Ekor';
+        const readyCount = masterData.filter(item => String(item.status || '').toUpperCase() === 'READY').length;
+        const soldCount = masterData.filter(item => String(item.status || '').toUpperCase() === 'SOLD').length;
+        document.getElementById('landingReadyCount').textContent = `Siap: ${readyCount.toLocaleString('id-ID')} | Terjual: ${soldCount.toLocaleString('id-ID')}`;
+      }
+
+      const salesData = cacheData.penjualan;
+      if (salesData && salesData.length) {
+        document.getElementById('landingTotalSales').textContent = salesData.length.toLocaleString('id-ID') + ' Transaksi';
+        const totalTonase = salesData.reduce((acc, cur) => acc + (parseFloat(cur.weight || cur.bobot || 0) || 0), 0);
+        document.getElementById('landingSalesRevenue').textContent = `Total Bobot: ${totalTonase.toLocaleString('id-ID')} Kg`;
+      }
       document.getElementById('masterMetricTitle').textContent = 'Populasi ternak';
       document.getElementById('masterShipmentSummaryDescription').textContent = 'Populasi ternak di setiap shipment.';
       const masterData = cacheData.master;
@@ -4895,7 +4905,32 @@
           .empty{color:#64748b;font-style:italic}
           footer{margin-top:16px;color:#64748b;font-size:8pt}
           @media print{.date-group,.overall{break-inside:avoid}}
-        </style></head><body>
+        
+    /* Dark Mode Theme Adjustments */
+    .dark {
+      --rp-pine: #14392B;
+      --rp-bone: #0B1E17;
+      --rp-bone-2: #132A21;
+      --rp-paper: #11261E;
+      --rp-paper-2: #163026;
+      --rp-paper-3: #1B3A2E;
+      --rp-ink: #F1EEE5;
+      --rp-ink-2: #C7D3BB;
+      --rp-muted: #94A3B8;
+      --rp-line: #204537;
+      --rp-line-2: #2A5A48;
+      background-color: var(--rp-bone) !important;
+      color: var(--rp-ink) !important;
+    }
+    .dark body { background-color: var(--rp-bone) !important; color: var(--rp-ink) !important; }
+    .dark .apple-glass { background-color: rgba(17, 38, 30, 0.85) !important; border-color: var(--rp-line) !important; }
+    .dark .bg-white { background-color: var(--rp-paper) !important; color: var(--rp-ink) !important; }
+    .dark .border-slate-200, .dark .border-appleBorder { border-color: var(--rp-line) !important; }
+    .dark .text-appleText { color: var(--rp-ink) !important; }
+    .dark .text-appleSubtext { color: var(--rp-muted) !important; }
+    .dark input, .dark select, .dark textarea { background-color: var(--rp-paper-2) !important; color: var(--rp-ink) !important; border-color: var(--rp-line) !important; }
+
+  </style></head><body>
         <header><h1>Ringkasan Penjualan</h1><p>CV.SWS · Bobot Panen dan ADG rata-rata · Mengikuti filter aktif pada dashboard</p></header>
         <section class="overall"><h2>Keseluruhan filter · ${filtered.rows.length.toLocaleString('id-ID')} ekor</h2>${overallSummary}</section>
         ${sections || '<p class="empty">Tidak ada data untuk ditampilkan.</p>'}
@@ -5238,7 +5273,32 @@
           th{background:#e2e8f0;-webkit-print-color-adjust:exact;print-color-adjust:exact}td:first-child${includeWeight ? ',td:nth-child(4)' : ''}{text-align:center}.signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px;text-align:center;break-inside:avoid}
           .signature-line{height:60px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
           @media print{tr{break-inside:avoid}thead{display:table-header-group}header,.meta{break-inside:avoid}}
-        </style></head><body>
+        
+    /* Dark Mode Theme Adjustments */
+    .dark {
+      --rp-pine: #14392B;
+      --rp-bone: #0B1E17;
+      --rp-bone-2: #132A21;
+      --rp-paper: #11261E;
+      --rp-paper-2: #163026;
+      --rp-paper-3: #1B3A2E;
+      --rp-ink: #F1EEE5;
+      --rp-ink-2: #C7D3BB;
+      --rp-muted: #94A3B8;
+      --rp-line: #204537;
+      --rp-line-2: #2A5A48;
+      background-color: var(--rp-bone) !important;
+      color: var(--rp-ink) !important;
+    }
+    .dark body { background-color: var(--rp-bone) !important; color: var(--rp-ink) !important; }
+    .dark .apple-glass { background-color: rgba(17, 38, 30, 0.85) !important; border-color: var(--rp-line) !important; }
+    .dark .bg-white { background-color: var(--rp-paper) !important; color: var(--rp-ink) !important; }
+    .dark .border-slate-200, .dark .border-appleBorder { border-color: var(--rp-line) !important; }
+    .dark .text-appleText { color: var(--rp-ink) !important; }
+    .dark .text-appleSubtext { color: var(--rp-muted) !important; }
+    .dark input, .dark select, .dark textarea { background-color: var(--rp-paper-2) !important; color: var(--rp-ink) !important; border-color: var(--rp-line) !important; }
+
+  </style></head><body>
         <header><h1>CV.SWS</h1><p class="address">Sarireja, Kec. Jalancagak, Kabupaten Subang, Jawa Barat 41281</p><h2>SURAT JALAN</h2></header>
         <section class="meta">
           <p><strong>Nomor Surat Jalan</strong>${escape(result.deliveryNote)}</p><p><strong>Tanggal</strong>${escape(result.dateLabel)}</p>
