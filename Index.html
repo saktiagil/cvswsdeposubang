@@ -4300,9 +4300,9 @@
       }
       document.getElementById('masterMetricTitle').textContent = 'Populasi ternak';
       document.getElementById('masterShipmentSummaryDescription').textContent = 'Populasi ternak di setiap shipment.';
-      const masterData = cacheData.master;
-      if (masterData && masterData.length) {
-        const { headers, rows } = getTableData(masterData, 'master');
+      const masterSummaryData = cacheData.master;
+      if (masterSummaryData && masterSummaryData.length) {
+        const { headers, rows } = getTableData(masterSummaryData, 'master');
         const statusCounts = { READY: 0, SOLD: 0, LAINNYA: 0 };
         const shipmentSummaries = new Map();
         const totals = {
