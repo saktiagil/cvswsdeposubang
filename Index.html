@@ -2624,6 +2624,10 @@
       });
 
       const adgAverage = adgValues.length ? adgValues.reduce((sum, value) => sum + value, 0) / adgValues.length : NaN;
+      const verifiedReady = parseMetricValue(document.getElementById('masterReady')?.textContent);
+      const verifiedSold = parseMetricValue(document.getElementById('masterSold')?.textContent);
+      if (Number.isFinite(verifiedReady) && verifiedReady >= 0) readyPopulation = verifiedReady;
+      if (Number.isFinite(verifiedReady) && Number.isFinite(verifiedSold) && verifiedSold >= 0) population = verifiedReady;
       setExecutiveStatus('kpiPopulation', population.toLocaleString('id-ID'), 'good');
       setExecutiveStatus('kpiPopulationStatus', `${formatNumber(population)} ekor aktif`);
       setExecutiveStatus('kpiReady', readyPopulation.toLocaleString('id-ID'), readyPopulation > 0 ? 'good' : 'warn');
@@ -2807,6 +2811,7 @@
                 renderCardView(document.getElementById('container-clr'), cacheData.clr, 'clr');
               }
               updateDashboardSummary();
+              updateExecutiveDashboard();
               if (tabKey === 'master') loadShipmentStockReconciliation();
               if (tabKey === 'penjualan') loadSalesActivityLog();
               document.getElementById('statusInfo').textContent = 'Live Sync';
