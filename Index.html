@@ -1016,6 +1016,75 @@
       #tab-master > aside > section:first-child > div p:last-child { font-size: 28px !important; }
     }
 
+    .executive-toolbar,
+    .executive-panel-heading,
+    .executive-context,
+    .executive-toolbar-controls { display: flex; }
+
+    .executive-dashboard { --executive-line: #dde3d8; --executive-muted: #748078; }
+    .executive-toolbar { align-items: flex-end; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid #ffffff; border-radius: 20px; background: linear-gradient(135deg, #fbfcf7, #eef3e8); box-shadow: 0 10px 28px rgba(43, 70, 53, .08); }
+    .executive-context { min-width: 0; flex-direction: column; }
+    .executive-context h3 { margin: 3px 0 2px; color: #1f3a2b; font-size: 23px; line-height: 1.15; }
+    .executive-context p { margin: 0; color: var(--executive-muted); font-size: 10px; }
+    .executive-context .executive-kicker { color: #66806f; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .executive-toolbar-controls { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .executive-control { min-height: 40px; max-width: 210px; border: 1px solid #dfe6da; border-radius: 12px; background: #fff; padding: 0 10px; color: #36503f; font-size: 10px; }
+    .executive-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .executive-action { min-height: 44px; border: 1px solid #dfe6da; border-radius: 12px; background: #fff; color: #405648; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .executive-action span { margin-right: 5px; color: #718873; font-size: 16px; }
+    .executive-action-primary { border-color: #1d4432; background: #1d4432; color: #fff; }
+    .executive-action-primary span { color: #dcebdc; }
+    .executive-anomaly { padding: 12px 14px; border: 1px solid #ecc8a9; border-radius: 12px; background: #fff8ed; color: #875a34; font-size: 10px; }
+    .executive-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .executive-kpi { min-width: 0; min-height: 118px; border: 1px solid #e4e8df; border-radius: 16px; background: #fff; padding: 14px; box-shadow: 0 6px 18px rgba(45, 68, 51, .06); }
+    .executive-kpi p { min-height: 28px; margin: 0; color: #6d7a70; font-size: 10px; line-height: 1.35; }
+    .executive-kpi strong { display: block; margin-top: 10px; color: #21392b; font-size: 24px; line-height: 1; }
+    .executive-kpi span { display: block; margin-top: 8px; color: #7b867e; font-size: 9px; }
+    .executive-kpi[data-status="good"] { border-color: #bbd5bd; }
+    .executive-kpi[data-status="warn"] { border-color: #e8cba6; background: #fffaf2; }
+    .executive-kpi[data-status="bad"] { border-color: #e6b5ad; background: #fff7f5; }
+    .executive-kpi.executive-priority { border-width: 2px; border-color: #668f65; box-shadow: 0 8px 22px rgba(69, 105, 75, .12); }
+    .executive-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr); gap: 10px; }
+    .executive-panel { min-width: 0; border: 1px solid #e2e7de; border-radius: 16px; background: #fff; padding: 14px; box-shadow: 0 6px 18px rgba(45, 68, 51, .05); }
+    .executive-panel-wide { grid-column: 1 / -1; }
+    .executive-panel-heading { align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .executive-panel-heading p { margin: 0 0 3px; color: #839087; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+    .executive-panel-heading h3 { margin: 0; color: #2d4435; font-size: 14px; }
+    .executive-meta { border: 1px solid #edf0e8; border-radius: 999px; background: #f7f9f4; padding: 5px 8px; color: #78847b; font-size: 9px; white-space: nowrap; }
+    .executive-chart { height: 260px; margin-top: 12px; }
+    .executive-progress-wrap { margin-top: 18px; }
+    .executive-progress-wrap strong { color: #233b2d; font-size: 28px; }
+    .executive-progress-wrap > span { float: right; color: #66806f; font-size: 11px; font-weight: 800; }
+    .executive-progress { height: 8px; margin: 12px 0 8px; overflow: hidden; border-radius: 999px; background: #edf1e8; }
+    .executive-progress span { display: block; width: 0; height: 100%; border-radius: 999px; background: #668f65; transition: width .35s ease; }
+    .executive-progress-wrap p { margin: 0; color: #819087; font-size: 9px; }
+    .executive-table-wrap { margin-top: 12px; overflow-x: auto; }
+    .executive-low-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .executive-low-table th { color: #89948c; font-size: 9px; text-transform: uppercase; }
+    .executive-low-table th, .executive-low-table td { border-bottom: 1px solid #edf0e9; padding: 9px 6px; font-size: 10px; }
+    .executive-recent { display: grid; gap: 7px; margin-top: 12px; }
+    .executive-recent-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid #edf0e9; padding: 8px 0; font-size: 10px; }
+    .executive-recent-row strong { display: block; color: #405648; }
+    .executive-recent-row span { color: #87918a; }
+    .executive-empty { color: #87918a; font-size: 10px; text-align: center; }
+    .executive-link { border: 0; background: transparent; color: #58705f; font-size: 9px; font-weight: 800; cursor: pointer; }
+
+    @media (max-width: 980px) {
+      .executive-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .executive-grid { grid-template-columns: 1fr; }
+      .executive-panel-wide { grid-column: auto; }
+    }
+
+    @media (max-width: 680px) {
+      .executive-toolbar { align-items: stretch; flex-direction: column; }
+      .executive-toolbar-controls { display: grid; grid-template-columns: 1fr 1fr; }
+      .executive-control { max-width: none; width: 100%; }
+      .executive-actions { grid-template-columns: 1fr; }
+      .executive-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .executive-kpi:last-child { grid-column: 1 / -1; }
+      .executive-chart { height: 220px; }
+    }
+
     @media (max-width: 380px) {
       .dashboard-hero-mark { display: none; }
       #pageTitle { font-size: 27px !important; }
@@ -1125,7 +1194,65 @@
   </section>
 
   <main class="mx-auto w-full max-w-[1600px] space-y-5 px-4 pb-8 sm:space-y-6 sm:px-6 xl:px-8">
-    <div id="tab-master" class="tab-content flex flex-col space-y-4 xl:grid xl:grid-cols-12 xl:items-start xl:gap-6 xl:space-y-0">
+    <div id="tab-landing" class="tab-content executive-dashboard space-y-4">
+      <section class="executive-toolbar" aria-label="Filter dan pintasan dashboard">
+        <div class="executive-context">
+          <p class="executive-kicker">Ringkasan eksekutif</p>
+          <h3>Operasional hari ini</h3>
+          <p id="executiveUpdatedAt">Memuat ringkasan...</p>
+        </div>
+        <div class="executive-toolbar-controls">
+          <select id="executiveLocationFilter" aria-label="Filter lokasi" class="executive-control">
+            <option value="ALL">Semua Pen · Lokasi Utama</option>
+          </select>
+          <select id="executiveRole" aria-label="Tampilan peran" class="executive-control">
+            <option value="owner">Pemilik</option>
+            <option value="staff">Petugas Kandang</option>
+            <option value="sales">Admin Penjualan</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="executive-actions" aria-label="Pintasan kerja cepat">
+        <button type="button" onclick="quickAction('clr')" class="executive-action executive-action-primary"><span>+</span> Catat Pakan Hari Ini</button>
+        <button type="button" onclick="quickAction('penjualan')" class="executive-action"><span>+</span> Catat Penjualan</button>
+        <button type="button" onclick="quickAction('master')" class="executive-action"><span>+</span> Tambah Shipment</button>
+      </div>
+
+      <section id="executiveAnomalyBanner" class="executive-anomaly hidden" role="status" aria-live="polite"></section>
+
+      <section class="executive-kpi-grid" aria-label="KPI utama">
+        <article class="executive-kpi" data-kpi="population"><p>Populasi sapi hidup</p><strong id="kpiPopulation">--</strong><span id="kpiPopulationStatus">Menunggu data</span></article>
+        <article class="executive-kpi" data-kpi="ready"><p>Sapi siap jual</p><strong id="kpiReady">--</strong><span id="kpiReadyStatus">Status READY</span></article>
+        <article class="executive-kpi" data-kpi="adg"><p>ADG rata-rata</p><strong id="kpiAdg">--</strong><span id="kpiAdgStatus">Target 0.8 kg/hari</span></article>
+        <article class="executive-kpi" data-kpi="intake"><p>Konsumsi pakan hari ini</p><strong id="kpiIntake">--</strong><span id="kpiIntakeStatus">Menunggu data CLR</span></article>
+        <article class="executive-kpi" data-kpi="feeddays"><p>Sisa stok pakan</p><strong id="kpiFeedDays">--</strong><span id="kpiFeedDaysStatus">Estimasi hari</span></article>
+      </section>
+
+      <section class="executive-grid">
+        <article class="executive-panel executive-panel-wide">
+          <div class="executive-panel-heading"><div><p>Analitik pertumbuhan</p><h3>ADG per Shipment / Pen</h3></div><span id="adgChartStatus" class="executive-meta">Menunggu data</span></div>
+          <div class="executive-chart"><canvas id="executiveAdgChart"></canvas></div>
+        </article>
+
+        <article class="executive-panel">
+          <div class="executive-panel-heading"><div><p>Penjualan bulan ini</p><h3>Target bulanan</h3></div><span id="salesTargetStatus" class="executive-meta">Menunggu target</span></div>
+          <div class="executive-progress-wrap"><strong id="salesTargetValue">--</strong><span id="salesTargetPercent">0%</span><div class="executive-progress"><span id="salesTargetBar"></span></div><p id="salesTargetCaption">Menunggu data penjualan</p></div>
+        </article>
+
+        <article class="executive-panel">
+          <div class="executive-panel-heading"><div><p>Tindakan kandang</p><h3>Pen di bawah standar</h3></div><span id="lowPenCount" class="executive-meta">-- Pen</span></div>
+          <div id="executiveLowPens" class="executive-table-wrap"><p class="executive-empty">Memuat evaluasi Pen...</p></div>
+        </article>
+
+        <article class="executive-panel">
+          <div class="executive-panel-heading"><div><p>Transaksi terbaru</p><h3>Tujuan penjualan</h3></div><button type="button" onclick="quickAction('penjualan')" class="executive-link">Buka Penjualan</button></div>
+          <div id="executiveRecentSales" class="executive-recent"><p class="executive-empty">Memuat transaksi...</p></div>
+        </article>
+      </section>
+    </div>
+
+    <div id="tab-master" class="tab-content hidden flex flex-col space-y-4 xl:grid xl:grid-cols-12 xl:items-start xl:gap-6 xl:space-y-0">
       <section class="dashboard-hero dashboard-hero-master" aria-label="Ringkasan Master Data">
         <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Peta populasi · CV.SWS</span><h3>Kenali setiap ekor.</h3><p>Jejak identitas, status, dan asal shipment ternak—tersusun rapi untuk membantu tim membaca kondisi kandang dengan cepat.</p></div>
         <div class="dashboard-hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M9 16 5 9l11 3a21 21 0 0 1 16 0l11-3-4 7a14 14 0 0 1 3 9c0 8-8 14-20 14S5 33 5 25a14 14 0 0 1 4-9Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 24h.1m16-.1h.1M19 30c3 2.5 7 2.5 10 0" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M14 11 12 6m22 5 2-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -1832,7 +1959,6 @@
     }
 
     function switchTab(tabKey, el) {
-      if (tabKey === 'landing') tabKey = 'master';
       currentTab = tabKey;
       if (!el) el = document.querySelector(`.nav-item[aria-controls="tab-${tabKey}"]`);
       document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
@@ -1861,7 +1987,8 @@
         el.classList.add('bg-appleBlue', 'text-white', 'shadow-sm');
         el.setAttribute('aria-current', 'page');
       }
-      document.getElementById(`search-${tabKey}`).value = '';
+      const tabSearch = document.getElementById(`search-${tabKey}`);
+      if (tabSearch) tabSearch.value = '';
       closeWorkspaceSidebar();
       if (tabKey === 'clr') {
         if (activeClrSubtab === 'shipment-chart') {
@@ -1874,7 +2001,9 @@
         }
       }
 
-      if (!cacheData[tabKey]) {
+      if (tabKey === 'landing') {
+        updateExecutiveDashboard();
+      } else if (!cacheData[tabKey]) {
         loadData(tabKey);
       } else {
         populateDropdownFilter(cacheData[tabKey], tabKey);
@@ -2426,6 +2555,202 @@
         savingText: 'Menyimpan histori...',
         submitText: 'Simpan histori bertanggal otomatis',
         preview: previewClrAutoHistoricalFeedings
+      });
+    }
+
+    function quickAction(tabKey) {
+      switchTab(tabKey);
+      requestAnimationFrame(() => {
+        if (tabKey === 'clr') {
+          const feedingButton = document.querySelector('[onclick="submitClrSackFeeding(event)"]') || document.getElementById('clrSackFeedingSubmit');
+          if (feedingButton) feedingButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (tabKey === 'penjualan') {
+          const salesForm = document.getElementById('salesEntryForm');
+          if (salesForm) salesForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (tabKey === 'master') {
+          const search = document.getElementById('search-master');
+          if (search) search.focus();
+        }
+      });
+    }
+
+    function setExecutiveStatus(elementId, text, status) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      element.textContent = text;
+      if (status && element.closest('.executive-kpi')) element.closest('.executive-kpi').dataset.status = status;
+    }
+
+    function updateExecutiveDashboard() {
+      const masterTable = cacheData.master ? getTableData(cacheData.master, 'master') : { headers: [], rows: [] };
+      const salesTable = cacheData.penjualan ? getTableData(cacheData.penjualan, 'penjualan') : { headers: [], rows: [] };
+      const clrTable = cacheData.clr ? getTableData(cacheData.clr, 'clr') : { headers: [], rows: [] };
+
+      const penFilter = document.getElementById('executiveLocationFilter');
+      if (penFilter && penFilter.options.length === 1) {
+        const pens = new Set();
+        masterTable.rows.forEach(row => {
+          const pen = normalizeCategoryValue(lookupByHeader(masterTable.headers, row, 'pen')).toUpperCase();
+          if (pen) pens.add(pen);
+        });
+        [...pens].sort((a, b) => a.localeCompare(b, 'id', { numeric: true })).forEach(pen => {
+          const option = document.createElement('option');
+          option.value = pen;
+          option.textContent = pen;
+          penFilter.appendChild(option);
+        });
+      }
+
+      const selectedPen = penFilter ? penFilter.value : 'ALL';
+      const isSelectedPen = row => {
+        if (selectedPen === 'ALL') return true;
+        return normalizeCategoryValue(lookupByHeader(masterTable.headers, row, 'pen')).toUpperCase() === selectedPen;
+      };
+
+      let population = 0;
+      let readyPopulation = 0;
+      const adgValues = [];
+      masterTable.rows.forEach(row => {
+        if (!isSelectedPen(row)) return;
+        const tag = normalizeCategoryValue(lookupByHeader(masterTable.headers, row, 'eartag'));
+        if (!tag) return;
+        const status = normalizeCategoryValue(lookupByHeader(masterTable.headers, row, 'status')).toUpperCase();
+        if (status !== 'SOLD' && status !== 'TERJUAL') {
+          population++;
+          if (status === 'READY') readyPopulation++;
+        }
+        const adg = calculateRowAdg(masterTable.headers, row);
+        if (Number.isFinite(adg) && adg > 0) adgValues.push(adg);
+      });
+
+      const adgAverage = adgValues.length ? adgValues.reduce((sum, value) => sum + value, 0) / adgValues.length : NaN;
+      setExecutiveStatus('kpiPopulation', population.toLocaleString('id-ID'), 'good');
+      setExecutiveStatus('kpiPopulationStatus', `${formatNumber(population)} ekor aktif`);
+      setExecutiveStatus('kpiReady', readyPopulation.toLocaleString('id-ID'), readyPopulation > 0 ? 'good' : 'warn');
+      setExecutiveStatus('kpiReadyStatus', 'Status READY');
+      setExecutiveStatus('kpiAdg', Number.isFinite(adgAverage) ? `${formatNumber(adgAverage)} kg/hari` : '-', Number.isFinite(adgAverage) ? (adgAverage >= 0.8 ? 'good' : 'bad') : 'warn');
+      setExecutiveStatus('kpiAdgStatus', Number.isFinite(adgAverage) ? (adgAverage >= 0.8 ? 'Di atas target' : 'Di bawah target') : 'Data ADG tidak tersedia');
+
+      const penIndex = clrTable.headers.findIndex(header => String(header || '').trim().toLowerCase() === 'pen');
+      const rationIndex = clrTable.headers.findIndex(header => String(header || '').trim().toLowerCase() === 'ration');
+      const stockIndex = clrTable.headers.findIndex(header => /stok|stock|saldo|sisa|karung/i.test(String(header || '').trim()));
+      const clrPens = [];
+      let rationTotal = 0;
+      let rationCount = 0;
+      let stockTotal = 0;
+      clrTable.rows.forEach(row => {
+        const pen = penIndex >= 0 ? normalizeCategoryValue(row[penIndex]).toUpperCase() : '';
+        if (!pen || (selectedPen !== 'ALL' && pen !== selectedPen)) return;
+        const ration = rationIndex >= 0 ? parseMetricValue(row[rationIndex]) : NaN;
+        const stock = stockIndex >= 0 ? parseMetricValue(row[stockIndex]) : NaN;
+        if (Number.isFinite(ration) && ration >= 0) { rationTotal += ration; rationCount++; }
+        if (Number.isFinite(stock) && stock >= 0) stockTotal += stock;
+        const penAdg = calculateRowAdg(clrTable.headers, row);
+        clrPens.push({ pen, ration, adg: Number.isFinite(penAdg) ? penAdg : NaN });
+      });
+
+      const dailyIntake = rationCount ? rationTotal / rationCount : NaN;
+      setExecutiveStatus('kpiIntake', Number.isFinite(dailyIntake) ? `${formatNumber(dailyIntake)} kg` : '-', Number.isFinite(dailyIntake) ? 'good' : 'warn');
+      setExecutiveStatus('kpiIntakeStatus', rationCount ? `${rationCount} Pen terdata` : 'Data CLR tidak tersedia');
+
+      const feedDays = Number.isFinite(dailyIntake) && dailyIntake > 0 ? stockTotal / dailyIntake : NaN;
+      setExecutiveStatus('kpiFeedDays', Number.isFinite(feedDays) ? `${formatNumber(feedDays)} hari` : '-', Number.isFinite(feedDays) ? (feedDays <= 7 ? 'bad' : feedDays <= 14 ? 'warn' : 'good') : 'warn');
+      setExecutiveStatus('kpiFeedDaysStatus', stockIndex >= 0 ? 'Estimasi stok / konsumsi' : 'Kolom stok belum terdeteksi');
+
+      const lowPens = clrPens.filter(item => Number.isFinite(item.ration) && item.ration < 1).slice(0, 8);
+      const lowPenCount = document.getElementById('lowPenCount');
+      const lowPensElement = document.getElementById('executiveLowPens');
+      if (lowPenCount) lowPenCount.textContent = `${lowPens.length} Pen`;
+      if (lowPensElement) {
+        lowPensElement.innerHTML = lowPens.length
+          ? `<table class="executive-low-table"><thead><tr><th>Pen</th><th>Ration</th><th>ADG</th></tr></thead><tbody>${lowPens.map(item => `<tr><td><strong>${escapeHtml(item.pen)}</strong></td><td>${formatNumber(item.ration)}</td><td>${Number.isFinite(item.adg) ? `${formatNumber(item.adg)} kg/hari` : '-'}</td></tr>`).join('')}</tbody></table>`
+          : '<p class="executive-empty">Tidak ada Pen di bawah ambang indikator V1.</p>';
+      }
+
+      const salesDateIndex = salesTable.headers.findIndex(header => /tanggal panen|tanggal/i.test(String(header || '').trim()));
+      const salesEartagIndex = salesTable.headers.findIndex(header => /eartag/i.test(String(header || '').trim()));
+      const now = new Date();
+      let monthlySold = 0;
+      const recentSales = [];
+      salesTable.rows.forEach(row => {
+        const tag = salesEartagIndex >= 0 ? normalizeCategoryValue(row[salesEartagIndex]) : '';
+        if (!tag) return;
+        const dateText = salesDateIndex >= 0 ? normalizeCategoryValue(row[salesDateIndex]) : '';
+        const date = parseDateValue(dateText);
+        if (date && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth()) monthlySold++;
+        if (tag) {
+          const destinationIndex = salesTable.headers.findIndex(header => /tujuan/i.test(String(header || '').trim()));
+          const weightIndex = salesTable.headers.findIndex(header => /bobot panen|harvest/i.test(String(header || '').trim()));
+          recentSales.push({ date, destination: destinationIndex >= 0 ? normalizeCategoryValue(row[destinationIndex]) : 'Tidak diisi', weight: weightIndex >= 0 ? parseMetricValue(row[weightIndex]) : NaN, tag });
+        }
+      });
+      recentSales.sort((a, b) => (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0));
+
+      const adgByShipment = new Map();
+      salesTable.rows.forEach(row => {
+        const shipment = normalizeCategoryValue(lookupByHeader(salesTable.headers, row, 'shipment')) || 'Tanpa shipment';
+        const adg = calculateRowAdg(salesTable.headers, row);
+        if (!Number.isFinite(adg) || adg <= 0) return;
+        if (!adgByShipment.has(shipment)) adgByShipment.set(shipment, []);
+        adgByShipment.get(shipment).push(adg);
+      });
+      const adgLabels = [...adgByShipment.keys()].slice(0, 10);
+      const adgValuesByShipment = adgLabels.map(shipment => {
+        const values = adgByShipment.get(shipment);
+        return values.reduce((sum, value) => sum + value, 0) / values.length;
+      });
+      const adgCanvas = document.getElementById('executiveAdgChart');
+      const adgChartStatus = document.getElementById('adgChartStatus');
+      if (adgCanvas && window.Chart) {
+        if (window.__executiveAdgChart) window.__executiveAdgChart.destroy();
+        if (adgLabels.length) {
+          window.__executiveAdgChart = new Chart(adgCanvas.getContext('2d'), {
+            type: 'bar',
+            data: { labels: adgLabels, datasets: [{ label: 'ADG kg/hari', data: adgValuesByShipment, backgroundColor: '#668f65', borderRadius: 6, maxBarThickness: 28 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: context => `${formatNumber(context.parsed.y)} kg/hari` } } }, scales: { x: { grid: { display: false }, ticks: { color: '#7e897f', font: { size: 9 } } }, y: { beginAtZero: true, suggestedMax: 1.2, grid: { color: '#edf0e8' }, ticks: { color: '#7e897f', font: { size: 9 } } } } }
+          });
+          if (adgChartStatus) adgChartStatus.textContent = `${adgLabels.length} shipment`;
+        } else {
+          if (adgChartStatus) adgChartStatus.textContent = 'Belum ada ADG valid';
+        }
+      }
+
+      const recentElement = document.getElementById('executiveRecentSales');
+      if (recentElement) {
+        recentElement.innerHTML = recentSales.length
+          ? recentSales.slice(0, 5).map(item => `<div class="executive-recent-row"><div><strong>${escapeHtml(item.destination || 'Tujuan belum diisi')}</strong><span>${item.date ? item.date.toLocaleDateString('id-ID') : '-'} · ${escapeHtml(item.tag)}</span></div><span>${Number.isFinite(item.weight) ? `${formatNumber(item.weight)} kg` : '-'}</span></div>`).join('')
+          : '<p class="executive-empty">Belum ada transaksi penjualan terbaru.</p>';
+      }
+
+      const runner = window.google && window.google.script && window.google.script.run;
+      if (runner && typeof runner.getExecutiveDashboardConfig === 'function') {
+        runner.withSuccessHandler(config => {
+          const target = config && Number.isFinite(Number(config.monthlyTarget)) ? Number(config.monthlyTarget) : 0;
+          const percent = target > 0 ? Math.min(100, Math.round(monthlySold / target * 100)) : 0;
+          const targetValue = document.getElementById('salesTargetValue');
+          const targetPercent = document.getElementById('salesTargetPercent');
+          const targetBar = document.getElementById('salesTargetBar');
+          const targetCaption = document.getElementById('salesTargetCaption');
+          const targetStatus = document.getElementById('salesTargetStatus');
+          if (targetValue) targetValue.textContent = target > 0 ? `${formatNumber(monthlySold)} / ${formatNumber(target)} ekor` : `${monthlySold} ekor`;
+          if (targetPercent) targetPercent.textContent = target > 0 ? `${percent}%` : '-';
+          if (targetBar) targetBar.style.width = `${percent}%`;
+          if (targetCaption) targetCaption.textContent = target > 0 ? `${formatNumber(Math.max(target - monthlySold, 0))} ekor tersisa menuju target` : 'Target bulanan belum dikonfigurasi';
+          if (targetStatus) targetStatus.textContent = target > 0 ? 'Target ekor' : 'Belum dikonfigurasi';
+        }).getExecutiveDashboardConfig();
+      }
+
+      const updatedAt = document.getElementById('executiveUpdatedAt');
+      if (updatedAt) updatedAt.textContent = `Diperbarui ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}`;
+
+      const role = sessionStorage.getItem('executiveRole') || 'owner';
+      const roleSelect = document.getElementById('executiveRole');
+      if (roleSelect) roleSelect.value = role;
+      document.querySelectorAll('.executive-kpi').forEach(card => card.classList.remove('executive-priority'));
+      const priorityMap = { staff: ['intake', 'feeddays'], sales: ['ready', 'population'], owner: ['population', 'ready', 'adg', 'intake', 'feeddays'] };
+      (priorityMap[role] || priorityMap.owner).forEach(kpi => {
+        const card = document.querySelector(`.executive-kpi[data-kpi="${kpi}"]`);
+        if (card) card.classList.add('executive-priority');
       });
     }
 
@@ -5969,7 +6294,19 @@
           switchTab(button.dataset.tabKey, button);
         });
       });
-      switchTab('master');
+      const executiveRole = document.getElementById('executiveRole');
+      const executiveLocationFilter = document.getElementById('executiveLocationFilter');
+      if (executiveRole) {
+        executiveRole.value = sessionStorage.getItem('executiveRole') || 'owner';
+        executiveRole.addEventListener('change', function() {
+          sessionStorage.setItem('executiveRole', executiveRole.value);
+          updateExecutiveDashboard();
+        });
+      }
+      if (executiveLocationFilter) {
+        executiveLocationFilter.addEventListener('change', updateExecutiveDashboard);
+      }
+      switchTab('landing');
       updateDisplayModeButton();
       const modal = document.getElementById('detailModal');
       if (modal) {

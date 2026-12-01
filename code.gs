@@ -1033,6 +1033,27 @@ function detectHeaderIndex(values, tabKey) {
   return 0;
 }
 
+function getExecutiveDashboardConfig() {
+  try {
+    var ss = SpreadsheetApp.openById(FILE_CONFIG.master.id);
+    var sheet = ss.getSheetByName('Konfigurasi Dashboard');
+    if (!sheet || sheet.getLastRow() < 2) {
+      return { success: true, monthlyTarget: 0, adgTarget: 0.8 };
+    }
+    var values = sheet.getDataRange().getDisplayValues();
+    var config = { monthlyTarget: 0, adgTarget: 0.8 };
+    for (var i = 0; i < values.length; i++) {
+      var key = String(values[i][0] || '').trim().toLowerCase();
+      var value = parseFloat(String(values[i][1] || '').replace(/[^0-9.-]/g, ''));
+      if (key === 'target penjualan bulanan' || key === 'target_penjualan_bulanan') config.monthlyTarget = isFinite(value) ? value : 0;
+      if (key === 'target adg' || key === 'target_adg') config.adgTarget = isFinite(value) ? value : 0.8;
+    }
+    return { success: true, monthlyTarget: config.monthlyTarget, adgTarget: config.adgTarget };
+  } catch (error) {
+    return { success: false, monthlyTarget: 0, adgTarget: 0.8, message: error.message };
+  }
+}
+
 function getSheetData(tabKey, visitorMode) {
   try {
     var config = FILE_CONFIG[tabKey];
