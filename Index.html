@@ -1096,19 +1096,19 @@
   <aside id="workspaceSidebar" aria-label="Navigasi ruang kerja">
     <p class="workspace-sidebar-label">RUANG KERJA</p>
     <nav class="apple-glass flex w-full max-w-md items-center space-x-1 rounded-full border border-appleBorder/80 p-1.5 shadow-sm" aria-label="Navigasi tab dashboard">
-      <button type="button" aria-controls="tab-landing" aria-current="page" onclick="switchTab('landing', this)" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
+      <button type="button" data-tab-key="landing" aria-controls="tab-landing" aria-current="page" class="nav-item flex-1 rounded-full bg-appleBlue py-2 text-xs font-medium text-white shadow-sm transition-all duration-300">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Beranda</span>
       </button>
-      <button type="button" aria-controls="tab-master" onclick="switchTab('master', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
+      <button type="button" data-tab-key="master" aria-controls="tab-master" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8 4 5m13 3 3-3M5 11c0-3.3 2.8-6 7-6s7 2.7 7 6v3c0 3-3 5-7 5s-7-2-7-5v-3Z"/><path d="M9 12h.01M15 12h.01M10 15c1.2 1 2.8 1 4 0"/></svg>
         <span>Master</span>
       </button>
-      <button type="button" aria-controls="tab-penjualan" onclick="switchTab('penjualan', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
+      <button type="button" data-tab-key="penjualan" aria-controls="tab-penjualan" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
         <span>Penjualan</span>
       </button>
-      <button type="button" aria-controls="tab-clr" onclick="switchTab('clr', this)" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
+      <button type="button" data-tab-key="clr" aria-controls="tab-clr" class="nav-item flex-1 rounded-full py-2 text-xs font-medium text-appleSubtext transition-all duration-300 hover:text-appleText">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m0 6c-3.5 0-5.5-2-5.5-5.5C10 4.5 12 6.5 12 10Zm0 4c3.5 0 5.5-2 5.5-5.5C14 8.5 12 10.5 12 14Z"/></svg>
         <span>CLR</span>
       </button>
@@ -1832,6 +1832,7 @@
     }
 
     function switchTab(tabKey, el) {
+      if (tabKey === 'landing') tabKey = 'master';
       currentTab = tabKey;
       if (!el) el = document.querySelector(`.nav-item[aria-controls="tab-${tabKey}"]`);
       document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
@@ -5951,6 +5952,13 @@
 
     document.addEventListener('DOMContentLoaded', function() {
       initializeWorkspaceShell();
+      window.switchTab = switchTab;
+      document.querySelectorAll('.nav-item[data-tab-key]').forEach(button => {
+        button.addEventListener('click', function() {
+          switchTab(button.dataset.tabKey, button);
+        });
+      });
+      switchTab('master');
       updateDisplayModeButton();
       const modal = document.getElementById('detailModal');
       if (modal) {
