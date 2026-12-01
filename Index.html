@@ -1833,6 +1833,7 @@
 
     function switchTab(tabKey, el) {
       currentTab = tabKey;
+      if (!el) el = document.querySelector(`.nav-item[aria-controls="tab-${tabKey}"]`);
       document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden'));
       const targetTab = document.getElementById(`tab-${tabKey}`);
       if (targetTab) targetTab.classList.remove('hidden');
@@ -1854,9 +1855,11 @@
       const workspaceSearch = document.getElementById('workspaceSearchInput');
       workspaceSearch.value = '';
       workspaceSearch.placeholder = `Cari di ${tabCopy[tabKey][0]}...`;
-      el.classList.remove('text-appleSubtext');
-      el.classList.add('bg-appleBlue', 'text-white', 'shadow-sm');
-      el.setAttribute('aria-current', 'page');
+      if (el) {
+        el.classList.remove('text-appleSubtext');
+        el.classList.add('bg-appleBlue', 'text-white', 'shadow-sm');
+        el.setAttribute('aria-current', 'page');
+      }
       document.getElementById(`search-${tabKey}`).value = '';
       closeWorkspaceSidebar();
       if (tabKey === 'clr') {
@@ -5958,6 +5961,41 @@
       initializeClrSackFeedingForm();
       updateDisplayModeButton();
       startDashboard();
+
+      if (window.parent !== window) {
+        const postDashboardReady = () => {
+          window.parent.postMessage({ type: 'cvsws-dashboard-ready' }, '*');
+        };
+        const postDashboardHeight = () => {
+          window.parent.postMessage({
+            type: 'cvsws-dashboard-height',
+            height: Math.ceil(document.documentElement.scrollHeight)
+          }, '*');
+        };
+
+        window.addEventListener('message', function(event) {
+          if (!event.data || !event.data.type) return;
+          if (event.data.type === 'cvsws-dashboard-tab') {
+            const tabKey = ['landing', 'master', 'penjualan', 'clr'].includes(event.data.tab)
+              ? event.data.tab
+              : 'landing';
+            switchTab(tabKey);
+            requestAnimationFrame(postDashboardHeight);
+          } else if (event.data.type === 'cvsws-dashboard-refresh') {
+            refreshDashboard();
+            postDashboardReady();
+          }
+        });
+
+        postDashboardReady();
+        postDashboardHeight();
+        if ('ResizeObserver' in window) {
+          const resizeObserver = new ResizeObserver(postDashboardHeight);
+          resizeObserver.observe(document.documentElement);
+        } else {
+          window.addEventListener('resize', postDashboardHeight);
+        }
+      }
     }, { once: true });
   </script>
   <?!= include('LegacyMotion'); ?>
