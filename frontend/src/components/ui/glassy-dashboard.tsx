@@ -23,6 +23,9 @@ export default function GlassyDashboard() {
   const [active, setActive] = useState<TabKey>('master')
   const [frameHeight, setFrameHeight] = useState('calc(100svh - 230px)')
   const [frameState, setFrameState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [refreshing, setRefreshing] = useState(false)
+  const [refreshFailed, setRefreshFailed] = useState(false)
+  const [frameReloadKey, setFrameReloadKey] = useState(0)
   const frameRef = useRef<HTMLIFrameElement>(null)
   const reduceMotion = useReducedMotion()
   const legacyDashboardUrl = getLegacyDashboardUrl()
@@ -37,6 +40,8 @@ export default function GlassyDashboard() {
       if (event.source !== frameRef.current?.contentWindow || !event.data) return
       if (event.data.type === 'cvsws-dashboard-ready') {
         setFrameState('ready')
+        setRefreshing(false)
+        setRefreshFailed(false)
         frameRef.current?.contentWindow?.postMessage({ type: 'cvsws-dashboard-tab', tab: active }, '*')
       } else if (event.data.type === 'cvsws-dashboard-height') {
         const height = Number(event.data.height)
@@ -57,7 +62,22 @@ export default function GlassyDashboard() {
   }
 
   const refresh = () => {
+    if (refreshing) return
+    setRefreshing(true)
+    setRefreshFailed(false)
     sendFrameMessage({ type: 'cvsws-dashboard-refresh' })
+    window.setTimeout(() => {
+      setRefreshing(current => {
+        if (current) setRefreshFailed(true)
+        return false
+      })
+    }, 10000)
+  }
+
+  const retry = () => {
+    setFrameState('loading')
+    setRefreshing(false)
+    setFrameReloadKey(key => key + 1)
   }
 
   return <div className="gd-app">
@@ -70,8 +90,14 @@ export default function GlassyDashboard() {
         </div>
         <div className="top-status"><span className="status-dot" /> DATA GOOGLE SHEETS</div>
         <div className="top-actions">
-          <button type="button" className="ui-button" onClick={refresh} aria-label="Muat ulang data">
-            <RefreshCw size={16} /><span className="refresh-label">Muat ulang</span>
+          <button
+            type="button"
+            className="ui-button"
+            onClick={refresh}
+            disabled={refreshing}
+            aria-label={refreshing ? 'Sedang memuat ulang data' : 'Muat ulang data'}
+          >
+            <RefreshCw size={16} className={refreshing ? 'is-spinning' : ''} /><span className="refresh-label">{refreshing ? 'Memuat...' : 'Muat ulang'}</span>
           </button>
         </div>
       </header>
@@ -109,14 +135,19 @@ export default function GlassyDashboard() {
               <h1>{currentTab.label}</h1>
               <p className="view-subtitle">{currentTab.description}</p>
             </div>
-            <span className={`workspace-live ${frameState === 'error' ? 'is-error' : ''}`}>
-              <span className="status-dot" />{frameState === 'ready' ? 'Tersambung' : frameState === 'error' ? 'Gangguan' : 'Memuat...'}
+            <span
+              className={`workspace-live ${frameState === 'error' || refreshFailed ? 'is-error' : ''} ${refreshing ? 'is-loading' : ''}`}
+              role="status"
+              aria-live="polite"
+            >
+              <span className="status-dot" />{refreshing ? 'Memuat ulang...' : refreshFailed ? 'Pemuatan ulang gagal' : frameState === 'ready' ? 'Tersambung' : frameState === 'error' ? 'Gangguan' : 'Memuat...'}
             </span>
           </motion.div>
 
           <div className="legacy-workspace">
             {legacyDashboardUrl
               ? <iframe
+                  key={frameReloadKey}
                   ref={frameRef}
                   className="legacy-workspace-frame"
                   title={`Dashboard ${currentTab.label}`}
@@ -125,7 +156,17 @@ export default function GlassyDashboard() {
                   onError={() => setFrameState('error')}
                   aria-label={`Fitur lengkap ${currentTab.label}`}
                 />
-              : <div className="error-state"><strong>Dashboard belum tersedia</strong><p>Bundle operasional belum tertanam. Jalankan build frontend lalu deploy ulang.</p></div>}
+              : <div className="frame-state error-state" role="alert">
+                  <div><strong>Dashboard belum tersedia</strong><p>Bundle operasional belum tertanam. Jalankan build frontend lalu deploy ulang.</p></div>
+                  <button type="button" className="ui-button ui-button-primary" onClick={retry}>Coba lagi</button>
+                </div>}
+          {legacyDashboardUrl && frameState === 'loading' && <div className="frame-loading" role="status" aria-live="polite">
+            <RefreshCw size={18} className="is-spinning" /><span>Menyiapkan dashboard...</span>
+          </div>}
+          {legacyDashboardUrl && frameState === 'error' && <div className="frame-state error-state" role="alert">
+            <div><strong>Dashboard tidak dapat dimuat</strong><p>Periksa koneksi Google Sheets atau coba muat ulang dashboard.</p></div>
+            <button type="button" className="ui-button ui-button-primary" onClick={retry}>Coba lagi</button>
+          </div>}
           </div>
 
           <footer className="gd-footer"><span>CV.SWS · Depo Subang</span><span>Master Data · Penjualan · CLR</span></footer>
