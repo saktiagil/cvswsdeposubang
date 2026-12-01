@@ -1800,7 +1800,7 @@
       salesMasterLookup = { eartag: '', status: 'idle', matches: [], selectedRowNumber: '' };
       salesMasterLookupCallbacks.splice(0).forEach(callback => callback(false));
       selectedClrPen = '';
-      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => {
+      ['master', 'penjualan', 'clr'].forEach(tabKey => {
         const container = document.getElementById(`container-${tabKey}`);
         if (container) container.textContent = 'Memuat data...';
       });
@@ -1825,7 +1825,7 @@
       }
       const salesForm = document.getElementById('salesEntryForm');
       if (salesForm) salesForm.elements.initialWeight.value = '';
-      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
+      ['master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
       loadClrFeedingShipments();
       if (activeClrSubtab === 'feeding-report') loadClrFeedingOperationalReport();
       if (activeClrSubtab === 'shipment-chart') loadClrShipmentFeedingChart();
@@ -1919,7 +1919,7 @@
     }
 
     function refreshDashboard() {
-      ['landing', 'master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
+      ['master', 'penjualan', 'clr'].forEach(tabKey => loadData(tabKey, true));
       loadClrFeedingShipments();
     }
 
@@ -2430,7 +2430,7 @@
     }
 
     function startDashboard() {
-      const tabs = ['landing', 'master', 'penjualan', 'clr'];
+      const tabs = ['master', 'penjualan', 'clr'];
       initialLoadPending = new Set(tabs);
       if (initialLoadTimeoutId !== null) clearTimeout(initialLoadTimeoutId);
       initialLoadTimeoutId = setTimeout(() => {
@@ -2445,7 +2445,12 @@
     }
 
     function loadData(tabKey, silent = false, initialLoad = false) {
+      if (tabKey === 'landing') tabKey = 'master';
       const container = document.getElementById(`container-${tabKey}`);
+      if (!container) {
+        if (initialLoad) finishInitialLoad(tabKey);
+        return;
+      }
       const visitorModeAtRequest = isVisitorMode;
       if (tabKey === 'clr') loadClrShipmentFeedingChart();
       if (!silent) {
@@ -4286,20 +4291,26 @@
       // Update Landing Page Summary Cards
       const masterData = cacheData.master;
       if (masterData && masterData.length) {
-        document.getElementById('landingTotalPopulasi').textContent = masterData.length.toLocaleString('id-ID') + ' Ekor';
+        const landingTotalPopulasi = document.getElementById('landingTotalPopulasi');
+        const landingReadyCount = document.getElementById('landingReadyCount');
+        if (landingTotalPopulasi) landingTotalPopulasi.textContent = masterData.length.toLocaleString('id-ID') + ' Ekor';
         const readyCount = masterData.filter(item => String(item.status || '').toUpperCase() === 'READY').length;
         const soldCount = masterData.filter(item => String(item.status || '').toUpperCase() === 'SOLD').length;
-        document.getElementById('landingReadyCount').textContent = `Siap: ${readyCount.toLocaleString('id-ID')} | Terjual: ${soldCount.toLocaleString('id-ID')}`;
+        if (landingReadyCount) landingReadyCount.textContent = `Siap: ${readyCount.toLocaleString('id-ID')} | Terjual: ${soldCount.toLocaleString('id-ID')}`;
       }
 
       const salesData = cacheData.penjualan;
       if (salesData && salesData.length) {
-        document.getElementById('landingTotalSales').textContent = salesData.length.toLocaleString('id-ID') + ' Transaksi';
+        const landingTotalSales = document.getElementById('landingTotalSales');
+        const landingSalesRevenue = document.getElementById('landingSalesRevenue');
+        if (landingTotalSales) landingTotalSales.textContent = salesData.length.toLocaleString('id-ID') + ' Transaksi';
         const totalTonase = salesData.reduce((acc, cur) => acc + (parseFloat(cur.weight || cur.bobot || 0) || 0), 0);
-        document.getElementById('landingSalesRevenue').textContent = `Total Bobot: ${totalTonase.toLocaleString('id-ID')} Kg`;
+        if (landingSalesRevenue) landingSalesRevenue.textContent = `Total Bobot: ${totalTonase.toLocaleString('id-ID')} Kg`;
       }
-      document.getElementById('masterMetricTitle').textContent = 'Populasi ternak';
-      document.getElementById('masterShipmentSummaryDescription').textContent = 'Populasi ternak di setiap shipment.';
+      const masterMetricTitle = document.getElementById('masterMetricTitle');
+      const masterShipmentSummaryDescription = document.getElementById('masterShipmentSummaryDescription');
+      if (masterMetricTitle) masterMetricTitle.textContent = 'Populasi ternak';
+      if (masterShipmentSummaryDescription) masterShipmentSummaryDescription.textContent = 'Populasi ternak di setiap shipment.';
       const masterSummaryData = cacheData.master;
       if (masterSummaryData && masterSummaryData.length) {
         const { headers, rows } = getTableData(masterSummaryData, 'master');
