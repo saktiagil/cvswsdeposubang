@@ -7,36 +7,14 @@
   
   <meta name="theme-color" content="#0E2A20">
   <meta name="description" content="Dashboard monitoring ternak CV.SWS Depo Subang — Master Data, Penjualan, dan CLR.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231c4a37'/%3E%3Ctext x='24' y='33' font-family='Arial' font-size='22' font-weight='bold' text-anchor='middle' fill='%23f1eee5'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            appleBg: '#f1eee5',
-            appleCard: '#fffdf7',
-            appleDarkBg: '#0e2a20',
-            appleBlue: '#1c4a37',
-            appleBlueHover: '#245a42',
-            appleText: '#131f19',
-            appleSubtext: '#75837a',
-            appleBorder: '#e2dfd1'
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    }
-  </script>
+<style id="legacy-tailwind-inline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Plus Jakarta Sans,Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.visible{visibility:visible}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.isolate{isolation:isolate}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.order-1{order:1}.order-2{order:2}.col-span-2{grid-column:span 2/span 2}.col-span-full{grid-column:1/-1}.float-right{float:right}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:.5rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline{display:inline}.flex{display:flex}.\!table{display:table!important}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.inline-grid{display:inline-grid}.hidden{display:none}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-36{height:9rem}.h-4{height:1rem}.h-48{height:12rem}.h-56{height:14rem}.h-72{height:18rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[420px\]{height:420px}.max-h-32{max-height:8rem}.max-h-56{max-height:14rem}.max-h-\[70vh\]{max-height:70vh}.min-h-9{min-height:2.25rem}.min-h-\[180px\]{min-height:180px}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[1280px\]{min-width:1280px}.min-w-\[400px\]{min-width:400px}.min-w-\[620px\]{min-width:620px}.min-w-\[820px\]{min-width:820px}.min-w-\[860px\]{min-width:860px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[1600px\]{max-width:1600px}.max-w-\[50\%\]{max-width:50%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.resize{resize:both}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.gap-y-2{row-gap:.5rem}.space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.25rem*var(--tw-space-x-reverse));margin-left:calc(.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-2\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.625rem*var(--tw-space-x-reverse));margin-left:calc(.625rem*(1 - var(--tw-space-x-reverse)))}.space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px*var(--tw-space-y-reverse))}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-appleBorder{--tw-border-opacity:1;border-color:rgb(226 223 209/var(--tw-border-opacity,1))}.border-appleBorder\/60{border-color:hsla(49,23%,85%,.6)}.border-appleBorder\/80{border-color:hsla(49,23%,85%,.8)}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-orange-100{--tw-border-opacity:1;border-color:rgb(255 237 213/var(--tw-border-opacity,1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-50{--tw-border-opacity:1;border-color:rgb(248 250 252/var(--tw-border-opacity,1))}.border-teal-100{--tw-border-opacity:1;border-color:rgb(204 251 241/var(--tw-border-opacity,1))}.border-violet-100{--tw-border-opacity:1;border-color:rgb(237 233 254/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/60{background-color:rgba(255,251,235,.6)}.bg-appleBg{--tw-bg-opacity:1;background-color:rgb(241 238 229/var(--tw-bg-opacity,1))}.bg-appleBlue{--tw-bg-opacity:1;background-color:rgb(28 74 55/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/50{background-color:rgba(238,242,255,.5)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/50{background-color:rgba(240,249,255,.5)}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pr-1{padding-right:.25rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace}.font-sans{font-family:Plus Jakarta Sans,Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-4{line-height:1rem}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-appleBlue{--tw-text-opacity:1;color:rgb(28 74 55/var(--tw-text-opacity,1))}.text-appleSubtext{--tw-text-opacity:1;color:rgb(117 131 122/var(--tw-text-opacity,1))}.text-appleText{--tw-text-opacity:1;color:rgb(19 31 25/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89/var(--tw-text-opacity,1))}.text-violet-600{--tw-text-opacity:1;color:rgb(124 58 237/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-75{opacity:.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-sky-100{--tw-ring-opacity:1;--tw-ring-color:rgb(224 242 254/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px)}.backdrop-blur-\[2px\],.backdrop-filter{backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-appleBlue ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(28 74 55/var(--tw-bg-opacity,1))}.selection\:bg-appleBlue ::selection{--tw-bg-opacity:1;background-color:rgb(28 74 55/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-appleBlue::-moz-selection{--tw-bg-opacity:1;background-color:rgb(28 74 55/var(--tw-bg-opacity,1))}.selection\:bg-appleBlue::selection{--tw-bg-opacity:1;background-color:rgb(28 74 55/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.last\:border-0:last-child{border-width:0}.last\:pb-0:last-child{padding-bottom:0}.focus-within\:ring-2:focus-within{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-within\:ring-sky-300:focus-within{--tw-ring-opacity:1;--tw-ring-color:rgb(125 211 252/var(--tw-ring-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-blue-200:hover{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.hover\:border-emerald-300:hover{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.hover\:border-sky-300:hover{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.hover\:border-violet-300:hover{--tw-border-opacity:1;border-color:rgb(196 181 253/var(--tw-border-opacity,1))}.hover\:bg-blue-50\/60:hover{background-color:rgba(239,246,255,.6)}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-sky-800:hover{--tw-bg-opacity:1;background-color:rgb(7 89 133/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:text-appleText:hover{--tw-text-opacity:1;color:rgb(19 31 25/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.hover\:shadow-md:hover,.hover\:shadow-sm:hover{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:shadow-sm:hover{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:border-appleBlue:focus{--tw-border-opacity:1;border-color:rgb(28 74 55/var(--tw-border-opacity,1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.focus\:border-indigo-400:focus{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.focus\:border-slate-500:focus{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-amber-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77/var(--tw-ring-opacity,1))}.focus\:ring-emerald-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(110 231 183/var(--tw-ring-opacity,1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241/var(--tw-ring-opacity,1))}.focus\:ring-sky-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(125 211 252/var(--tw-ring-opacity,1))}.focus\:ring-violet-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(196 181 253/var(--tw-ring-opacity,1))}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-inset:focus-visible{--tw-ring-inset:inset}.focus-visible\:ring-appleBlue:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(28 74 55/var(--tw-ring-opacity,1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-100:disabled{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:opacity-60:disabled{opacity:.6}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:border-zinc-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(63 63 70/var(--tw-border-opacity,1))}.dark\:bg-zinc-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(39 39 42/var(--tw-bg-opacity,1))}.dark\:text-zinc-200:is(.dark *){--tw-text-opacity:1;color:rgb(228 228 231/var(--tw-text-opacity,1))}.dark\:hover\:bg-zinc-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(63 63 70/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:h-64{height:16rem}.sm\:h-\[520px\]{height:520px}.sm\:min-w-32{min-width:8rem}.sm\:min-w-40{min-width:10rem}.sm\:min-w-80{min-width:20rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-end{align-items:flex-end}.sm\:justify-between{justify-content:space-between}.sm\:gap-5{gap:1.25rem}.sm\:space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.sm\:pt-8{padding-top:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1280px){.xl\:order-1{order:1}.xl\:order-2{order:2}.xl\:col-span-4{grid-column:span 4/span 4}.xl\:col-span-6{grid-column:span 6/span 6}.xl\:col-span-8{grid-column:span 8/span 8}.xl\:grid{display:grid}.xl\:h-\[600px\]{height:600px}.xl\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.xl\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.xl\:items-start{align-items:flex-start}.xl\:gap-6{gap:1.5rem}.xl\:space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px*var(--tw-space-y-reverse))}.xl\:px-8{padding-left:2rem;padding-right:2rem}}.\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker{display:none}</style></style>
 
   <style>
     /* ==================================================================
@@ -111,10 +89,7 @@
     body.bg-appleBg {
       color: var(--rp-ink) !important;
       background-color: var(--rp-bone) !important;
-      background-image:
-        radial-gradient(ellipse 60rem 34rem at 92% -8%, rgba(143,165,124,.30), transparent 62%),
-        radial-gradient(ellipse 48rem 30rem at -6% 104%, rgba(164,96,58,.14), transparent 60%),
-        linear-gradient(180deg, #F6F4EC 0%, var(--rp-bone) 44%, var(--rp-bone-2) 100%) !important;
+      background-image: none !important;
       background-attachment: fixed;
       font-family: var(--rp-sans) !important;
       font-weight: 460;
@@ -140,19 +115,14 @@
     .rp-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       margin: 0 0 8px; color: var(--rp-moss);
-      font-size: 10px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase;
-    }
+      font-size: 10px; font-weight: 500; letter-spacing: .02em; }
     .rp-eyebrow::before {
       width: 20px; height: 1px; background: var(--rp-copper); content: "";
     }
 
     /* ---------- Scroll progress rail ---------- */
 
-    #rpProgress {
-      position: fixed; z-index: 95; inset: 0 0 auto 0; height: 2px; pointer-events: none;
-      background: linear-gradient(90deg, var(--rp-copper) 0%, var(--rp-wheat) 42%, var(--rp-sage) 74%, var(--rp-pine-600) 100%);
-      box-shadow: 0 0 12px rgba(164,96,58,.45);
-    }
+    #rpProgress { display: none; }
 
     /* ==================================================================
        SHELL — floating command bar + fixed rail
@@ -172,7 +142,7 @@
       padding: 9px 12px 9px 14px !important;
       border: 1px solid rgba(255,255,255,.86) !important;
       border-radius: var(--rp-r-lg) !important;
-      background: linear-gradient(180deg, rgba(255,253,247,.94), rgba(251,248,241,.88)) !important;
+      background: rgba(255,253,247,.94) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 30px -18px rgba(19,31,25,.34), 0 1px 2px rgba(19,31,25,.06) !important;
       backdrop-filter: saturate(150%) blur(16px) !important;
       -webkit-backdrop-filter: saturate(150%) blur(16px) !important;
@@ -186,17 +156,17 @@
       padding: 5px;
       border-radius: 11px;
       color: var(--rp-wheat) !important;
-      background: linear-gradient(155deg, var(--rp-pine-600), var(--rp-pine));
+      background: var(--rp-pine-600);
       box-shadow: 0 3px 9px -3px rgba(14,42,32,.55), 0 1px 0 rgba(255,255,255,.14) inset;
     }
     header.sticky > div:first-child span > span:first-child {
       color: var(--rp-ink) !important;
-      font-size: 13px !important; font-weight: 780 !important; letter-spacing: .02em !important;
+      font-size: 13px !important; font-weight: 600 !important; letter-spacing: .02em !important;
     }
     header.sticky > div:first-child span > span:last-child {
       color: var(--rp-muted) !important;
       font-family: var(--rp-mono) !important;
-      font-size: 8.5px !important; font-weight: 500 !important; letter-spacing: .17em !important;
+      font-size: 8.5px !important; font-weight: 500 !important; letter-spacing: .05em !important;
     }
 
     #workspaceMenuButton {
@@ -273,7 +243,7 @@
       padding: 18px 12px 12px;
       border: 1px solid rgba(255,255,255,.88);
       border-radius: var(--rp-r-xl);
-      background: linear-gradient(180deg, rgba(255,253,247,.90), rgba(250,247,238,.84));
+      background: rgba(255,253,247,.90);
       box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 16px 40px -26px rgba(19,31,25,.40), 0 1px 2px rgba(19,31,25,.05);
       backdrop-filter: saturate(150%) blur(16px);
       -webkit-backdrop-filter: saturate(150%) blur(16px);
@@ -283,9 +253,8 @@
 
     .workspace-sidebar-label {
       margin: 2px 10px 0; color: var(--rp-muted);
-      font-family: var(--rp-mono); font-size: 9px; font-weight: 500;
-      letter-spacing: .2em; text-transform: uppercase;
-    }
+      font-family: var(--rp-sans); font-size: 9px; font-weight: 500;
+      letter-spacing: .06em; }
 
     #workspaceSidebar nav {
       display: flex !important; flex-direction: column; align-items: stretch;
@@ -305,7 +274,7 @@
       border: 1px solid transparent !important; border-radius: var(--rp-r-sm) !important;
       color: var(--rp-ink-2) !important;
       background: transparent !important;
-      font-size: 12px !important; font-weight: 640 !important; letter-spacing: -.005em;
+      font-size: 12px !important; font-weight: 500 !important; letter-spacing: -.005em;
       text-align: left; white-space: nowrap;
       cursor: pointer;
       transition: color .18s ease, background .18s ease, border-color .18s ease;
@@ -321,9 +290,9 @@
     #workspaceSidebar .nav-item.bg-appleBlue {
       color: var(--rp-paper) !important;
       border-color: var(--rp-pine) !important;
-      background: linear-gradient(116deg, var(--rp-pine-700), var(--rp-pine-600) 88%) !important;
+      background: var(--rp-pine-600) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 8px 18px -10px rgba(14,42,32,.72) !important;
-      font-weight: 720 !important;
+      font-weight: 500 !important;
     }
     #workspaceSidebar .nav-item.bg-appleBlue svg { opacity: 1; color: var(--rp-wheat); }
     #workspaceSidebar .nav-item.bg-appleBlue::before {
@@ -340,7 +309,7 @@
       color: var(--rp-muted); font-size: 9.5px; line-height: 1.5;
     }
     .workspace-sidebar-footer strong {
-      color: var(--rp-ink-2); font-size: 10.5px; font-weight: 720; letter-spacing: -.01em;
+      color: var(--rp-ink-2); font-size: 10.5px; font-weight: 500; letter-spacing: -.01em;
     }
 
     #workspaceScrim { position: fixed; inset: 0; z-index: 54; border: 0; background: rgba(14,32,24,.42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
@@ -387,10 +356,9 @@
       display: inline-flex; align-items: center; gap: 8px;
       min-height: 26px; margin-top: 13px; padding: 4px 11px 4px 9px;
       border: 1px solid #D9E4D6 !important; border-radius: 999px;
-      color: #38664A !important; background: linear-gradient(180deg, #F2F8EF, #EAF3E5) !important;
+      color: #38664A !important; background: var(--rp-sage-50) !important;
       font-family: var(--rp-mono); font-size: 9px !important; font-weight: 500;
-      letter-spacing: .1em; text-transform: uppercase;
-    }
+      letter-spacing: .04em; }
     #statusInfo::before {
       width: 6px; height: 6px; border-radius: 50%;
       background: #5AA46C; box-shadow: 0 0 0 3px rgba(90,164,108,.16); content: "";
@@ -410,28 +378,16 @@
       border: 1px solid rgba(255,255,255,.13) !important;
       border-radius: var(--rp-r-lg) !important;
       color: #fff;
-      background: linear-gradient(104deg, var(--rp-pine) 0%, #1A4433 58%, #3D6A4C 100%) !important;
+      background: #16382A !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 22px 44px -30px rgba(14,42,32,.9) !important;
     }
-    .dashboard-hero::before {
-      position: absolute; z-index: -1; top: -140px; right: -40px;
-      width: 340px; height: 340px;
-      border: 1px solid rgba(255,255,255,.13); border-radius: 50%;
-      box-shadow: 0 0 0 30px rgba(255,255,255,.028), 0 0 0 68px rgba(255,255,255,.018);
-      content: "";
-    }
-    .dashboard-hero::after {
-      position: absolute; z-index: -1; inset: auto 0 0 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(223,201,163,.55) 30%, rgba(223,201,163,.15) 70%, transparent);
-      content: "";
-    }
+
     .dashboard-hero-copy { max-width: 660px; min-width: 0; }
     .dashboard-hero-kicker {
       display: inline-flex; align-items: center; gap: 9px;
       color: rgba(223,201,163,.95);
-      font-family: var(--rp-mono); font-size: 9px; font-weight: 500;
-      letter-spacing: .19em; text-transform: uppercase;
-    }
+      font-family: var(--rp-sans); font-size: 9px; font-weight: 500;
+      letter-spacing: .04em; }
     .dashboard-hero-kicker::before { width: 20px; height: 1px; background: rgba(223,201,163,.7); content: ""; }
     .dashboard-hero h3 {
       margin: 9px 0 0 !important;
@@ -453,13 +409,12 @@
       border: 1px solid rgba(223,201,163,.34) !important;
       border-radius: 18px !important;
       color: var(--rp-wheat); background: rgba(255,253,247,.07);
-      box-shadow: 0 1px 0 rgba(255,255,255,.16) inset;
-      transform: rotate(4deg);
+      box-shadow: none;
     }
     .dashboard-hero-mark svg { width: 30px !important; height: 30px !important; }
-    .dashboard-hero-master { background: linear-gradient(104deg, #0E2A20 0%, #1A4433 56%, #4A7A55 100%) !important; }
-    .dashboard-hero-sales  { background: linear-gradient(104deg, #241A15 0%, #5E3A28 54%, #A4603A 100%) !important; }
-    .dashboard-hero-clr    { background: linear-gradient(104deg, #102A2A 0%, #1B4A44 56%, #4E7A56 100%) !important; }
+    .dashboard-hero-master { background: #16382A !important; }
+    .dashboard-hero-sales { background: #16382A !important; }
+    .dashboard-hero-clr { background: #16382A !important; }
 
     /* ==================================================================
        SURFACES — paper panels on bone
@@ -476,7 +431,7 @@
     #tab-penjualan > section > section {
       border: 1px solid var(--rp-line) !important;
       border-radius: var(--rp-r-lg) !important;
-      background: linear-gradient(180deg, var(--rp-paper), var(--rp-paper-2)) !important;
+      background: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, var(--rp-shadow-1) !important;
       transition: border-color .2s ease, box-shadow .24s ease;
     }
@@ -502,13 +457,13 @@
     #tab-clr p.text-\[10px\] {
       color: var(--rp-muted) !important;
       font-family: var(--rp-mono) !important;
-      font-size: 8.5px !important; font-weight: 500 !important;
-      letter-spacing: .17em !important; text-transform: uppercase;
+      font-size: 9px !important; font-weight: 500 !important;
+      letter-spacing: .03em !important;
     }
     #tab-master h3, #tab-penjualan h3, #tab-clr h3,
     #tab-master h4, #tab-penjualan h4, #tab-clr h4 {
       color: var(--rp-ink) !important;
-      font-weight: 720 !important;
+      font-weight: 500 !important;
       letter-spacing: -.028em !important;
     }
     /* hero headings must out-rank the tab-scoped ink rule above */
@@ -543,34 +498,28 @@
       padding: 15px 16px 14px !important;
       border: 1px solid transparent !important;
       border-radius: var(--rp-r-md) !important;
-      color: var(--rp-paper) !important;
-      box-shadow: 0 1px 0 rgba(255,255,255,.12) inset !important;
+      color: var(--rp-ink) !important;
+      box-shadow: var(--rp-shadow-1) !important;
     }
     #tab-master > aside > section:first-child > div:first-child {
-      background: linear-gradient(158deg, #17412F 0%, #0E2A20 100%) !important;
-      border-color: #1E4C38 !important;
+      background: var(--rp-paper) !important;
+      border-color: var(--rp-line) !important;
     }
     #tab-master > aside > section:first-child > div:last-child {
-      background: linear-gradient(158deg, #46352A 0%, #2A1F19 100%) !important;
-      border-color: #4E3A2C !important;
+      background: var(--rp-paper) !important;
+      border-color: var(--rp-line) !important;
     }
-    #tab-master > aside > section:first-child > div::after {
-      position: absolute; right: -22px; bottom: -26px;
-      width: 84px; height: 84px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.14); content: "";
-      box-shadow: 0 0 0 14px rgba(255,255,255,.045);
-    }
+
     #tab-master > aside > section:first-child > div p:first-child {
-      color: rgba(223,201,163,.92) !important;
-      font-family: var(--rp-mono) !important;
-      font-size: 8.5px !important; font-weight: 500 !important;
-      letter-spacing: .2em !important; text-transform: uppercase;
-    }
+      color: var(--rp-muted) !important;
+      font-family: var(--rp-sans) !important;
+      font-size: 10px !important; font-weight: 500 !important;
+      letter-spacing: .01em !important; }
     #tab-master > aside > section:first-child > div p:last-child {
       margin-top: 12px !important;
-      color: #FFFDF7 !important;
+      color: var(--rp-pine-600) !important;
       font-family: var(--rp-sans) !important;
-      font-size: 33px !important; font-weight: 700 !important; line-height: .95 !important;
+      font-size: 32px !important; font-weight: 600 !important; line-height: 1 !important;
       letter-spacing: -.045em !important;
       font-variant-numeric: tabular-nums;
       font-feature-settings: 'ss01' 1;
@@ -603,9 +552,8 @@
       border-bottom: 1px solid var(--rp-line-2) !important;
       color: #47554B !important;
       font-family: var(--rp-mono) !important;
-      font-size: 8.5px !important; font-weight: 500 !important;
-      letter-spacing: .13em !important; text-transform: uppercase;
-      white-space: nowrap;
+      font-size: 9.5px !important; font-weight: 500 !important;
+      letter-spacing: .03em !important; white-space: nowrap;
     }
     #container-master table td, #container-penjualan table td {
       padding: 10px 14px !important;
@@ -620,7 +568,7 @@
       padding: 14px 18px !important;
       color: var(--rp-ink) !important;
       background: var(--rp-paper-3) !important;
-      font-size: 12px !important; font-weight: 720 !important; letter-spacing: -.01em;
+      font-size: 12px !important; font-weight: 500 !important; letter-spacing: -.01em;
       cursor: pointer;
       transition: background .18s ease;
     }
@@ -660,7 +608,7 @@
     #tab-clr form label > select, #tab-clr form label > input { display: block; width: 100%; }
     #tab-clr form select { min-height: 42px !important; padding: .65rem 2.4rem .65rem .85rem !important; font-size: 12px !important; }
     #tab-master label, #tab-penjualan label, #tab-clr label {
-      color: var(--rp-ink-2); font-size: 10.5px; font-weight: 650; letter-spacing: .01em;
+      color: var(--rp-ink-2); font-size: 10.5px; font-weight: 500; letter-spacing: .01em;
     }
     #tab-master input[type="checkbox"], #tab-penjualan input[type="checkbox"], #tab-clr input[type="checkbox"] {
       accent-color: var(--rp-pine-600);
@@ -673,28 +621,28 @@
     #tab-master button, #tab-penjualan button, #tab-clr button {
       border-radius: var(--rp-sm) !important;
       font-family: var(--rp-sans);
-      font-weight: 680;
+      font-weight: 500;
       letter-spacing: -.005em;
       transition: transform .16s var(--rp-ease), box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
     }
     #tab-master button:not(:disabled):active, #tab-penjualan button:not(:disabled):active, #tab-clr button:not(:disabled):active {
       transform: translateY(1px) scale(.985);
     }
-    #tab-master button[onclick="exportCurrentTabCsv()"],
-    #tab-penjualan button[onclick="exportCurrentTabCsv()"],
-    #tab-clr button[onclick="exportCurrentTabCsv()"] {
+    #tab-master button[data-action="exportCurrentTabCsv()"],
+    #tab-penjualan button[data-action="exportCurrentTabCsv()"],
+    #tab-clr button[data-action="exportCurrentTabCsv()"] {
       min-height: 38px !important;
       border: 1px solid var(--rp-pine) !important;
       border-radius: var(--rp-sm) !important;
-      background: linear-gradient(180deg, var(--rp-pine-600), var(--rp-pine-700)) !important;
+      background: var(--rp-pine-600) !important;
       color: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 6px 14px -8px rgba(14,42,32,.8) !important;
       font-size: 11px !important;
     }
-    #tab-master button[onclick="exportCurrentTabCsv()"]:hover,
-    #tab-penjualan button[onclick="exportCurrentTabCsv()"]:hover,
-    #tab-clr button[onclick="exportCurrentTabCsv()"]:hover {
-      background: linear-gradient(180deg, #245A42, var(--rp-pine-600)) !important;
+    #tab-master button[data-action="exportCurrentTabCsv()"]:hover,
+    #tab-penjualan button[data-action="exportCurrentTabCsv()"]:hover,
+    #tab-clr button[data-action="exportCurrentTabCsv()"]:hover {
+      background: var(--rp-pine) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 10px 20px -8px rgba(14,42,32,.9) !important;
       transform: translateY(-1px);
     }
@@ -702,18 +650,18 @@
       min-height: 44px !important;
       border: 1px solid var(--rp-copper-600) !important;
       border-radius: var(--rp-sm) !important;
-      background: linear-gradient(180deg, #B06A43, var(--rp-copper-600)) !important;
+      background: var(--rp-copper-600) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 18px -10px rgba(139,78,44,.9) !important;
     }
-    #tab-penjualan #salesEntrySubmit:hover { background: linear-gradient(180deg, #BB7449, var(--rp-copper)) !important; transform: translateY(-1px); }
+    #tab-penjualan #salesEntrySubmit:hover { background: var(--rp-copper) !important; transform: translateY(-1px); }
     #tab-clr #clrPenMovementSubmit {
       min-height: 42px !important; border: 1px solid var(--rp-teal) !important;
-      background: linear-gradient(180deg, #3A7C71, var(--rp-teal)) !important; color: var(--rp-paper) !important;
+      background: var(--rp-teal) !important; color: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 8px 18px -10px rgba(47,107,98,.85) !important;
     }
     #tab-clr #clrSackFeedingSubmit {
       min-height: 42px !important; border: 1px solid var(--rp-moss) !important;
-      background: linear-gradient(180deg, #4E7F5E, var(--rp-moss)) !important; color: var(--rp-paper) !important;
+      background: var(--rp-moss) !important; color: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 8px 18px -10px rgba(63,107,78,.85) !important;
     }
     #tab-clr #clrPenMovementSubmit:hover, #tab-clr #clrSackFeedingSubmit:hover { transform: translateY(-1px); filter: brightness(1.06); }
@@ -785,6 +733,10 @@
     .text-slate-800, .text-slate-900 { color: var(--rp-ink) !important; }
     .focus\:border-slate-500:focus { border-color: var(--rp-sage) !important; }
 
+    /* unslop: teks tebal maksimum 600 */
+    .font-bold { font-weight: 600 !important; }
+    .font-semibold { font-weight: 500 !important; }
+
     /* legacy apple aliases still referenced in markup */
     .text-appleSubtext { color: var(--rp-muted) !important; }
     .text-appleText { color: var(--rp-ink) !important; }
@@ -811,20 +763,18 @@
       border-radius: var(--rp-xs) !important;
       color: var(--rp-muted) !important;
       background: transparent !important;
-      font-size: 10.5px !important; font-weight: 680 !important;
+      font-size: 10.5px !important; font-weight: 500 !important;
     }
     #tab-clr nav[aria-label="Tab CLR"] button:hover { color: var(--rp-ink) !important; background: var(--rp-paper-3) !important; }
     #tab-clr nav[aria-label="Tab CLR"] button.bg-slate-900 {
       color: var(--rp-paper) !important;
-      background: linear-gradient(180deg, var(--rp-pine-600), var(--rp-pine-700)) !important;
+      background: var(--rp-pine-600) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 5px 12px -6px rgba(14,42,32,.8) !important;
     }
 
     #clrOperationsPanel > section:first-child {
       border: 1px solid rgba(255,255,255,.13) !important;
-      background:
-        radial-gradient(ellipse at 88% 8%, rgba(223,201,163,.20), transparent 46%),
-        linear-gradient(126deg, var(--rp-pine) 0%, #1A4433 62%, #476E4C 100%) !important;
+      background: #16382A !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 22px 44px -30px rgba(14,42,32,.9) !important;
     }
     #clrOperationsPanel > section:first-child h3, #clrOperationsPanel > section:first-child h4 { color: #FFFDF7 !important; }
@@ -833,7 +783,7 @@
       min-height: 116px !important;
       border: 1px solid var(--rp-line) !important;
       border-radius: var(--rp-r-md) !important;
-      background: linear-gradient(180deg, var(--rp-paper), var(--rp-paper-2)) !important;
+      background: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, var(--rp-shadow-1) !important;
       transition: transform .22s var(--rp-ease), border-color .2s ease, box-shadow .22s ease;
     }
@@ -849,9 +799,9 @@
     }
     #tab-clr #container-clr .clr-pen-card > div:first-child > div:last-child {
       border-radius: var(--rp-sm) !important;
-      background: linear-gradient(160deg, var(--rp-pine-600), var(--rp-pine)) !important;
+      background: var(--rp-pine-600) !important;
       color: var(--rp-wheat);
-      font-family: var(--rp-mono); font-size: 10px; letter-spacing: .08em;
+      font-family: var(--rp-mono); font-size: 10px; letter-spacing: .04em;
     }
     #tab-clr #clrShipmentFeedingStatus, #tab-clr #clrFeedingReportStatus { border-radius: var(--rp-sm) !important; }
     #tab-clr #clrPenHistoryPanel, #tab-clr #clrDetailToolbar {
@@ -866,7 +816,7 @@
     #detailModal > div, #salesDeliveryModal > div {
       border: 1px solid var(--rp-line) !important;
       border-radius: var(--rp-r-xl) !important;
-      background: linear-gradient(180deg, var(--rp-paper), var(--rp-paper-2)) !important;
+      background: var(--rp-paper) !important;
       box-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 40px 90px -34px rgba(14,32,24,.44) !important;
     }
     #detailModal h3, #salesDeliveryModal h3 {
@@ -887,10 +837,7 @@
     }
 
     .ranch-loader {
-      background:
-        radial-gradient(ellipse 40rem 26rem at 50% -6%, rgba(223,201,163,.20), transparent 62%),
-        radial-gradient(ellipse 30rem 20rem at 84% 108%, rgba(164,96,58,.22), transparent 60%),
-        linear-gradient(158deg, #0B241B 0%, #14392B 54%, #1C4A37 100%) !important;
+      background: #14392B !important;
       transition: opacity .5s ease, visibility .5s ease;
     }
     .ranch-loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -903,7 +850,7 @@
       position: absolute; bottom: 12px; left: -116px;
       width: 116px; height: 92px;
       color: var(--rp-wheat);
-      animation: cow-walk-across 4.8s ease-in-out infinite;
+
     }
     .ranch-cow-body { transform-box: fill-box; transform-origin: center bottom; animation: cow-bob 420ms ease-in-out infinite alternate; }
     .ranch-cow-leg-front-left, .ranch-cow-leg-back-right { transform-box: fill-box; transform-origin: 50% 8%; animation: cow-step-forward 420ms ease-in-out infinite alternate; }
@@ -1022,20 +969,23 @@
     .executive-toolbar-controls { display: flex; }
 
     .executive-dashboard { --executive-line: #dde3d8; --executive-muted: #748078; }
-    .executive-toolbar { align-items: flex-end; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid #ffffff; border-radius: 20px; background: linear-gradient(135deg, #fbfcf7, #eef3e8); box-shadow: 0 10px 28px rgba(43, 70, 53, .08); }
+    .executive-toolbar { align-items: flex-end; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid #ffffff; border-radius: 20px; background: #fff; box-shadow: 0 10px 28px rgba(43, 70, 53, .08); }
     .executive-context { min-width: 0; flex-direction: column; }
     .executive-context h3 { margin: 3px 0 2px; color: #1f3a2b; font-size: 23px; line-height: 1.15; }
     .executive-context p { margin: 0; color: var(--executive-muted); font-size: 10px; }
-    .executive-context .executive-kicker { color: #66806f; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .executive-context .executive-kicker { color: #66806f; font-size: 10px; font-weight: 500; letter-spacing: .02em; }
     .executive-toolbar-controls { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     .executive-control { min-height: 40px; max-width: 210px; border: 1px solid #dfe6da; border-radius: 12px; background: #fff; padding: 0 10px; color: #36503f; font-size: 10px; }
     .executive-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .executive-action { min-height: 44px; border: 1px solid #dfe6da; border-radius: 12px; background: #fff; color: #405648; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .executive-action { min-height: 44px; border: 1px solid #dfe6da; border-radius: 12px; background: #fff; color: #405648; font-size: 11px; font-weight: 600; cursor: pointer; }
     .executive-action span { margin-right: 5px; color: #718873; font-size: 16px; }
     .executive-action-primary { border-color: #1d4432; background: #1d4432; color: #fff; }
     .executive-action-primary span { color: #dcebdc; }
     .executive-anomaly { padding: 12px 14px; border: 1px solid #ecc8a9; border-radius: 12px; background: #fff8ed; color: #875a34; font-size: 10px; }
-    .executive-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .executive-kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .executive-kpi:nth-child(-n+3) { grid-column: span 2; }
+    .executive-kpi:nth-child(4) { grid-column: span 2; }
+    .executive-kpi:last-child { grid-column: span 4; }
     .executive-kpi { min-width: 0; min-height: 118px; border: 1px solid #e4e8df; border-radius: 16px; background: #fff; padding: 14px; box-shadow: 0 6px 18px rgba(45, 68, 51, .06); }
     .executive-kpi p { min-height: 28px; margin: 0; color: #6d7a70; font-size: 10px; line-height: 1.35; }
     .executive-kpi strong { display: block; margin-top: 10px; color: #21392b; font-size: 24px; line-height: 1; }
@@ -1048,29 +998,32 @@
     .executive-panel { min-width: 0; border: 1px solid #e2e7de; border-radius: 16px; background: #fff; padding: 14px; box-shadow: 0 6px 18px rgba(45, 68, 51, .05); }
     .executive-panel-wide { grid-column: 1 / -1; }
     .executive-panel-heading { align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .executive-panel-heading p { margin: 0 0 3px; color: #839087; font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+    .executive-panel-heading p { margin: 0 0 3px; color: #839087; font-size: 10px; letter-spacing: .02em; }
     .executive-panel-heading h3 { margin: 0; color: #2d4435; font-size: 14px; }
     .executive-meta { border: 1px solid #edf0e8; border-radius: 999px; background: #f7f9f4; padding: 5px 8px; color: #78847b; font-size: 9px; white-space: nowrap; }
     .executive-chart { height: 260px; margin-top: 12px; }
     .executive-progress-wrap { margin-top: 18px; }
     .executive-progress-wrap strong { color: #233b2d; font-size: 28px; }
-    .executive-progress-wrap > span { float: right; color: #66806f; font-size: 11px; font-weight: 800; }
+    .executive-progress-wrap > span { float: right; color: #66806f; font-size: 11px; font-weight: 600; }
     .executive-progress { height: 8px; margin: 12px 0 8px; overflow: hidden; border-radius: 999px; background: #edf1e8; }
     .executive-progress span { display: block; width: 0; height: 100%; border-radius: 999px; background: #668f65; transition: width .35s ease; }
     .executive-progress-wrap p { margin: 0; color: #819087; font-size: 9px; }
     .executive-table-wrap { margin-top: 12px; overflow-x: auto; }
     .executive-low-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .executive-low-table th { color: #89948c; font-size: 9px; text-transform: uppercase; }
+    .executive-low-table th { color: #89948c; font-size: 9px; }
     .executive-low-table th, .executive-low-table td { border-bottom: 1px solid #edf0e9; padding: 9px 6px; font-size: 10px; }
     .executive-recent { display: grid; gap: 7px; margin-top: 12px; }
     .executive-recent-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid #edf0e9; padding: 8px 0; font-size: 10px; }
     .executive-recent-row strong { display: block; color: #405648; }
     .executive-recent-row span { color: #87918a; }
     .executive-empty { color: #87918a; font-size: 10px; text-align: center; }
-    .executive-link { border: 0; background: transparent; color: #58705f; font-size: 9px; font-weight: 800; cursor: pointer; }
+    .executive-link { border: 0; background: transparent; color: #58705f; font-size: 9px; font-weight: 600; cursor: pointer; }
 
     @media (max-width: 980px) {
-      .executive-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .executive-kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .executive-kpi:nth-child(-n+3) { grid-column: span 2; }
+      .executive-kpi:nth-child(4) { grid-column: span 2; }
+      .executive-kpi:last-child { grid-column: span 4; }
       .executive-grid { grid-template-columns: 1fr; }
       .executive-panel-wide { grid-column: auto; }
     }
@@ -1081,7 +1034,7 @@
       .executive-control { max-width: none; width: 100%; }
       .executive-actions { grid-template-columns: 1fr; }
       .executive-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .executive-kpi:last-child { grid-column: 1 / -1; }
+      .executive-kpi:nth-child(-n+3), .executive-kpi:nth-child(4), .executive-kpi:last-child { grid-column: 1 / -1; }
       .executive-chart { height: 220px; }
     }
 
@@ -1125,9 +1078,38 @@
     .dark .text-appleSubtext { color: var(--rp-muted) !important; }
     .dark input, .dark select, .dark textarea { background-color: var(--rp-paper-2) !important; color: var(--rp-ink) !important; border-color: var(--rp-line) !important; }
 
+    /* ==================================================================
+       MODE EMBED (shell React menanam dashboard ini di dalam iframe)
+       ================================================================== */
+    body.cvsws-embed { padding-bottom: 0 !important; overflow-x: hidden; }
+    body.cvsws-embed > header,
+    body.cvsws-embed > #workspaceSidebar,
+    body.cvsws-embed > #workspaceScrim { display: none !important; }
+    body.cvsws-embed > section { padding-top: 0 !important; }
+    body.cvsws-embed > main { padding-bottom: 24px !important; }
+    /* Bacaabilitas mobile: tabel jangan terlalu kecil saat embed. */
+    @media (max-width: 640px) {
+      body.cvsws-embed table { font-size: 12px !important; }
+      body.cvsws-embed table th, body.cvsws-embed table td { padding-top: 6px !important; padding-bottom: 6px !important; }
+    }
+
   </style>
 </head>
-<body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white">
+<body class="bg-appleBg text-appleText min-h-screen pb-8 font-sans antialiased selection:bg-appleBlue selection:text-white<?= EMBED_CLASS ?>">
+  <script>
+    // Fallback client-side: bila dijalankan di luar template Apps Script
+    // (mis. preview lokal), mode embed tetap bisa dipicu dari query string.
+    // Di produksi, kelas cvsws-embed disuntik server-side via EMBED_CLASS
+    // (sandbox Apps Script membuang query string iframe).
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('legacy') === '1' && params.get('embed') === '1') {
+          document.body.classList.add('cvsws-embed');
+        }
+      } catch (err) { /* non-blocking */ }
+    })();
+  </script>
 
   <!-- Apple Minimalist Header Bar -->
   <header class="sticky top-0 z-50 apple-glass border-b border-appleBorder/60 px-4 py-3 sm:px-6 sm:py-3.5 flex justify-between items-center transition-all">
@@ -1141,7 +1123,7 @@
         <span class="block text-[10px] font-medium tracking-[0.12em] text-appleSubtext">DEPO SUBANG</span>
       </span>
     </div>
-    <button id="workspaceMenuButton" type="button" onclick="toggleWorkspaceSidebar()" aria-controls="workspaceSidebar" aria-expanded="true" aria-label="Ciutkan navigasi" title="Ciutkan navigasi">
+    <button id="workspaceMenuButton" type="button" data-action="toggleWorkspaceSidebar()" aria-controls="workspaceSidebar" aria-expanded="true" aria-label="Ciutkan navigasi" title="Ciutkan navigasi">
       <svg class="workspace-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 6v12"/></svg>
     </button>
     <label id="workspaceQuickSearch" class="workspace-quick-search">
@@ -1150,11 +1132,11 @@
       <kbd>/</kbd>
     </label>
     <div class="flex items-center gap-2">
-      <button id="darkModeToggle" type="button" onclick="toggleDarkMode()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-zinc-800 border border-appleBorder dark:border-zinc-700 shadow-sm text-appleText dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-all" aria-label="Toggle Dark Mode" title="Ganti Tema Gelap/Terang">
+      <button id="darkModeToggle" type="button" data-action="toggleDarkMode()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-zinc-800 border border-appleBorder dark:border-zinc-700 shadow-sm text-appleText dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-all" aria-label="Toggle Dark Mode" title="Ganti Tema Gelap/Terang">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
       </button>
-      <button id="displayModeButton" type="button" onclick="toggleVisitorMode()" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-slate-600 shadow-sm" aria-pressed="false" title="Beralih ke Mode Pengunjung">Mode Biasa</button>
-      <button id="refreshButton" onclick="refreshDashboard()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-appleBorder shadow-sm text-appleText hover:bg-slate-50 transition-all" aria-label="Refresh data">
+      <button id="displayModeButton" type="button" data-action="toggleVisitorMode()" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-slate-600 shadow-sm" aria-pressed="false" title="Beralih ke Mode Pengunjung">Mode Biasa</button>
+      <button id="refreshButton" data-action="refreshDashboard()" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-appleBorder shadow-sm text-appleText hover:bg-slate-50 transition-all" aria-label="Refresh data">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h5M20 20v-5h-5M5.5 9.5A7 7 0 0118 14.5M18.5 14.5A7 7 0 016 9.5"/>
         </svg>
@@ -1184,7 +1166,7 @@
     </nav>
     <div class="workspace-sidebar-footer"><strong>CV.SWS · Depo Subang</strong><span>Monitoring operasional peternakan</span></div>
   </aside>
-  <button id="workspaceScrim" class="workspace-scrim" type="button" onclick="closeWorkspaceSidebar()" aria-label="Tutup navigasi" hidden></button>
+  <button id="workspaceScrim" class="workspace-scrim" type="button" data-action="closeWorkspaceSidebar()" aria-label="Tutup navigasi" hidden></button>
 
   <section class="mx-auto max-w-7xl space-y-1 px-4 pt-6 pb-4 sm:px-6 sm:pt-8">
     <p class="rp-eyebrow">Ruang kerja operasional</p>
@@ -1214,9 +1196,9 @@
       </section>
 
       <div class="executive-actions" aria-label="Pintasan kerja cepat">
-        <button type="button" onclick="quickAction('clr')" class="executive-action executive-action-primary"><span>+</span> Catat Pakan Hari Ini</button>
-        <button type="button" onclick="quickAction('penjualan')" class="executive-action"><span>+</span> Catat Penjualan</button>
-        <button type="button" onclick="quickAction('master')" class="executive-action"><span>+</span> Tambah Shipment</button>
+        <button type="button" data-action="quickAction('clr')" class="executive-action executive-action-primary"><span>+</span> Catat Pakan Hari Ini</button>
+        <button type="button" data-action="quickAction('penjualan')" class="executive-action"><span>+</span> Catat Penjualan</button>
+        <button type="button" data-action="quickAction('master')" class="executive-action"><span>+</span> Tambah Shipment</button>
       </div>
 
       <section id="executiveAnomalyBanner" class="executive-anomaly hidden" role="status" aria-live="polite"></section>
@@ -1246,7 +1228,7 @@
         </article>
 
         <article class="executive-panel">
-          <div class="executive-panel-heading"><div><p>Transaksi terbaru</p><h3>Tujuan penjualan</h3></div><button type="button" onclick="quickAction('penjualan')" class="executive-link">Buka Penjualan</button></div>
+          <div class="executive-panel-heading"><div><p>Transaksi terbaru</p><h3>Tujuan penjualan</h3></div><button type="button" data-action="quickAction('penjualan')" class="executive-link">Buka Penjualan</button></div>
           <div id="executiveRecentSales" class="executive-recent"><p class="executive-empty">Memuat transaksi...</p></div>
         </article>
       </section>
@@ -1254,23 +1236,23 @@
 
     <div id="tab-master" class="tab-content hidden flex flex-col space-y-4 xl:grid xl:grid-cols-12 xl:items-start xl:gap-6 xl:space-y-0">
       <section class="dashboard-hero dashboard-hero-master" aria-label="Ringkasan Master Data">
-        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Peta populasi · CV.SWS</span><h3>Kenali setiap ekor.</h3><p>Jejak identitas, status, dan asal shipment ternak—tersusun rapi untuk membantu tim membaca kondisi kandang dengan cepat.</p></div>
+        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Master data · CV.SWS</span><h3>Master Data</h3><p>Identitas, status, dan asal shipment setiap ternak.</p></div>
         <div class="dashboard-hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M9 16 5 9l11 3a21 21 0 0 1 16 0l11-3-4 7a14 14 0 0 1 3 9c0 8-8 14-20 14S5 33 5 25a14 14 0 0 1 4-9Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 24h.1m16-.1h.1M19 30c3 2.5 7 2.5 10 0" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M14 11 12 6m22 5 2-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
       </section>
       <aside class="order-2 space-y-4 xl:order-1 xl:col-span-4">
         <section class="grid grid-cols-2 gap-3">
           <div class="rounded-2xl bg-emerald-600 p-4 text-white shadow-sm">
-            <p class="text-[10px] uppercase tracking-wider text-emerald-100">Ready</p>
+            <p class="text-[10px] text-emerald-100">Ready</p>
             <p id="masterReady" class="mt-2 text-2xl font-bold">--</p>
           </div>
           <div class="rounded-2xl bg-slate-800 p-4 text-white shadow-sm">
-            <p class="text-[10px] uppercase tracking-wider text-slate-300">Sold</p>
+            <p class="text-[10px] text-slate-300">Sold</p>
             <p id="masterSold" class="mt-2 text-2xl font-bold">--</p>
           </div>
         </section>
         <section class="bg-white border border-appleBorder rounded-[28px] p-4 shadow-sm">
           <div class="mb-3">
-            <p class="text-[10px] uppercase tracking-[0.12em] text-appleSubtext">Populasi</p>
+            <p class="text-[10px] text-appleSubtext">Populasi</p>
             <h3 class="text-sm font-semibold text-appleText">Status Ternak</h3>
           </div>
           <div class="h-48"><canvas id="overviewChart"></canvas></div>
@@ -1278,7 +1260,7 @@
         </section>
         <section class="bg-white border border-appleBorder rounded-[28px] p-4 shadow-sm">
           <div class="mb-3">
-            <p class="text-[10px] uppercase tracking-[0.12em] text-appleSubtext">Populasi READY</p>
+            <p class="text-[10px] text-appleSubtext">Populasi READY</p>
             <h3 class="text-sm font-semibold text-appleText">Per Shipment</h3>
           </div>
           <div id="shipmentPopulationChartWrap" class="relative min-h-[180px]">
@@ -1301,7 +1283,7 @@
             <select id="shipment-master" onchange="applyFilters()" class="rounded-full border border-appleBorder bg-white px-3 py-2 text-xs sm:min-w-40">
               <option value="ALL">Semua shipment</option>
             </select>
-            <button onclick="exportCurrentTabCsv()" class="rounded-full bg-appleBlue px-5 py-2 text-xs font-semibold text-white">Export</button>
+            <button data-action="exportCurrentTabCsv()" class="rounded-full bg-appleBlue px-5 py-2 text-xs font-semibold text-white">Export</button>
           </div>
         </section>
         <div id="container-master" class="min-w-0 text-center py-8 text-appleSubtext text-xs">Memuat Master Data...</div>
@@ -1320,7 +1302,7 @@
         <section class="rounded-3xl border border-amber-200 bg-white p-4 shadow-sm" aria-labelledby="dataQualityTitle">
           <div class="mb-3 flex items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] font-medium uppercase tracking-wide text-amber-700">Pemeriksaan otomatis</p>
+              <p class="text-[10px] font-medium text-amber-700">Pemeriksaan otomatis</p>
               <h3 id="dataQualityTitle" class="mt-1 text-sm font-semibold text-slate-900">Konsistensi Master & Penjualan</h3>
               <p class="mt-1 text-[11px] text-slate-500">Pemeriksaan baca-saja; setiap peringatan perlu ditinjau sebelum data dikoreksi.</p>
             </div>
@@ -1331,7 +1313,7 @@
         </section>
         <section class="rounded-3xl border border-sky-200 bg-white p-4 shadow-sm" aria-labelledby="shipmentReconciliationTitle">
           <div class="mb-3">
-            <p class="text-[10px] font-medium uppercase tracking-wide text-sky-700">Snapshot stok</p>
+            <p class="text-[10px] font-medium text-sky-700">Snapshot stok</p>
             <h3 id="shipmentReconciliationTitle" class="mt-1 text-sm font-semibold text-slate-900">Rekonsiliasi per Shipment</h3>
             <p class="mt-1 text-[11px] text-slate-500">Baseline dibuat dari seluruh ternak yang saat ini tercatat di Master, termasuk SOLD. Ini bukan histori stok sebelum tanggal snapshot.</p>
           </div>
@@ -1343,13 +1325,13 @@
 
     <div id="tab-penjualan" class="tab-content hidden flex flex-col space-y-4 xl:grid xl:grid-cols-12 xl:items-start xl:gap-6 xl:space-y-0">
       <section class="dashboard-hero dashboard-hero-sales" aria-label="Ringkasan Penjualan">
-        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Perjalanan transaksi · CV.SWS</span><h3>Dari panen menuju tujuan.</h3><p>Catat setiap perjalanan dengan tertib—mulai tanggal panen dan surat jalan, sampai rincian tujuan, rit, serta bobot.</p></div>
+        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Penjualan · CV.SWS</span><h3>Penjualan</h3><p>Transaksi panen: tanggal, surat jalan, tujuan, rit, dan bobot.</p></div>
         <div class="dashboard-hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 13h23v22H7zM30 20h7l6 7v8H30z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="36" r="4" fill="#392b24" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="36" r="4" fill="#392b24" stroke="currentColor" stroke-width="2"/><path d="M12 19h12M12 25h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M34 22v5h7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
       </section>
       <aside class="order-2 space-y-4 xl:order-1 xl:col-span-4">
         <section class="rounded-3xl border border-indigo-100 bg-white p-4 shadow-sm">
           <div class="mb-3">
-            <p class="text-[10px] uppercase tracking-[0.12em] text-indigo-600">Input Transaksi</p>
+            <p class="text-[10px] text-indigo-600">Input Transaksi</p>
             <h3 class="text-sm font-semibold text-slate-900">Tambah penjualan</h3>
             <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Data akan ditambahkan sebagai baris baru di sheet Penjualan.</p>
           </div>
@@ -1358,7 +1340,7 @@
               <input name="harvestDate" type="date" required onchange="updateSalesDeliveryPreview()" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-indigo-400 focus:outline-none">
             </label>
             <label class="block text-[11px] font-medium text-slate-600">Nomor Surat Jalan
-              <input id="salesDeliveryNote" name="deliveryNote" type="text" readonly placeholder="Pilih tanggal panen" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-700">
+              <input id="salesDeliveryNote" name="deliveryNote" type="text" readonly placeholder="Otomatis dari tanggal panen" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-700">
             </label>
             <label class="block text-[11px] font-medium text-slate-600">Rit *
               <select name="rit" required onchange="updateSalesDeliveryPreview()" class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 focus:border-indigo-400 focus:outline-none">
@@ -1461,19 +1443,19 @@
               <input id="date-to-penjualan" type="date" onchange="applyFilters()" class="mt-1 w-full rounded-xl border border-blue-100 bg-white px-3 py-2 text-xs">
             </label>
           </div>
-          <button onclick="exportCurrentTabCsv()" class="mt-3 w-full rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white">Export CSV</button>
+          <button data-action="exportCurrentTabCsv()" class="mt-3 w-full rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white">Export CSV</button>
           <p class="mt-4 text-[11px] leading-relaxed text-blue-800">Filter berdasarkan tujuan, shipment, PEN, tanggal tertentu, atau rentang tanggal. Ekspor mengikuti filter aktif.</p>
         </section>
         <section class="rounded-3xl border border-indigo-100 bg-white p-4 shadow-sm">
           <div class="mb-3 flex items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] uppercase tracking-wide text-indigo-600">Ringkasan</p>
+              <p class="text-[10px] text-indigo-600">Ringkasan</p>
               <h3 class="mt-1 text-xs font-semibold text-slate-900">Laporan Penjualan Harian</h3>
               <p id="salesDailyReportSummary" class="mt-1 text-[10px] text-slate-500">Menunggu data Penjualan.</p>
             </div>
             <div class="flex shrink-0 flex-wrap gap-2">
-              <button type="button" onclick="printSalesMetricsReport()" class="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-indigo-800 hover:bg-indigo-50">Cetak ringkasan bobot & ADG</button>
-              <button type="button" onclick="exportDailySalesReportCsv()" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[10px] font-semibold text-indigo-800 hover:bg-indigo-100">Ekspor laporan</button>
+              <button type="button" data-action="printSalesMetricsReport()" class="rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-indigo-800 hover:bg-indigo-50">Cetak ringkasan bobot & ADG</button>
+              <button type="button" data-action="exportDailySalesReportCsv()" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[10px] font-semibold text-indigo-800 hover:bg-indigo-100">Ekspor laporan</button>
             </div>
           </div>
           <div id="salesDailyReport" class="space-y-2 text-[10px] text-slate-600">Memuat laporan...</div>
@@ -1493,10 +1475,10 @@
         <section class="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
           <div class="mb-3 flex items-center justify-between gap-2">
             <div>
-              <p class="text-[10px] uppercase tracking-wide text-slate-500">Audit transaksi</p>
+              <p class="text-[10px] text-slate-500">Audit transaksi</p>
               <h3 class="mt-1 text-xs font-semibold text-slate-900">Log Aktivitas Terbaru</h3>
             </div>
-            <button type="button" onclick="loadSalesActivityLog()" class="rounded-full border border-slate-200 px-3 py-1.5 text-[10px] font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
+            <button type="button" data-action="loadSalesActivityLog()" class="rounded-full border border-slate-200 px-3 py-1.5 text-[10px] font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
           </div>
           <ul id="salesActivityLog" class="space-y-2 text-[10px] text-slate-600" aria-live="polite">
             <li>Memuat log aktivitas...</li>
@@ -1508,19 +1490,19 @@
 
     <div id="tab-clr" class="tab-content hidden space-y-4">
       <section class="dashboard-hero dashboard-hero-clr" aria-label="Ringkasan operasional CLR">
-        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Ransum · Kandang · Ritme harian</span><h3>Rawat ritme kandang.</h3><p>Pantau kebutuhan tiap PEN, ikuti pergerakan ternak, dan rapikan pencatatan pakan dalam satu ruang operasional.</p></div>
+        <div class="dashboard-hero-copy"><span class="dashboard-hero-kicker">Pakan harian · CV.SWS</span><h3>CLR</h3><p>Konsumsi pakan harian per PEN dan kandang.</p></div>
         <div class="dashboard-hero-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 39h34M12 34V21h24v13M17 21v13m7-13v13m7-13v13M8 18h32L24 7 8 18Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13c3-2 4 2 7 0m26 0c3-2 4 2 7 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
       </section>
       <nav class="flex w-full items-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm" aria-label="Tab CLR">
-        <button id="clrOperationsTab" type="button" role="tab" aria-selected="true" aria-controls="clrOperationsPanel" onclick="switchClrSubtab('operations', this)" class="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition">Operasional</button>
-        <button id="clrShipmentChartTab" type="button" role="tab" aria-selected="false" aria-controls="clrShipmentChartPanel" onclick="switchClrSubtab('shipment-chart', this)" class="flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Grafik Shipment</button>
-        <button id="clrFeedingReportTab" type="button" role="tab" aria-selected="false" aria-controls="clrFeedingReportPanel" onclick="switchClrSubtab('feeding-report', this)" class="flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Laporan Pakan</button>
+        <button id="clrOperationsTab" type="button" role="tab" aria-selected="true" aria-controls="clrOperationsPanel" data-action="switchClrSubtab('operations', this)" class="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition">Operasional</button>
+        <button id="clrShipmentChartTab" type="button" role="tab" aria-selected="false" aria-controls="clrShipmentChartPanel" data-action="switchClrSubtab('shipment-chart', this)" class="flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Grafik Shipment</button>
+        <button id="clrFeedingReportTab" type="button" role="tab" aria-selected="false" aria-controls="clrFeedingReportPanel" data-action="switchClrSubtab('feeding-report', this)" class="flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50">Laporan Pakan</button>
       </nav>
       <div id="clrOperationsPanel" role="tabpanel" aria-labelledby="clrOperationsTab" class="space-y-4">
       <section class="rounded-3xl bg-slate-900 p-4 text-white shadow-sm sm:p-5">
         <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="text-[10px] uppercase tracking-[0.16em] text-slate-300">Operasional harian</p>
+            <p class="text-[10px] text-slate-300">Operasional harian</p>
             <h3 class="mt-1 text-lg font-semibold">CLR</h3>
             <p class="mt-1 text-xs text-slate-300">Nilai ration dari tabel CLR untuk setiap PEN.</p>
           </div>
@@ -1531,10 +1513,10 @@
       </section>
       <aside class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-12">
         <section class="grid grid-cols-2 gap-3 xl:col-span-6">
-          <button type="button" onclick="showClrPens('A')" aria-label="Lihat detail PEN kandang A" class="rounded-2xl border border-sky-100 bg-sky-50 p-4 text-left transition hover:border-sky-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-300"><p class="text-[10px] text-slate-500">Kandang A</p><p id="clrA" class="mt-1 text-xl font-bold text-appleBlue">--</p><p class="mt-1 text-[10px] text-sky-700">Lihat detail PEN</p></button>
-          <button type="button" onclick="showClrPens('B')" aria-label="Lihat detail PEN kandang B" class="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-left transition hover:border-emerald-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"><p class="text-[10px] text-slate-500">Kandang B</p><p id="clrB" class="mt-1 text-xl font-bold text-emerald-600">--</p><p class="mt-1 text-[10px] text-emerald-700">Lihat detail PEN</p></button>
-          <button type="button" onclick="showClrPens('C')" aria-label="Lihat detail PEN kandang C" class="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-left transition hover:border-amber-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300"><p class="text-[10px] text-slate-500">Kandang C</p><p id="clrC" class="mt-1 text-xl font-bold text-amber-600">--</p><p class="mt-1 text-[10px] text-amber-700">Lihat detail PEN</p></button>
-          <button type="button" onclick="showClrPens('D')" aria-label="Lihat detail PEN kandang D" class="rounded-2xl border border-violet-100 bg-violet-50 p-4 text-left transition hover:border-violet-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-300"><p class="text-[10px] text-slate-500">Kandang D</p><p id="clrD" class="mt-1 text-xl font-bold text-violet-600">--</p><p class="mt-1 text-[10px] text-violet-700">Lihat detail PEN</p></button>
+          <button type="button" data-action="showClrPens('A')" aria-label="Lihat detail PEN kandang A" class="rounded-2xl border border-sky-100 bg-sky-50 p-4 text-left transition hover:border-sky-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-sky-300"><p class="text-[10px] text-slate-500">Kandang A</p><p id="clrA" class="mt-1 text-xl font-bold text-appleBlue">--</p><p class="mt-1 text-[10px] text-sky-700">Lihat detail PEN</p></button>
+          <button type="button" data-action="showClrPens('B')" aria-label="Lihat detail PEN kandang B" class="rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-left transition hover:border-emerald-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-300"><p class="text-[10px] text-slate-500">Kandang B</p><p id="clrB" class="mt-1 text-xl font-bold text-emerald-600">--</p><p class="mt-1 text-[10px] text-emerald-700">Lihat detail PEN</p></button>
+          <button type="button" data-action="showClrPens('C')" aria-label="Lihat detail PEN kandang C" class="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-left transition hover:border-amber-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300"><p class="text-[10px] text-slate-500">Kandang C</p><p id="clrC" class="mt-1 text-xl font-bold text-amber-600">--</p><p class="mt-1 text-[10px] text-amber-700">Lihat detail PEN</p></button>
+          <button type="button" data-action="showClrPens('D')" aria-label="Lihat detail PEN kandang D" class="rounded-2xl border border-violet-100 bg-violet-50 p-4 text-left transition hover:border-violet-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-300"><p class="text-[10px] text-slate-500">Kandang D</p><p id="clrD" class="mt-1 text-xl font-bold text-violet-600">--</p><p class="mt-1 text-[10px] text-violet-700">Lihat detail PEN</p></button>
         </section>
         <section class="rounded-3xl border border-slate-200 bg-slate-50 p-4 xl:col-span-6">
           <input type="text" id="search-clr" oninput="applyFilters()" placeholder="Cari PEN atau shipment..."
@@ -1546,20 +1528,20 @@
             <option value="default">Urutan PEN</option>
             <option value="bobot">HDS terbanyak</option>
           </select>
-          <button onclick="exportCurrentTabCsv()" class="mt-3 w-full rounded-full bg-slate-800 px-4 py-2.5 text-xs font-semibold text-white">Export CSV</button>
+          <button data-action="exportCurrentTabCsv()" class="mt-3 w-full rounded-full bg-slate-800 px-4 py-2.5 text-xs font-semibold text-white">Export CSV</button>
         </section>
       </aside>
       <section class="hidden rounded-2xl border border-sky-100 bg-white px-4 py-3" id="clrDetailToolbar">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div><h3 id="clrDetailTitle" class="text-sm font-semibold text-slate-900">Detail PEN</h3><p class="text-[11px] text-slate-500">Pilih salah satu PEN untuk melihat data dan sapi di dalamnya.</p></div>
-          <button type="button" onclick="showAllClrPens()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Lihat semua kandang</button>
+          <button type="button" data-action="showAllClrPens()" class="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">Lihat semua kandang</button>
         </div>
       </section>
       <div id="container-clr" class="grid min-w-0 grid-cols-1 items-start gap-4 py-2 text-center text-xs text-appleSubtext sm:grid-cols-2 xl:grid-cols-4">Memuat CLR...</div>
       <aside class="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
         <section class="rounded-3xl border border-sky-100 bg-white p-4 shadow-sm">
           <div class="mb-3">
-            <p class="text-[10px] uppercase tracking-[0.12em] text-sky-700">Perpindahan ternak</p>
+            <p class="text-[10px] text-sky-700">Perpindahan ternak</p>
             <h4 class="mt-1 text-sm font-semibold text-slate-900">Mutasi PEN</h4>
             <p class="mt-1 text-[11px] leading-relaxed text-slate-500">Pindahkan sapi berstatus READY yang tercatat pada PEN asal di Master. Data berstatus lain tidak diubah.</p>
           </div>
@@ -1601,7 +1583,7 @@
         </section>
         <section class="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm">
           <div class="mb-3">
-            <p class="text-[10px] uppercase tracking-[0.12em] text-emerald-700">Pencatatan harian</p>
+            <p class="text-[10px] text-emerald-700">Pencatatan harian</p>
             <h4 class="mt-1 text-sm font-semibold text-slate-900">Pemberian karung</h4>
             <p class="mt-1 text-[11px] text-slate-500">Isi karung (boleh pecahan hingga 2 desimal) untuk PEN yang menerima pakan; PEN kosong dilewati. Berat 30 kg per karung.</p>
           </div>
@@ -1634,7 +1616,7 @@
               <textarea id="clrHistoricalFeedingInput" rows="5" spellcheck="false" oninput="previewClrHistoricalFeedings()" placeholder="2026-01-10&#9;A1&#9;ETT.15&#9;4&#10;2026-01-10&#9;B2&#9;ETT.16&#9;3" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 font-mono text-[11px] text-slate-800 focus:border-emerald-400 focus:outline-none"></textarea>
               <p id="clrHistoricalFeedingStatus" class="text-[10px] text-slate-600" role="status">Belum ada baris histori.</p>
               <div id="clrHistoricalFeedingPreview" class="max-h-56 overflow-auto"></div>
-              <button id="clrHistoricalFeedingSubmit" type="button" onclick="submitClrHistoricalFeedings()" disabled class="w-full rounded-full bg-slate-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-50">Simpan histori pakan</button>
+              <button id="clrHistoricalFeedingSubmit" type="button" data-action="submitClrHistoricalFeedings()" disabled class="w-full rounded-full bg-slate-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-50">Simpan histori pakan</button>
             </div>
           </details>
           <details class="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3">
@@ -1657,7 +1639,7 @@
               </label>
               <p id="clrAutoFeedingStatus" class="text-[10px] text-slate-600" role="status">Belum ada data untuk dipratinjau.</p>
               <div id="clrAutoFeedingPreview" class="max-h-56 overflow-auto"></div>
-              <button id="clrAutoFeedingSubmit" type="button" onclick="submitClrAutoHistoricalFeedings()" disabled class="w-full rounded-full bg-emerald-700 px-3 py-2.5 text-[11px] font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">Simpan histori bertanggal otomatis</button>
+              <button id="clrAutoFeedingSubmit" type="button" data-action="submitClrAutoHistoricalFeedings()" disabled class="w-full rounded-full bg-emerald-700 px-3 py-2.5 text-[11px] font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">Simpan histori bertanggal otomatis</button>
             </div>
           </details>
         </section>
@@ -1669,7 +1651,7 @@
             <h3 id="clrPenHistoryTitle" class="mt-1 text-base font-semibold text-slate-900">Pilih PEN</h3>
             <p class="mt-1 text-[11px] text-slate-500">Rata-rata konsumsi dan FI berdasarkan tanggal.</p>
           </div>
-          <button type="button" onclick="closeClrPenHistory()" aria-label="Tutup grafik detail PEN" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">Tutup</button>
+          <button type="button" data-action="closeClrPenHistory()" aria-label="Tutup grafik detail PEN" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50">Tutup</button>
         </div>
         <p id="clrPenHistoryStatus" role="status" class="mt-3 text-[11px] text-slate-500">Memuat riwayat pakan...</p>
         <div class="mt-3 h-72"><canvas id="clrPenHistoryChart" aria-label="Grafik rata-rata konsumsi dan FI berdasarkan tanggal"></canvas></div>
@@ -1680,7 +1662,7 @@
         <section class="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
           <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div class="max-w-3xl">
-              <p class="text-[10px] uppercase tracking-[0.12em] text-emerald-700">Analisis pakan dan populasi</p>
+              <p class="text-[10px] text-emerald-700">Analisis pakan dan populasi</p>
               <h3 class="mt-1 text-lg font-semibold text-slate-900 sm:text-xl">Grafik konsumsi per Shipment</h3>
               <p class="mt-1 text-xs leading-relaxed text-slate-500">Konsumsi kg/ekor/hari dihitung dari total pakan Shipment dibagi populasi pada tanggal tersebut. Tanggal panen memakai Master; jika kosong, sistem mencari tanggal transaksi di Penjualan.</p>
             </div>
@@ -1688,7 +1670,7 @@
               <select id="clrShipmentFeedingSelect" onchange="renderClrShipmentFeedingChart()" aria-label="Pilih Shipment untuk grafik pakan" class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800">
                 <option value="">Memuat Shipment...</option>
               </select>
-              <button type="button" onclick="loadClrShipmentFeedingChart()" class="shrink-0 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
+              <button type="button" data-action="loadClrShipmentFeedingChart()" class="shrink-0 rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
             </div>
           </div>
           <p id="clrShipmentFeedingStatus" class="mt-4 rounded-xl bg-slate-50 px-3 py-2 text-center text-xs text-slate-600" role="status">Memuat log pemberian karung...</p>
@@ -1702,11 +1684,11 @@
         <section class="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-[10px] uppercase tracking-[0.12em] text-emerald-700">Ringkasan operasional</p>
+              <p class="text-[10px] text-emerald-700">Ringkasan operasional</p>
               <h3 class="mt-1 text-lg font-semibold text-slate-900">Laporan Pemberian Pakan</h3>
               <p class="mt-1 text-xs text-slate-500">Jumlah pakan tercatat per PEN dan Shipment. Berat dihitung 30 kg per karung; ini bukan pengukuran pakan yang benar-benar dikonsumsi.</p>
             </div>
-            <button type="button" onclick="loadClrFeedingOperationalReport()" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
+            <button type="button" data-action="loadClrFeedingOperationalReport()" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Muat ulang</button>
           </div>
           <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-4">
             <label class="text-[10px] font-medium text-slate-600">Dari tanggal
@@ -1724,7 +1706,7 @@
           </div>
           <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
             <p id="clrFeedingReportStatus" class="text-[11px] text-slate-500" role="status">Memuat laporan pakan...</p>
-            <button type="button" onclick="exportClrFeedingOperationalReport()" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100">Ekspor CSV</button>
+            <button type="button" data-action="exportClrFeedingOperationalReport()" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100">Ekspor CSV</button>
           </div>
           <div id="clrFeedingReportTable" class="mt-3 overflow-x-auto"></div>
         </section>
@@ -1736,7 +1718,7 @@
     <div class="w-full max-w-md rounded-[28px] bg-white border border-appleBorder shadow-2xl p-4">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-semibold text-appleText">Detail Data</h3>
-        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 text-appleSubtext hover:bg-slate-200 transition-all flex items-center justify-center">
+        <button data-action="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 text-appleSubtext hover:bg-slate-200 transition-all flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -1750,11 +1732,11 @@
     <div class="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
       <div class="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.12em] text-indigo-600">Buat dari data penjualan</p>
+          <p class="text-[10px] text-indigo-600">Buat dari data penjualan</p>
           <h3 id="salesDeliveryModalTitle" class="mt-1 text-base font-semibold text-slate-900">Surat Jalan</h3>
           <p id="salesDeliveryDateLabel" class="mt-1 text-[11px] text-slate-500"></p>
         </div>
-        <button type="button" onclick="closeSalesDeliveryModal()" aria-label="Tutup" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-200">Tutup</button>
+        <button type="button" data-action="closeSalesDeliveryModal()" aria-label="Tutup" class="rounded-full bg-slate-100 px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-200">Tutup</button>
       </div>
       <div class="space-y-3">
         <label class="block text-[11px] font-medium text-slate-600">Ritase
@@ -1795,15 +1777,15 @@
         <p id="salesDeliveryMessage" class="hidden rounded-xl px-3 py-2 text-[11px]" role="status" aria-live="polite"></p>
       </div>
       <div class="mt-4 flex flex-wrap justify-end gap-2">
-        <button id="salesDeliveryPrintButton" type="button" onclick="createSalesDeliveryNote('print')" class="rounded-full border border-indigo-200 bg-white px-4 py-2.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-60">Siapkan untuk dicetak</button>
-        <button id="salesDeliveryPdfButton" type="button" onclick="createSalesDeliveryNote('pdf')" class="rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">Simpan sebagai PDF</button>
+        <button id="salesDeliveryPrintButton" type="button" data-action="createSalesDeliveryNote('print')" class="rounded-full border border-indigo-200 bg-white px-4 py-2.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-60">Siapkan untuk dicetak</button>
+        <button id="salesDeliveryPdfButton" type="button" data-action="createSalesDeliveryNote('pdf')" class="rounded-full bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60">Simpan sebagai PDF</button>
       </div>
     </div>
   </div>
 
   <script>
     const cacheData = {};
-    const kandangChartColors = ['#0071e3', '#34d399', '#f59e0b', '#8b5cf6'];
+    const kandangChartColors = ['#1C4A37', '#8FA57C', '#C7D3BB', '#64716A'];
     let kandangCounts = null;
     const clrFeedingCache = {};
     let clrFeedingShipmentRequestId = 0;
@@ -1826,6 +1808,20 @@
     let salesMasterLookupRequestId = 0;
     let salesMasterLookupCallbacks = [];
     let pendingSalesDelivery = null;
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('cvsws-dark-mode', isDark ? 'dark' : 'light'); } catch (err) { /* storage bisa diblok */ }
+      updateDisplayModeButton();
+    }
+
+    function initializeDarkMode() {
+      let stored = null;
+      try { stored = localStorage.getItem('cvsws-dark-mode'); } catch (err) { /* abaikan */ }
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
 
     function toggleWorkspaceSidebar() {
       const button = document.getElementById('workspaceMenuButton');
@@ -2060,6 +2056,7 @@
         initialLoadTimeoutId = null;
       }
       const loader = document.getElementById('ranchLoader');
+      if (!loader) return; // loader splash bisa tidak ada (mis. disederhanakan) — jangan crash
       loader.classList.add('is-done');
       loader.setAttribute('aria-hidden', 'true');
     }
@@ -2238,7 +2235,7 @@
       const shipments = shipmentsByPen || {};
       grid.innerHTML = 'ABCD'.split('').map(letter => `
         <section class="col-span-full rounded-xl border border-slate-200 bg-slate-50 p-2.5">
-          <h5 class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Kandang ${letter}</h5>
+          <h5 class="mb-2 px-1 text-[10px] font-semibold text-slate-500">Kandang ${letter}</h5>
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             ${[1, 2, 3, 4].map(number => {
               const pen = `${letter}${number}`;
@@ -2562,7 +2559,7 @@
       switchTab(tabKey);
       requestAnimationFrame(() => {
         if (tabKey === 'clr') {
-          const feedingButton = document.querySelector('[onclick="submitClrSackFeeding(event)"]') || document.getElementById('clrSackFeedingSubmit');
+          const feedingButton = document.querySelector('[data-action="submitClrSackFeeding(event)"]') || document.getElementById('clrSackFeedingSubmit');
           if (feedingButton) feedingButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (tabKey === 'penjualan') {
           const salesForm = document.getElementById('salesEntryForm');
@@ -4109,7 +4106,7 @@
         modalBody.innerHTML = `
           <div class="space-y-4">
             <div class="pb-3 border-b border-appleBorder">
-              <p class="text-[10px] uppercase tracking-[0.14em] text-appleSubtext">Data</p>
+              <p class="text-[10px] text-appleSubtext">Data</p>
               <h3 class="mt-1 text-lg font-bold text-appleText">${titleValue}</h3>
             </div>
             <div class="space-y-2">
@@ -5339,12 +5336,12 @@
           <div class="border-t border-slate-200">
             <div class="sales-date-toolbar flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2">
               <label class="flex items-center gap-2 text-[11px] font-medium text-slate-600">
-                <input type="checkbox" class="sales-share-select-all h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" onchange="selectAllSalesForShare(this)" onclick="event.stopPropagation()">
+                <input type="checkbox" class="sales-share-select-all h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" onchange="selectAllSalesForShare(this)" data-action="event.stopPropagation()">
                 Pilih semua
               </label>
               <div class="flex flex-wrap items-center justify-end gap-2">
               <span class="sales-share-selection-count text-[10px] text-slate-500">0 dipilih</span>
-              <button type="button" onclick="shareSalesDateWhatsApp(this)" data-date-label="${escapeAttributeString(formatSalesDateLabel(date))}" data-sales-rows="${escapeAttributeString(JSON.stringify(dateRows.map(row => ({
+              <button type="button" data-action="shareSalesDateWhatsApp(this)" data-date-label="${escapeAttributeString(formatSalesDateLabel(date))}" data-sales-rows="${escapeAttributeString(JSON.stringify(dateRows.map(row => ({
                 eartag: normalizeCategoryValue(lookupByHeader(headers, row, 'eartag')),
                 deliveryNote: normalizeCategoryValue(lookupByHeader(headers, row, 'nomer surat jalan')),
                 rit: normalizeCategoryValue(lookupByHeader(headers, row, 'rit')),
@@ -5353,11 +5350,11 @@
                 harvestWeight: !isVisitorMode ? normalizeCategoryValue(lookupByHeader(headers, row, 'bobot panen')) : '',
                 destination: normalizeCategoryValue(lookupByHeader(headers, row, 'tujuan'))
               }))))}" disabled class="sales-share-button rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-medium text-emerald-800 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50">Bagikan pilihan ke WhatsApp</button>
-              <button type="button" onclick="openSalesDeliveryModal(this)" data-date="${escapeAttributeString(date)}" data-date-label="${escapeAttributeString(formatSalesDateLabel(date))}" data-sales-rows="${escapeAttributeString(JSON.stringify(dateRows.map(row => ({
+              <button type="button" data-action="openSalesDeliveryModal(this)" data-date="${escapeAttributeString(date)}" data-date-label="${escapeAttributeString(formatSalesDateLabel(date))}" data-sales-rows="${escapeAttributeString(JSON.stringify(dateRows.map(row => ({
                 deliveryNote: normalizeCategoryValue(lookupByHeader(headers, row, 'nomer surat jalan')),
                 rit: normalizeCategoryValue(lookupByHeader(headers, row, 'rit'))
               }))))}" class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[11px] font-medium text-indigo-800 hover:bg-indigo-100">Surat Jalan</button>
-              <button type="button" onclick="exportSalesDateCsv(this)" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50">Ekspor CSV tanggal ini</button>
+              <button type="button" data-action="exportSalesDateCsv(this)" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50">Ekspor CSV tanggal ini</button>
               </div>
             </div>
             <div class="sales-date-averages grid grid-cols-2 gap-2 bg-slate-50/70 p-3 sm:grid-cols-4"></div>
@@ -5382,9 +5379,9 @@
                       data-initial-weight="${escapeAttributeString(!isVisitorMode ? initialWeightValue : '')}"
                       data-dof="${escapeAttributeString(!isVisitorMode && Number.isFinite(dofValue) ? dofValue : '')}"
                       data-adg="${escapeAttributeString(!isVisitorMode && Number.isFinite(adgValue) ? adgValue : '')}"
-                      data-details="${detailJson}" onclick="openDetailModal(this)">
+                      data-details="${detailJson}" data-action="openDetailModal(this)">
                       <td class="whitespace-nowrap px-3 py-2.5">
-                        <input type="checkbox" class="sales-share-checkbox h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" data-share-index="${shareIndex}" aria-label="Pilih Eartag ${escapeAttributeString(eartag)} untuk dibagikan" onchange="updateSalesShareSelection(this)" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="sales-share-checkbox h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" data-share-index="${shareIndex}" aria-label="Pilih Eartag ${escapeAttributeString(eartag)} untuk dibagikan" onchange="updateSalesShareSelection(this)" data-action="event.stopPropagation()">
                       </td>
                       ${columns.map(column => {
                         let cell;
@@ -5918,7 +5915,7 @@
       container.innerHTML = tableRows.length ? `
         <div class="overflow-x-auto rounded-3xl border border-appleBorder bg-white shadow-sm">
           <table class="w-full min-w-[820px] border-collapse text-left text-xs">
-            <thead class="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
+            <thead class="bg-slate-50 text-[10px] text-slate-500">
               <tr>${columns.map(column => `<th class="whitespace-nowrap border-b border-appleBorder px-4 py-3 font-semibold">${escapeHtml(column)}</th>`).join('')}</tr>
             </thead>
             <tbody>
@@ -5936,7 +5933,7 @@
                     data-shipment="${escapeAttributeString(cellValue(row, 'Shipment').toLowerCase())}"
                     data-search="${searchText}"
                     data-details="${details}"
-                    onclick="openDetailModal(this)">
+                    data-action="openDetailModal(this)">
                   ${columns.map(column => {
                     const value = cellValue(row, column);
                     if (column === 'Status') {
@@ -5987,9 +5984,9 @@
           ? animalTags.map(tag => `<span class="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-slate-700">${escapeHtml(tag)}</span>`).join('')
           : '<span class="text-[10px] text-slate-400">Daftar Eartag tidak tersedia di Master Data.</span>';
         html += `
-            <article class="data-card clr-pen-card cursor-pointer rounded-3xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300 hover:shadow-md focus-within:ring-2 focus-within:ring-sky-300" role="button" tabindex="0" aria-label="Lihat grafik riwayat pakan PEN ${escapeAttributeString(pen)}" data-pen="${escapeAttributeString(pen.toUpperCase())}" data-category="${escapeAttributeString(group.toLowerCase())}" data-details="${detailJson}" onclick="selectClrPenHistory('${escapeAttributeString(pen)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClrPenHistory('${escapeAttributeString(pen)}')}">
+            <article class="data-card clr-pen-card cursor-pointer rounded-3xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300 hover:shadow-md focus-within:ring-2 focus-within:ring-sky-300" role="button" tabindex="0" aria-label="Lihat grafik riwayat pakan PEN ${escapeAttributeString(pen)}" data-pen="${escapeAttributeString(pen.toUpperCase())}" data-category="${escapeAttributeString(group.toLowerCase())}" data-details="${detailJson}" data-action="selectClrPenHistory('${escapeAttributeString(pen)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectClrPenHistory('${escapeAttributeString(pen)}')}">
             <div class="flex items-center justify-between">
-              <div><p class="text-[10px] uppercase tracking-wider text-slate-400">${escapeHtml(group)}</p><h3 class="mt-1 text-xl font-bold text-slate-900">PEN ${escapeHtml(pen)}</h3></div>
+              <div><p class="text-[10px] text-slate-400">${escapeHtml(group)}</p><h3 class="mt-1 text-xl font-bold text-slate-900">PEN ${escapeHtml(pen)}</h3></div>
               <div class="rounded-2xl bg-slate-900 px-4 py-2 text-right text-white"><strong class="block text-xl">${escapeHtml(value(row, 'hds'))}</strong><small class="text-[9px] text-slate-300">HDS / ekor</small></div>
             </div>
             <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
@@ -5998,7 +5995,7 @@
               <div class="rounded-xl bg-emerald-50 p-2"><span class="text-emerald-700">AVG Ration</span><strong class="float-right text-emerald-800">${escapeHtml(value(row, 'ration'))}</strong></div>
             </div>
             <div class="mt-3 rounded-2xl bg-slate-50 p-3">
-              <p class="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Sapi pada PEN ini (${animalTags.length})</p>
+              <p class="mb-2 text-[10px] font-semibold text-slate-500">Sapi pada PEN ini (${animalTags.length})</p>
               <div class="flex flex-wrap gap-1.5">${animalContent}</div>
             </div>
           </article>`;
@@ -6172,7 +6169,7 @@
         return `
           <article class="cursor-pointer rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-blue-200 hover:shadow-md"
             role="button" tabindex="0" aria-label="Detail penjualan Eartag ${escapeAttributeString(eartag)}"
-            data-details="${detailJson}" onclick="openDetailModal(this)"
+            data-details="${detailJson}" data-action="openDetailModal(this)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDetailModal(this)}">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
@@ -6320,6 +6317,7 @@
         });
       }
       initializeClrSackFeedingForm();
+      initializeDarkMode();
       updateDisplayModeButton();
       startDashboard();
 
@@ -6335,6 +6333,7 @@
         };
 
         window.addEventListener('message', function(event) {
+          if (event.source !== window.parent) return;
           if (!event.data || !event.data.type) return;
           if (event.data.type === 'cvsws-dashboard-tab') {
             const tabKey = ['landing', 'master', 'penjualan', 'clr'].includes(event.data.tab)
@@ -6358,6 +6357,59 @@
         }
       }
     }, { once: true });
+  </script>
+  <script>
+    // Dispatcher aksi terpusat: markup hanya membawa data-action="fn(args)"
+    // (pengganti inline onclick yang tumpang tindih/rapuh). Fungsi tetap
+    // didefinisikan global di script utama; dispatcher menerjemahkan argumen
+    // sederhana (string/number/'this') tanpa eval.
+    (function () {
+      function parseArgs(text, element) {
+        const args = [];
+        let i = 0;
+        while (i < text.length) {
+          while (i < text.length && /\s/.test(text[i])) i++;
+          if (i >= text.length) break;
+          if (/^this\b/.test(text.slice(i))) { args.push(element); i += 4; continue; }
+          if (text[i] === '\'' || text[i] === '"') {
+            const quote = text[i]; i++;
+            let value = '';
+            while (i < text.length && text[i] !== quote) {
+              if (text[i] === '\\' && i + 1 < text.length) { value += text[i + 1]; i += 2; continue; }
+              value += text[i]; i++;
+            }
+            i++; // tutup quote
+            args.push(value); continue;
+          }
+          const start = i;
+          while (i < text.length && !/[\s,]/.test(text[i])) i++;
+          const token = text.slice(start, i);
+          args.push(Number.isFinite(Number(token)) ? Number(token) : token);
+        }
+        return args;
+      }
+
+      document.addEventListener('click', function (event) {
+        if (event.defaultPrevented) return;
+        const target = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+        if (!target) return;
+        const expression = target.getAttribute('data-action') || '';
+        const match = expression.match(/^([\w.$]+)\s*\(([\s\S]*)\)\s*$/);
+        if (!match) return;
+        const [, name, argText] = match;
+        if (name === 'event.stopPropagation') { event.stopPropagation(); return; }
+        const handler = window[name];
+        if (typeof handler !== 'function') {
+          console.error('Aksi dashboard tidak dikenal:', name);
+          return;
+        }
+        try {
+          handler.apply(target, parseArgs(argText, target));
+        } catch (err) {
+          console.error('Aksi dashboard gagal:', name, err);
+        }
+      }, false);
+    })();
   </script>
   <?!= include('LegacyMotion'); ?>
 </body>

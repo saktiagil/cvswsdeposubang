@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Beef, ChartNoAxesCombined, RefreshCw, ShoppingCart, Wheat } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { buildLegacyDashboardUrl } from '../../lib/appsScript'
 
 type TabKey = 'master' | 'penjualan' | 'clr'
 
@@ -10,13 +11,22 @@ const tabs: { id: TabKey; label: string; description: string; icon: typeof Beef 
   { id: 'clr', label: 'CLR', description: 'Operasional pakan, histori, mutasi PEN, dan laporan kandang.', icon: Wheat },
 ]
 
-function getLegacyDashboardUrl(): string {
-  const configuredUrl = document.querySelector<HTMLMetaElement>('meta[name="apps-script-url"]')?.content
-  if (!configuredUrl) return ''
-  const url = new URL(configuredUrl)
-  url.searchParams.set('legacy', '1')
-  url.searchParams.set('embed', '1')
-  return url.toString()
+/**
+ * Origin web app Apps Script — acuan aman untuk postMessage targetOrigin.
+ * Validasi ketat: harus http(s) dan bukan scriptlet mentah (<?= ... ?>),
+ * karena scriptlet yang tidak diproses membuat new URL melempar
+ * SyntaxError dan mematikan seluruh shell.
+ */
+const legacyConfig = buildLegacyDashboardUrl(
+  document.querySelector<HTMLMetaElement>('meta[name="apps-script-url"]')?.content,
+  window.location.href,
+)
+const frameOrigin = legacyConfig.origin
+
+/** Kirim pesan hanya ke origin Apps Script yang dikenal (bukan '*'). */
+function postToFrame(frame: HTMLIFrameElement | null, message: Record<string, unknown>) {
+  if (!frameOrigin) return
+  frame?.contentWindow?.postMessage(message, frameOrigin)
 }
 
 export default function GlassyDashboard() {
@@ -28,21 +38,23 @@ export default function GlassyDashboard() {
   const [frameReloadKey, setFrameReloadKey] = useState(0)
   const frameRef = useRef<HTMLIFrameElement>(null)
   const reduceMotion = useReducedMotion()
-  const legacyDashboardUrl = getLegacyDashboardUrl()
+  const legacyDashboardUrl = legacyConfig.url
   const currentTab = tabs.find(tab => tab.id === active) || tabs[0]
 
   const sendFrameMessage = useCallback((message: Record<string, unknown>) => {
-    frameRef.current?.contentWindow?.postMessage(message, '*')
+    postToFrame(frameRef.current, message)
   }, [])
 
   useEffect(() => {
     const handleFrameMessage = (event: MessageEvent) => {
       if (event.source !== frameRef.current?.contentWindow || !event.data) return
+      // Hanya pesan dari dashboard Apps Script yang dipercaya.
+      if (frameOrigin && event.origin !== frameOrigin) return
       if (event.data.type === 'cvsws-dashboard-ready') {
         setFrameState('ready')
         setRefreshing(false)
         setRefreshFailed(false)
-        frameRef.current?.contentWindow?.postMessage({ type: 'cvsws-dashboard-tab', tab: active }, '*')
+        postToFrame(frameRef.current, { type: 'cvsws-dashboard-tab', tab: active })
       } else if (event.data.type === 'cvsws-dashboard-height') {
         const height = Number(event.data.height)
         if (Number.isFinite(height) && height > 0) setFrameHeight(`${Math.min(height, 16000)}px`)

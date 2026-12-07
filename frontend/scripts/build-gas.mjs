@@ -30,6 +30,10 @@ const html = `<!doctype html>
   <meta name="theme-color" content="#17392c">
   <meta name="description" content="Dashboard monitoring ternak CV.SWS Depo Subang.">
   <meta name="apps-script-url" content="<?= APP_SCRIPT_URL ?>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231c4a37'/%3E%3Ctext x='24' y='33' font-family='Arial' font-size='22' font-weight='bold' text-anchor='middle' fill='%23f1eee5'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300..800&display=swap" rel="stylesheet">
   <title>Dashboard Peternakan - CV.SWS</title>
   <style>${css}</style>
 </head>

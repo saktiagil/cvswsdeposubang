@@ -1,5 +1,34 @@
-function doGet() {
-  return HtmlService.createTemplateFromFile('Index').evaluate()
+function doGet(e) {
+  e = e || {};
+  var params = e.parameter || {};
+  // URL web app dipakai shell untuk menanam dashboard lama sebagai iframe
+  // (meta apps-script-url). Saat berjalan lokal/terbatas bisa kosong.
+  var appUrl = '';
+  try { appUrl = ScriptApp.getService().getUrl() || ''; } catch (err) { appUrl = ''; }
+  if (params.legacy === '1') {
+    // Shell menanam dashboard lama via <iframe src="...?legacy=1&embed=1">.
+    // Sandbox Apps Script membuang query string di URL iframe klien, jadi
+    // mode embed harus disuntik server-side lewat variabel template.
+    var legacy = HtmlService.createTemplateFromFile('Index');
+    legacy.EMBED_CLASS = (params.embed === '1') ? ' cvsws-embed' : '';
+    return legacy.evaluate()
+      .setTitle('Dashboard Peternakan - Mobile')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+  }
+  if (params.shell === '1') {
+    // Shell React hanya diaktifkan lewat ?shell=1: meng-embed dashboard lama
+    // dalam iframe NESTED di dalam sandbox Apps Script terbukti DIBLOKIR
+    // browser (iframe kosong -> "Dashboard tidak dapat dimuat"), sehingga
+    // entry default tetap dashboard lama.
+    var shell = HtmlService.createTemplateFromFile('DashboardReact');
+    shell.APP_SCRIPT_URL = appUrl;
+    return shell.evaluate()
+      .setTitle('Dashboard Peternakan - CV.SWS')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+  }
+  var indexTemplate = HtmlService.createTemplateFromFile('Index');
+  indexTemplate.EMBED_CLASS = ''; // scriptlet wajib ter-assign agar tidak melempar ReferenceError
+  return indexTemplate.evaluate()
     .setTitle('Dashboard Peternakan - Mobile')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
 }
@@ -387,10 +416,16 @@ function setSuratJalanRowsFormula_(spreadsheet, formSheet) {
   formSheet.getRange('A10').setFormula(formula);
 }
 
+function getSalesDataStartRow_(salesSheet) {
+  return getSalesDeliveryColumns_(salesSheet).headerIndex + 2;
+}
+
 function getSuratJalanAvailableRits_(salesSheet, dateStamp) {
   var lastRow = salesSheet.getLastRow();
-  if (lastRow < 8 || !dateStamp) return [];
-  var rows = salesSheet.getRange(8, 3, lastRow - 7, 2).getDisplayValues();
+  if (!dateStamp) return [];
+  var dataStartRow = getSalesDataStartRow_(salesSheet);
+  if (lastRow < dataStartRow) return [];
+  var rows = salesSheet.getRange(dataStartRow, 3, lastRow - dataStartRow + 1, 2).getDisplayValues();
   var rits = {};
   rows.forEach(function(row) {
     var match = normalizeCell(row[0]).match(/^SJ-SB-(\d{8})-(\d{2})$/);
@@ -434,8 +469,10 @@ function formatSuratJalanOutput_(spreadsheet, formSheet) {
   var salesSheet = spreadsheet.getSheetByName(FILE_CONFIG.penjualan.sheetName);
   if (!salesSheet || !deliveryNote) return;
 
-  var lastRow = Math.max(salesSheet.getLastRow(), 8);
-  var matchingRows = salesSheet.getRange(8, 3, lastRow - 7, 1).getDisplayValues()
+  var lastRow = salesSheet.getLastRow();
+  var dataStartRow = getSalesDataStartRow_(salesSheet);
+  var matchingRows = lastRow < dataStartRow ? 0 : salesSheet
+    .getRange(dataStartRow, 3, lastRow - dataStartRow + 1, 1).getDisplayValues()
     .filter(function(row) { return normalizeCell(row[0]) === deliveryNote; }).length;
   if (matchingRows > 0) {
     formSheet.getRange(10, 1, matchingRows, 6)
@@ -512,11 +549,18 @@ function prepareSalesDeliveryNote(payload) {
 
     var dateStamp = dateMatch[1] + dateMatch[2] + dateMatch[3];
     var deliveryNote = 'SJ-SB-' + dateStamp + '-' + ('0' + rit).slice(-2);
+    // Tulis sheet Surat Jalan — lock agar dua permintaan rit berbeda tidak saling
+    // menimpa konfigurasi form (rawan race saat dipicu dua klien bersamaan).
+    var deliveryLock = LockService.getScriptLock();
+    if (!deliveryLock.tryLock(10000)) {
+      return { success: false, message: 'Sedang ada perubahan data lain. Coba kembali sebentar lagi.' };
+    }
     var spreadsheet = SpreadsheetApp.openById(FILE_CONFIG.penjualan.id);
     var salesSheet = spreadsheet.getSheetByName(FILE_CONFIG.penjualan.sheetName);
     var formSheet = spreadsheet.getSheetByName('Surat Jalan');
     if (!salesSheet) throw new Error('Sheet "' + FILE_CONFIG.penjualan.sheetName + '" tidak ditemukan.');
     if (!formSheet) throw new Error('Sheet "Surat Jalan" tidak ditemukan.');
+    ensureSalesCodeColumn_(salesSheet);
     var availableRits = getSuratJalanAvailableRits_(salesSheet, dateStamp);
     if (availableRits.indexOf(Number(rit)) === -1) {
       return {
@@ -609,12 +653,35 @@ function prepareSalesDeliveryNote(payload) {
     };
   } catch (error) {
     return { success: false, message: 'Gagal menyiapkan Surat Jalan: ' + error.message };
+  } finally {
+    if (deliveryLock && deliveryLock.hasLock()) deliveryLock.releaseLock();
   }
 }
 
 function normalizeCell(value) {
   if (value === null || value === undefined) return '';
   return String(value).trim();
+}
+
+function parseLocaleNumber_(value) {
+  var text = normalizeCell(value).replace(/[^0-9,.-]/g, '');
+  if (!text) return NaN;
+  var hasComma = text.indexOf(',') >= 0;
+  var hasDot = text.indexOf('.') >= 0;
+  if (hasComma && hasDot) {
+    if (text.lastIndexOf(',') > text.lastIndexOf('.')) {
+      text = text.replace(/\./g, '').replace(',', '.');
+    } else {
+      text = text.replace(/,/g, '');
+    }
+  } else if (hasComma) {
+    text = text.replace(/,/g, '.');
+  }
+  // '1.500' / '1,500' (tanpa desimal lain) = ribuan, bukan desimal.
+  if (!text.includes(',') && /^\d{1,3}(\.\d{3})+$/.test(text)) {
+    text = text.replace(/\./g, '');
+  }
+  return Number(text);
 }
 
 var SALES_ACTIVITY_SHEET_NAME_ = 'Log Aktivitas';
@@ -744,10 +811,20 @@ function getSalesActivityActor_() {
   return Session.getActiveUser().getEmail() || 'Tidak tersedia';
 }
 
+function findActivityLogRowByEventId_(sheet, eventId) {
+  var eventIdValue = normalizeCell(eventId);
+  if (!sheet || !eventIdValue) return 0;
+  var idColumn = SALES_ACTIVITY_HEADERS_.indexOf('ID Peristiwa') + 1;
+  var results = sheet.createTextFinder(eventIdValue).matchEntireCell(true).findAll();
+  for (var i = 0; i < results.length; i++) {
+    if (results[i].getColumn() === idColumn) return results[i].getRow();
+  }
+  return 0;
+}
+
 function appendSalesActivityEntries_(spreadsheet, entries) {
   if (!entries || !entries.length) return null;
   var sheet = getSalesActivityLogSheet_(spreadsheet);
-  var rowNumber = sheet.getLastRow() + 1;
   var values = entries.map(function(entry) {
     return [
       entry.time || new Date(),
@@ -763,8 +840,16 @@ function appendSalesActivityEntries_(spreadsheet, entries) {
       JSON.stringify(entry.details || {})
     ];
   });
-  sheet.getRange(rowNumber, 1, values.length, SALES_ACTIVITY_HEADERS_.length).setValues(values);
-  return { sheet: sheet, rowNumber: rowNumber };
+  // appendRow atomik per baris: tanpa perhitungan lastRow yang rawan race
+  // dengan trigger auditSpreadsheetEdit_ yang menulis log bersamaan.
+  values.forEach(function(value) { sheet.appendRow(value); });
+  if (values.length === 1) {
+    return {
+      sheet: sheet,
+      rowNumber: findActivityLogRowByEventId_(sheet, values[0][SALES_ACTIVITY_HEADERS_.indexOf('ID Peristiwa')])
+    };
+  }
+  return { sheet: sheet, rowNumber: 0 };
 }
 
 function appendSalesActivity_(spreadsheet, entry) {
@@ -912,7 +997,7 @@ function findActiveSalesCreation_(logSheet, identity) {
       var cancelDetails = JSON.parse(normalizeCell(values[i][detailIndex]) || '{}');
       if (cancelDetails.sourceEventId) cancelledEventIds[cancelDetails.sourceEventId] = true;
     } catch (error) {
-      throw new Error('Log pembatalan tidak dapat dibaca pada baris ' + (i + 1) + '.');
+      Logger.log('Log pembatalan korup dilewati pada baris ' + (i + 1) + ': ' + error.message);
     }
   }
 
@@ -937,7 +1022,8 @@ function findActiveSalesCreation_(logSheet, identity) {
         rowNumber: rowIndex + 1
       };
     } catch (error) {
-      throw new Error('Snapshot penjualan tidak dapat dibaca pada Log Aktivitas baris ' + (rowIndex + 1) + '.');
+      Logger.log('Snapshot penjualan korup dilewati pada Log Aktivitas baris ' + (rowIndex + 1) + ': ' + error.message);
+      continue;
     }
   }
   return null;
@@ -1292,8 +1378,8 @@ function getClrFeedingOperationalReport(filters) {
 
       var penMatch = normalizeCell(row[penIndex]).toUpperCase().match(/^([A-D])\s*([1-4])$/);
       var shipment = normalizeCell(row[shipmentIndex]);
-      var sacks = Number(normalizeCell(row[sacksIndex]).replace(',', '.'));
-      var kg = kgIndex >= 0 ? Number(normalizeCell(row[kgIndex]).replace(',', '.')) : NaN;
+      var sacks = parseLocaleNumber_(row[sacksIndex]);
+      var kg = kgIndex >= 0 ? parseLocaleNumber_(row[kgIndex]) : NaN;
       if (!shipment || !penMatch || !isFinite(sacks) || sacks <= 0) return;
       if (!isFinite(kg) || kg <= 0) kg = sacks * 30;
 
@@ -1357,7 +1443,9 @@ function isSensitiveMetricHeader_(header) {
     'bobotawal', 'beratawal', 'initialweight',
     'dof', 'daysonfeed', 'daysoffeed', 'daysfeed',
     'adg', 'avgdailygain', 'averagedailygain',
-    'pertambahanbobot', 'weightgain', 'avgweight', 'averageweight', 'avgwg'
+    'pertambahanbobot', 'weightgain', 'avgweight', 'averageweight', 'avgwg',
+    'notel', 'notelepon', 'notelephone', 'telepon', 'telpon', 'phone',
+    'phonenumber', 'nomortelepon', 'nomorhp', 'nohp', 'contact'
   ];
   return aliases.some(function(alias) {
     return normalized === alias || normalized.indexOf(alias) >= 0;
@@ -1392,11 +1480,15 @@ function ensureSalesCodeColumn_(sheet) {
   });
   if (normalizedHeaders.indexOf('kode') >= 0) return;
 
-  var codeColumn = headers.length + 1;
+  var codeColumn = sheet.getLastColumn() + 1;
   if (codeColumn > sheet.getMaxColumns()) {
     sheet.insertColumnAfter(sheet.getMaxColumns());
   }
-  sheet.getRange(headerIndex + 1, codeColumn).setValue('Kode');
+  var codeHeaderCell = sheet.getRange(headerIndex + 1, codeColumn);
+  if (normalizeCell(codeHeaderCell.getValue()) && !headers[codeColumn - 1]) {
+    throw new Error('Kolom berikutnya sudah berisi data; kolom "Kode" tidak ditambahkan untuk menghindari penimpaan data.');
+  }
+  codeHeaderCell.setValue('Kode');
 }
 
 function getClrFeedingHistory(pen, visitorMode) {
@@ -1474,7 +1566,7 @@ function getClrSackFeedingShipmentChartData() {
 
       var shipment = normalizeCell(row[shipmentIndex]);
       var penMatch = normalizeCell(row[penIndex]).toUpperCase().match(/^([A-D])\s*([1-4])$/);
-      var sacks = Number(normalizeCell(row[sacksIndex]).replace(',', '.'));
+      var sacks = parseLocaleNumber_(row[sacksIndex]);
       if (!dateKey || !shipment || !penMatch || !isFinite(sacks) || sacks <= 0) return;
 
       var pen = penMatch[1] + penMatch[2];
@@ -1732,6 +1824,11 @@ function getClrFeedingShipments_() {
   var statusIndex = headers.indexOf('status');
   var tagIndex = headers.indexOf('eartag');
   var tag2Index = headers.indexOf('eartag 2');
+  if (tag2Index < 0) {
+    tag2Index = headers.findIndex(function(header) {
+      return normalizeCell(header).toLowerCase().replace(/[^a-z0-9]/g, '') === 'eartag2';
+    });
+  }
   if (shipmentIndex < 0 || penIndex < 0 || statusIndex < 0 || (tagIndex < 0 && tag2Index < 0)) {
     throw new Error('Kolom Shipment, PEN, Status, atau Eartag tidak ditemukan di Master Data.');
   }
@@ -1840,6 +1937,11 @@ function getMasterPenMovementRows_(masterSheet, requestedPen) {
   var headers = values[headerIndex].map(function(value) { return normalizeCell(value).toLowerCase(); });
   var tagIndex = headers.indexOf('eartag');
   var tag2Index = headers.indexOf('eartag 2');
+  if (tag2Index < 0) {
+    tag2Index = headers.findIndex(function(header) {
+      return normalizeCell(header).toLowerCase().replace(/[^a-z0-9]/g, '') === 'eartag2';
+    });
+  }
   var penIndex = headers.indexOf('pen');
   var statusIndex = headers.indexOf('status');
   if ((tagIndex < 0 && tag2Index < 0) || penIndex < 0 || statusIndex < 0) {
@@ -1969,9 +2071,9 @@ function recordClrPenMovement(payload) {
       ]]);
       movementSheet.getRange(movementRowNumber, 1).setNumberFormat('dd mmm yyyy hh:mm');
       SpreadsheetApp.flush();
-      affectedRows.forEach(function(row) {
-        masterSheet.getRange(row.rowNumber, row.penColumn).setValue(toPen);
-      });
+      masterSheet.getRangeList(affectedRows.map(function(row) {
+        return columnToLetter_(row.penColumn) + row.rowNumber;
+      }).join(', ')).setValue(toPen);
       SpreadsheetApp.flush();
       movementSheet.getRange(movementRowNumber, 8).setValue('BERHASIL');
       SpreadsheetApp.flush();
@@ -2231,11 +2333,14 @@ function recordClrSackFeedings(payload) {
       }
 
       var existingEntries = lastRow > 1
-        ? sheet.getRange(2, 1, lastRow - 1, 2).getDisplayValues()
+        ? sheet.getRange(2, 1, lastRow - 1, 2).getValues()
         : [];
       var duplicates = entries.filter(function(entry) {
         return existingEntries.some(function(row) {
-          return normalizeCell(row[0]) === entry.dateKey && normalizeCell(row[1]).toUpperCase() === entry.pen;
+          var existingDateKey = row[0] instanceof Date && !isNaN(row[0].getTime())
+            ? Utilities.formatDate(row[0], Session.getScriptTimeZone(), 'yyyy-MM-dd')
+            : (formatImportedArrivalDate_(row[0]) || normalizeCell(row[0]));
+          return existingDateKey === entry.dateKey && normalizeCell(row[1]).toUpperCase() === entry.pen;
         });
       });
       if (duplicates.length) {
@@ -2255,6 +2360,7 @@ function recordClrSackFeedings(payload) {
     });
     var firstRow = sheet.getLastRow() + 1;
     sheet.getRange(firstRow, 1, rows.length, headers.length).setValues(rows);
+    sheet.getRange(firstRow, 1, rows.length, 1).setNumberFormat('@');
     SpreadsheetApp.flush();
     var totalKg = entries.reduce(function(total, entry) { return total + entry.totalKg; }, 0);
     var dates = entries.map(function(entry) { return entry.dateKey; }).filter(function(date, index, list) {
@@ -2324,8 +2430,8 @@ function calculateSalesMetrics_(harvestDate, arrivalDate, initialWeight, harvest
   var dof = Math.round((harvest.getTime() - arrival.getTime()) / 86400000);
   if (dof < 0) throw new Error('Tanggal Datang tidak boleh setelah Tanggal Panen.');
 
-  var startingWeight = Number(initialWeight);
-  var endingWeight = Number(harvestWeight);
+  var startingWeight = parseLocaleNumber_(initialWeight);
+  var endingWeight = parseLocaleNumber_(harvestWeight);
   var adg = dof > 0 && isFinite(startingWeight) && isFinite(endingWeight)
     ? (endingWeight - startingWeight) / dof
     : '';
@@ -2341,6 +2447,7 @@ function formatImportedArrivalDate_(value) {
   var match = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if (!match) match = text.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
   if (!match) match = text.match(/^(\d{1,2})[\s-]+([A-Za-z]+)[\s-]+(\d{2,4})$/);
+  if (!match) match = text.match(/^(\d{1,2})[\s-]+([A-Za-z]+)$/);  // '5-Des' tanpa tahun -> asumsi tahun berjalan
   if (!match) return '';
 
   var year;
@@ -2374,6 +2481,7 @@ function formatImportedArrivalDate_(value) {
     month = Number(match[2]);
     year = Number(match[3]);
   }
+  if (year === undefined || !isFinite(year)) year = new Date().getFullYear();
   var date = new Date(year, month - 1, day);
   if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return '';
   return Utilities.formatDate(date, Session.getScriptTimeZone(), 'yyyy-MM-dd');
@@ -2451,6 +2559,11 @@ function getMasterEartagMatches_(eartag) {
   });
   var eartagIndex = headers.indexOf('eartag');
   var secondaryTagIndex = headers.indexOf('eartag 2');
+  if (secondaryTagIndex < 0) {
+    secondaryTagIndex = headers.findIndex(function(header) {
+      return normalizeCell(header).toLowerCase().replace(/[^a-z0-9]/g, '') === 'eartag2';
+    });
+  }
   var shipmentIndex = headers.indexOf('shipment');
   var penIndex = headers.indexOf('pen');
   var statusIndex = headers.indexOf('status');
@@ -2751,6 +2864,19 @@ function appendSalesRow(payload) {
     }
 
     var tagIndex = columnIndex('eartag');
+    var salesDeliveryNoteCol = columnIndex('nomer surat jalan');
+    for (var duplicateIndex = headerIndex + 1; duplicateIndex < values.length; duplicateIndex++) {
+      var duplicateRow = values[duplicateIndex] || [];
+      if (salesDeliveryNoteCol >= 0 &&
+          normalizeCell(duplicateRow[salesDeliveryNoteCol]) === deliveryNote &&
+          normalizeEartagForMatch_(duplicateRow[tagIndex]) === normalizeEartagForMatch_(eartag)) {
+        return {
+          success: false,
+          message: 'Sudah ada baris Penjualan untuk Eartag ' + eartag + ' pada ' + deliveryNote +
+            '. Periksa data sebelum menyimpan ulang.'
+        };
+      }
+    }
     var numberIndex = columnIndex('no');
     var lastDataRow = headerIndex + 1;
     var maxRecordNumber = 0;
@@ -2823,6 +2949,10 @@ function appendSalesRow(payload) {
       if (normalizeEartagForMatch_(currentPrimaryTag) !== normalizedSalesTag &&
           normalizeEartagForMatch_(currentSecondaryTag) !== normalizedSalesTag) {
         throw new Error('Baris Eartag di Master berubah. Muat ulang data, lalu coba simpan kembali.');
+      }
+      var currentMasterStatus = normalizeCell(currentMasterRow[masterStatusIndex]).toUpperCase();
+      if (currentMasterStatus === 'SOLD') {
+        throw new Error('Ternak dengan Eartag ' + eartag + ' sudah berstatus SOLD di Master (baris ' + masterRowNumber + '). Penjualan ganda ditolak.');
       }
       var currentShipment = normalizeCell(currentMasterRow[masterShipmentIndex]);
       var expectedShipment = normalizeCell(selectedMasterMatch.shipment || payload.shipment);
@@ -2954,7 +3084,9 @@ function appendSalesRow(payload) {
 }
 
 function cancelSalesRow(payload) {
-  return { success: false, message: 'Pembatalan penjualan dinonaktifkan pada Mode Pengunjung.' };
+  if (payload && payload.visitorMode === true) {
+    return { success: false, message: 'Pembatalan penjualan dinonaktifkan pada Mode Pengunjung.' };
+  }
 
   var lock = LockService.getScriptLock();
   var masterSheet = null;
@@ -3344,7 +3476,14 @@ function getSalesActivityLog(limit, visitorMode) {
         var action = normalizeCell(row[column('aksi')]);
         if (!action) continue;
         var rawDetails = normalizeCell(row[column('detail json')]);
-        var parsedDetails = rawDetails ? JSON.parse(rawDetails) : {};
+        var parsedDetails = {};
+        if (rawDetails) {
+          try {
+            parsedDetails = JSON.parse(rawDetails);
+          } catch (parseError) {
+            parsedDetails = { parseError: 'Detail JSON pada baris ini tidak dapat dibaca.' };
+          }
+        }
         var timeValue = row[column('waktu')];
         var timestamp = timeValue instanceof Date ? timeValue : new Date(timeValue);
         entries.push({

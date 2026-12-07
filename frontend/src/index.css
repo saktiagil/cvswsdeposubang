@@ -4,9 +4,9 @@
 @tailwind utilities;
 
 :root {
-  font-family: "Manrope Variable", Manrope, system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Manrope Variable", Inter, system-ui, sans-serif;
   color: #23372d;
-  background: #e8e5da;
+  background: #f1eee5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,9 +24,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .gd-backdrop {
   position: fixed; inset: 0; z-index: -1;
   background:
-    radial-gradient(ellipse at 87% 4%, #d7ddcb 0, transparent 34rem),
-    radial-gradient(ellipse at 5% 90%, #e8d9c6 0, transparent 36rem),
-    linear-gradient(135deg, #f3f0e7, #e6e5d9);
+    radial-gradient(ellipse at 87% 4%, #e2dfd1 0, transparent 34rem),
+    radial-gradient(ellipse at 5% 90%, #f1eee5 0, transparent 36rem),
+    linear-gradient(135deg, #f1eee5, #e2dfd1);
 }
 .gd-shell { width: min(100% - 38px, 1530px); margin: 0 auto; padding: 18px 0 25px; }
 .gd-topbar {
@@ -37,7 +37,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
 .gd-brand { display: flex; gap: 11px; align-items: center; color: inherit; text-decoration: none; }
-.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; color: #f7f3e8; background: #183b2e; box-shadow: 0 5px 13px #17392c24; }
+.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; color: #f7f3e8; background: #1c4a37; box-shadow: 0 5px 13px #17392c24; }
 .gd-brand strong, .gd-brand small { display: block; }
 .gd-brand strong { font-size: 13px; letter-spacing: .13em; }
 .gd-brand small { margin-top: 3px; font-size: 9px; color: #778177; letter-spacing: .09em; }
@@ -49,8 +49,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .ui-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid #e4e6dc; border-radius: 13px; background: #fffaf0a8; color: #35493a; font-size: 11px; font-weight: 750; cursor: pointer; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .ui-button:hover:not(:disabled) { transform: translateY(-1px); background: #fff; box-shadow: 0 5px 14px #263b3217; }
 .ui-button:disabled { opacity: .43; cursor: not-allowed; }
-.ui-button-primary { border-color: #17392c; color: #fff; background: #17392c; }
-.ui-button-primary:hover:not(:disabled) { color: #fff; background: #28543f; }
+.ui-button-primary { border-color: #1c4a37; color: #fff; background: #1c4a37; }
+.ui-button-primary:hover:not(:disabled) { color: #fff; background: #245a42; }
 .ui-button-ghost { border-color: transparent; background: transparent; }
 .gd-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 17px; margin-top: 17px; }
 .gd-sidebar, .gd-main { border: 1px solid #ffffffad; background: #ffffff73; box-shadow: inset 0 1px #fff, 0 15px 40px #34433112; backdrop-filter: blur(17px); -webkit-backdrop-filter: blur(17px); }
@@ -88,7 +88,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-panel::after { position: absolute; inset: auto 0 0; height: 37%; content: ""; opacity: .35; background: repeating-linear-gradient(165deg, transparent 0 17px, #ffffff30 18px 19px); }
 .hero-copy { position: relative; z-index: 1; align-self: center; max-width: 570px; }
 .hero-copy > span { color: #e1d3ac; font-size: 9px; font-weight: 850; letter-spacing: .19em; }
-.hero-copy h2 { margin: 10px 0 8px; font-family: Georgia, serif; font-size: clamp(29px, 4vw, 45px); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; }
+.hero-copy h2 { margin: 10px 0 8px; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(29px, 4vw, 45px); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; }
 .hero-copy h2 em { color: #e5dfc7; font-weight: 500; }
 .hero-copy p { color: #e4ebdfc9; font-size: 11px; line-height: 1.7; }
 .hero-art { position: absolute; inset: 0 0 0 auto; display: grid; width: 38%; min-width: 210px; place-items: center; overflow: hidden; color: #f3e5bf; }
@@ -196,6 +196,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .data-card { padding: 12px; border-radius: 16px; }
   .table-title h2 { font-size: 13px; }
   .gd-footer { font-size: 8px; }
+  /* Ruang agar konten bawah tidak tertutup dock navigasi fixed. */
+  .gd-main { padding-bottom: 76px; }
   .mobile-dock {
     position: fixed; z-index: 10; inset: auto 10px max(9px, env(safe-area-inset-bottom));
     display: flex; justify-content: space-around; gap: 3px; padding: 5px;
