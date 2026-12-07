@@ -1,15 +1,11 @@
-/** Tailwind build untuk dashboard lama (Index.html) — pengganti CDN.
- *  Konten memindai seluruh Index.html (termasuk class yang dipakai di
- *  string template JS). darkMode 'class' dipakai toggle .dark. */
+/** Tailwind build untuk dashboard lama (Index.html) — pengganti CDN. */
 export default {
-  darkMode: 'class',
   content: ['../Index.html'],
   theme: {
     extend: {
       colors: {
         appleBg: '#f1eee5',
         appleCard: '#fffdf7',
-        appleDarkBg: '#0e2a20',
         appleBlue: '#1c4a37',
         appleBlueHover: '#245a42',
         appleText: '#131f19',
